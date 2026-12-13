@@ -355,7 +355,6 @@ body.live{margin:0}
 .live #playing .actions{gap:5px}
 .live #playing button{display:grid;place-items:center;min-height:37px;width:37px;flex:none;box-shadow:none;border:1px solid #7b829f;border-radius:10px;background:#373e60;color:#fff;font-size:16px;padding:0}
 .live #playing #mix{font-size:22px;background:#abedda;color:#1c2e4a}
-.live #playing #levelHelp{background:#ffdb65;color:#202743;width:auto;min-width:64px;padding:0 7px;font-size:12px;font-weight:900;white-space:nowrap}
 .live #playing #mix.muted{text-decoration:line-through;background:#e5e3d7}
 .live aside.box{min-width:0;align-self:start;display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:14px}
 .live #reach{display:block;padding:0;border:0}
@@ -551,39 +550,118 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 }
 #bonus95{grid-column:1/-1;background:#ffe6a6;min-height:40px;padding:6px;font-size:14px}
 #bonus95[hidden]{display:none}
-#lesson{width:min(810px,93vw);padding:clamp(12px,3vw,22px);max-height:90dvh;text-align:left;overflow:auto}
-#lessonTitle{margin:.16em 0 .2em}
-#lessonGoal{margin:.35em 0 .7em;font-weight:800}
-#lessonStory{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-#lessonBody{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:13px;align-items:start}
-#lessonStory li button{width:100%;display:grid;grid-template-columns:46px 1fr;align-items:center;gap:7px;background:#fff9e8;border:2px solid #202743;border-radius:14px;padding:5px 7px;margin:0;font-size:14px;line-height:1.22;text-align:left;color:#202743;box-shadow:none}
-#lessonStory button[aria-current="step"]{background:#fff0ad;border-color:#966414;outline:2px solid #ffc875;outline-offset:-2px}
-#lessonStory strong{display:block;margin-bottom:2px}
-#lessonStory svg{width:46px;height:31px;background:#edf9fb;border-radius:7px}
-#lessonPreview{margin:0;background:#eaf9f4;border:2px solid #202743;border-radius:14px;overflow:hidden}
-#lessonDemo{display:block;width:100%;height:auto;aspect-ratio:16/9}
-#lessonDemoControls{display:flex;align-items:center;gap:6px;padding:6px;font-size:13px}
-#lessonDemoControls button{margin:0;padding:5px 7px;min-height:32px;font-size:13px;box-shadow:none}
-#lessonDemoStep{margin-left:auto;font-weight:800}
-@media(max-width:630px){#lessonBody{grid-template-columns:1fr;gap:7px}#lessonStory li button{font-size:13px}#lessonPreview{width:min(100%,390px);margin-inline:auto}}
-#lesson nav{display:flex;align-items:center;gap:9px;margin-top:10px}
-#lesson nav button{margin:0;min-height:42px;font-size:14px}
-#lessonStart{background:#ffda59;flex:1}
-#lessonTime{margin:8px 0 0;font-size:13px;font-weight:800}
+#isles{overflow-x:hidden;overflow-y:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#256281 #7edcec;overscroll-behavior:contain;overflow-anchor:none}
+#sea96{position:relative;width:100%;height:clamp(820px,124vh,1250px);min-height:105%}
+#ports button{touch-action:pan-y}
+#seaArrows{display:flex;justify-content:space-around;gap:6px}
+#seaArrows button{background:#b6eff2;min-height:33px;flex:1;padding:2px;font-size:13px;box-shadow:0 2px var(--ink)}
+#seaArrows button:disabled{opacity:.56}
+#journal{gap:10px}
+.live #playing #demo96{width:auto;min-width:66px;padding:0 8px;background:#ffda60;font-size:14px;color:var(--ink);border-color:#ffdc6c}
+.live .read{gap:3px}
+@media(max-width:800px) and (orientation:portrait),(max-width:630px){
+ #sea96{height:clamp(746px,101vh,1040px)}
+ #journal{gap:6px}
+ #seaArrows{grid-column:1/-1}
+ #isles,body.springMap #isles{height:clamp(235px,calc(100dvh - 417px),720px)}
+ #seaArrows button{min-height:31px}
+ .live #playing #demo96{min-width:53px;font-size:12px;padding:0 5px}
+ .live .hud{gap:5px}
+ .live #actName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22vw}
+ .live .meter{min-width:0}
+}
+@media(max-width:420px){
+ .live #playing #mix{display:none}
+ .live .score{font-size:14px}
+}
+@media(max-width:346px){.live #actName{display:none}}
+@media(max-height:550px) and (orientation:landscape){#sea96{height:850px}#journal{gap:6px}}
+#coach96{width:min(444px,94vw);padding:13px;overflow:auto;max-height:94dvh}
+#coach96 h2{font-size:clamp(20px,5vw,26px);margin:5px auto 10px}
+#coach96 canvas{display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:16px;background:#c2f1f3}
+#coach96 .top96{color:#6546a2;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+#coach96 button{margin:0;min-height:38px;font-size:14px;padding:5px 9px}
+#coach96 .row96{display:flex;gap:7px;align-items:center;margin-top:10px}
+#coach96 .steps96 button{width:43px;flex:none;background:#fff}
+#coach96 .steps96 b{flex:1;font-size:16px}
+#coach96 #launch96{font-size:18px;min-height:45px;flex:2}
+#coach96 #back96{flex:1}
+#coach96 p{font-size:15px;line-height:1.32;margin:9px 4px;min-height:3.96em}
+#coach96 #dots96{display:flex;justify-content:center;gap:6px}
+#dots96 i{width:10px;height:8px;border-radius:8px;background:#cbc7d9}
+#dots96 i.on{width:25px;background:#008977}
+#coach96 #replay96,#coach96 #freeze96{font-size:12px;min-height:29px;background:#e6ddff;box-shadow:none;width:auto}
+@media(max-height:510px) and (orientation:landscape){
+ #coach96[open]{display:grid;grid-template-columns:46% 1fr;gap:14px;align-items:center;width:min(780px,95vw)}
+ #coach96 p{font-size:13px}#coach96 h2{font-size:18px}
+}
+@media(max-height:610px) and (orientation:portrait){#coach96 p{font-size:13px}#coach96 canvas{max-width:305px;margin:auto}}
+#coach96 .steps96 button{font:800 24px/1 sans-serif}
+#coach96 #dots96{margin-bottom:8px}
+#coach96 #freeze96{margin-bottom:2px}
+#coach96 .top96{letter-spacing:.55px}
+#seaArrows button{font-size:12px}
+@media(max-width:375px){#worldTools button,#worldTools #showWins{font-size:11px}}
+#coach96{width:min(495px,95vw);max-height:96dvh;padding:12px 14px 15px}
+#coach96 #screen97{overflow:hidden;background:#202743;border:2.5px solid var(--ink);border-radius:16px;position:relative;isolation:isolate}
+#coach96 #example96{width:100%;max-width:none;height:auto;border:none;border-radius:0;display:block}
+#controls97{display:block;pointer-events:none}
+#coach96 #move96{line-height:1.12}
+#coach96 p{min-height:3em}
+#dots96 i{min-width:5px}
+#coach96 #launch96{margin:0}
+#coach96 .row96{margin-top:8px}
+@media(max-height:740px) and (orientation:portrait){
+ #coach96{padding:9px}
+ #screen97{width:min(100%,56vh);margin:auto}
+ #coach96 p{font-size:14px;margin:6px 2px}
+ #coach96 h2{font-size:19px;margin:3px 0 6px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #coach96[open]{width:min(960px,96vw);grid-template-columns:48% 1fr;gap:14px;padding:10px}
+ #screen97{width:min(100%,101vh);margin:auto}
+ #coach96 p{font-size:14px}
+}
+#coach96 #screen97{aspect-ratio:10/9;display:flex;flex-direction:column}
+#coach96 #example96{flex:1 1 0;min-height:0;height:0}
+#controls97{flex:none}
+#coach96 p{min-height:3.96em}
+@media(max-height:740px) and (orientation:portrait){
+ #screen97{width:min(100%,max(235px,(100dvh - 306px)*1.055))}
+}
+@media(max-width:365px) and (orientation:portrait){
+ #coach96 p{font-size:13px;min-height:5.28em}
+ #coach96 .top96{font-size:10px}
+ #coach96 .steps96 b{font-size:14px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #screen97{width:min(100%,max(175px,(100dvh - 103px)*1.065))}
+ #coach96 .top96{font-size:10px}
+ #coach96 h2{margin:3px auto 5px}
+ #coach96 p{min-height:5.28em;margin:4px 0}
+}
 </style></head><body>
+<dialog id="coach96" aria-labelledby="name96">
+<div><div class="top96" id="stage96"></div><h2 id="name96"></h2>
+<div id="screen97"><canvas width="940" height="620" id="example96" aria-label="Move demonstration"></canvas><div id="controls97" aria-hidden="true" inert></div></div></div>
+<div><div class="row96 steps96"><button id="prev96" aria-label="Previous move">‹</button><b id="move96"></b><button id="next96" aria-label="Next move">›</button></div>
+<p id="words96"></p>
+<div id="dots96"></div><button id="replay96">Replay demo</button> <button id="freeze96">Pause example</button>
+<div class="row96"><button id="back96">Map</button><button class="big" id="launch96" autofocus>Play</button></div></div>
+</dialog>
 <dialog id="opening" aria-label="Synapse Scramble · Immune Isles">
 <canvas id="openingCanvas" width="960" height="1240" tabindex="-1" aria-label="Six cells, including a dendritic cell, land together on the Immune Isles."></canvas>
 <div id="introActions"><button class="big" id="startIntro">Start adventure</button><button id="skipIntro" hidden>Replay intro</button></div>
 <button id="jump" hidden>Skip intro ›</button></dialog>
 <main>
 <header>
-<div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Immune Isles &nbsp; / &nbsp; v0.95.13</div><h1>Synapse <em>Scramble</em></h1></div></div>
+<div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Immune Isles &nbsp; / &nbsp; v0.97</div><h1>Synapse <em>Scramble</em></h1></div></div>
 <div class="tools"><button id="music" class="icon" aria-label="Music volume and test" title="Music volume and test">♫</button><button id="sound" title="Sound effects" aria-label="Toggle sound effects" class="icon"></button><button id="help" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3"/></svg><span>How to play</span></button></div>
 </header>
 <section id="atlas" aria-label="Immune Isles world map">
-<div class="box" id="isles"><canvas id="mapPic" aria-hidden="true"></canvas><nav id="ports" aria-label="Select a stage"></nav></div>
+<div class="box" id="isles"><div id="sea96"><canvas id="mapPic" aria-hidden="true"></canvas><nav id="ports" aria-label="Select a stage"></nav></div></div>
 <div class="box" id="journal">
-<div id="routeTop"></div>
+<div id="routeTop"></div><div id="seaArrows"><button id="north96">↑ Next island</button><button id="south96">↓ Previous island</button></div>
 <canvas id="portrait" aria-hidden="true"></canvas>
 <div aria-live="polite"><div id="chapter"></div><h2 id="isleTitle"></h2><span id="heroType"></span><span id="duration"></span></div>
 <div id="springBox" hidden><b id="springName"></b><canvas id="springIcon" width="288" height="68"></canvas></div><p id="brief"></p>
@@ -595,7 +673,7 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 <section class="box" id="arcade" aria-label="Synapse arena">
 <div class="hud"><div class="score" aria-label="Time left"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9" fill="#fff9e8"/><path d="M12 7v6l4 2M9 2h6M18 7l3-3" fill="none" stroke="#f7856d" stroke-width="2.7" stroke-linecap="round"/></svg><span id="timer">0:30</span></div>
 <div class="meter"><div class="read"><span id="actName">T cell activation</span><span id="charge">0%</span></div><div class="bar"><div id="fill"></div></div></div>
-<div class="score" aria-label="Points"><svg viewBox="0 0 26 26"><path d="M13 1l4 8 8 1-6 6 2 9-8-4-8 4 2-9-6-6 8-1z" fill="#ffce49"/></svg><span id="points">0</span></div><div id="playing" hidden><div class="actions"><button id="mix" title="Music and volume" aria-label="Music and volume">♫</button><button id="levelHelp" title="Review this level’s example">How to play</button><button class="small" id="pause" aria-label="Pause" title="Pause"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="1" rx="1" width="4" height="14"/><rect x="10" y="1" rx="1" width="4" height="14"/></svg></button><button class="small" id="redo">↻　Restart</button></div></div>
+<div class="score" aria-label="Points"><svg viewBox="0 0 26 26"><path d="M13 1l4 8 8 1-6 6 2 9-8-4-8 4 2-9-6-6 8-1z" fill="#ffce49"/></svg><span id="points">0</span></div><div id="playing" hidden><div class="actions"><button id="demo96" title="How to play (H)">How to</button><button id="mix" title="Music and volume" aria-label="Music and volume">♫</button><button class="small" id="pause" aria-label="Pause" title="Pause"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="1" rx="1" width="4" height="14"/><rect x="10" y="1" rx="1" width="4" height="14"/></svg></button><button class="small" id="redo">↻　Restart</button></div></div>
 </div>
 <div class="arena"><canvas id="board" tabindex="0" aria-label="Drag a floating pair to gold or a TCR, then pull it across. Drag CARs directly to gold. For an engager, press a number first to attach. Hold that number, then release on green. Tap a blue spark or press F. Fire calcium with B. Tap CD45 or press Space to nudge CD45. Swipe grey blockers or press X. Tap pink return arrows or press R."></canvas><div id="message" role="status" hidden></div></div>
 <div id="pathway" hidden aria-label="Intracellular signalling">
@@ -625,27 +703,16 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 <div id="tactic" hidden></div>
 <details id="science"><summary>Inside the synapse</summary><div id="notes"></div></details>
 </aside></div>
-<div class="under"><span id="best"></span><span>v0.95.13 · Playtest</span></div>
+<div class="under"><span id="best"></span><span>v0.97 · Playtest</span></div>
 </main>
 <dialog id="stage" aria-labelledby="filmName"><div id="filmName"></div>
 <canvas id="film" width="960" height="880" aria-label="Immune cell celebration"></canvas>
-<nav><button id="replayFilm">Replay</button><button id="nextFilm">Next win</button><button id="leaveFilm">Back to game</button></nav></dialog>
-<dialog id="lesson" aria-labelledby="lessonTitle" aria-describedby="lessonGoal">
- <div class="eyebrow" id="lessonNumber"></div><h2 id="lessonTitle"></h2><p id="lessonGoal"></p>
- <div id="lessonBody">
-  <figure id="lessonPreview" aria-label="Animated gameplay example">
-   <canvas id="lessonDemo" width="640" height="360" aria-label="Gameplay demonstration. The same moves are written next to it."></canvas>
-   <figcaption id="lessonDemoControls"><button id="lessonDemoToggle">Pause demo</button><button id="lessonDemoReplay">Replay demo</button><span id="lessonDemoStep"></span></figcaption>
-  </figure>
-  <ol id="lessonStory" aria-label="Example moves"></ol>
- </div>
- <p id="lessonTime">The timer starts when you tap Start.</p>
- <nav><button id="lessonBack">Back</button><button id="lessonStart" autofocus>Start level</button></nav>
-</dialog>
-<dialog id="modal" aria-labelledby="heading"><div class="eyebrow" id="over"></div><h2 id="heading"></h2><div id="info"></div><div id="buttons"></div></dialog>
+<nav><button id="replayFilm">Replay</button><button id="nextFilm">Next win</button><button id="leaveFilm">Back to game</button></nav></dialog><dialog id="modal" aria-labelledby="heading"><div class="eyebrow" id="over"></div><h2 id="heading"></h2><div id="info"></div><div id="buttons"></div></dialog>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), board=$('board'), ctx=board.getContext('2d');
+// Each demonstration uses a second, silent instance of this same game.
+function makeScramble(scope,training=false){
+const $=id=>scope.getElementById(id), board=$('board'), ctx=board.getContext('2d');
 const ink='#202743',cream='#fff9e8',yellow='#ffce49',mint='#54debc',blue='#63caff',red='#ff756f',violet='#b99afa',tau=2*Math.PI;
 const CDR_COLORS=['#ff544f','#4ce59c','#4583ff'];
 function drawHair(ctx,tip, mirror=false) {
@@ -747,11 +814,11 @@ const finalLevel=levels.length-1;
 const lock='<svg width="15" height="16" viewBox="0 0 18 18"><rect x="2" y="7" width="14" height="10" rx="3" fill="currentColor"/><path d="M5 8V5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>';
 let save={bonusBest:{},stars:[],scores:[],sound:true,music:true,volume:80};
 try{
- const old=JSON.parse(localStorage.getItem('scramble-isles-9')||'{}');
+ const old=training?{}:JSON.parse(localStorage.getItem('scramble-isles-9')||'{}');
  Object.assign(save,old);
  if(!('music' in old)&&old.sound===false)save.music=false
 }catch{}
-function store(){try{localStorage.setItem('scramble-isles-9',JSON.stringify(save))}catch{}}
+function store(){if(training)return;try{localStorage.setItem('scramble-isles-9',JSON.stringify(save))}catch{}}
 let audio;
 function soundIcon(){
  $('music').setAttribute('aria-pressed',save.music);
@@ -759,7 +826,7 @@ function soundIcon(){
  $('sound').innerHTML='<svg width="23" height="23" viewBox="0 0 24 24"><path d="M2 8h5l6-5v18l-6-5H2Z" fill="currentColor"/><path d="'+(save.sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m-6 0 6-6')+'" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/></svg>';
  $('sound').setAttribute('aria-pressed',save.sound)
 }
-function unlock(){
+function unlock(){if(training)return;
  if(!save.sound&&!save.music)return;
  try{
   if(!audio||audio.state==='closed'){
@@ -793,14 +860,71 @@ const charts=[
  {title:'High Wire',root:64,bpm:110,meter:8,scale:[0,2,3,5,7,8,10],bass:[0,5,2,6,0,5,3,4],
   bars:['1.2.35.8','6..58...','3.5.78.9','7..52...','8.7.53.1','6..54...','4.3.24.6','5...2...']}
 ];
-const cellVoices={CAR:'pluck',ENG:'flute',MAC:'wood',NK:'pulse',B:'bell',DC:'flute'};
-const voiceNames={CAR:'T cell plucks',ENG:'Engager duet',MAC:'Macrophage bass',NK:'NK drums',B:'B cell bells',DC:'Dendritic flute'};
+charts.push({title:'Canopy Chorus',root:65,bpm:104,meter:8,scale:[0,2,4,5,7,9,10],bass:[0,4,3,2,5,4,3,0],
+ bars:['1.35.6.5','32.1.2.3','5.86.53.','4.32.1..','8.79.8.6','53.2.3.5','6.85.32.','1...5.1.']});
+// Two original call-and-response phrases per level. Bars 3–8 vary the
+// answer, bass movement and voicing, then resolve back to the first bar.
+const tunes96=[
+ ['Little Leap',112,62,'135.6.53','2.31.5..','1...1.1.'],
+ ['Two by Two',119,65,'3.56.853','2.4.3.1.','1..1..1.'],
+ ['Snack Attack',105,60,'1.13.565','4.2.321.','1..11...'],
+ ['Violet Flash',135,64,'83.57.85','6.54.31.','1.1.11..'],
+ ['Slipstream',126,67,'5.43.235','6.8.753.','1...11.1'],
+ ['Sugar Keys',117,62,'1.58.9.8','6.35.2.1','1..1..1.'],
+ ['Purple Raincoat',129,64,'6.67.86.','54.3.21.','11..1.1.'],
+ ['Sweep Street',137,65,'13.2.456','8.65.32.','1.1..1.1'],
+ ['Double Helix',116,60,'1.32.435','46.57.8.','1..1.1..'],
+ ['Night Patrol',138,62,'5.5.8.75','3.421.2.','11..1.11'],
+ ['Munch March',111,65,'11.5.431','2.623.1.','1.11..1.'],
+ ['Red Light Run',132,63,'8.76.532','45.2.31.','1..11.1.'],
+ ['Colour Code',121,69,'3.13.568','97.8.53.','1...1..1'],
+ ['Peekaboo',128,64,'1..5.8.6','3.5..2.1','1.1..11.'],
+ ['On the Loose',142,65,'56.85.43','2.35.681','1.1.1.11'],
+ ['Summit Sprint',148,62,'18.75.68','9.856.31','11.11.1.'],
+ ['First Delivery',114,65,'1.23.53.','6.8.6531','1..1.1..'],
+ ['Shape Shifter',126,60,'56.3.18.','9.76.535','1.11.1..'],
+ ['Passing Notes',133,67,'3.54.678','6.23.531','1..1.11.'],
+ ['All Together',144,62,'1358.9.8','76.53.21','11.1.11.'],
+ ['Picnic Parade',108,62,'3.13.51.','65.4.321','1..11.1.'],
+ ['Shield Breaker',139,60,'58.36.53','2.34.5.1','11.1..1.'],
+ ['Ricochet',145,65,'85.7.685','43.2.31.','11.11..1'],
+ ['Lunch Rush',125,63,'1.51.356','3.453.1.','1.11.1.1']
+];
+const bonusKeys96=[2,3,9,10];
+const trackKey96=()=>bonus95?20+bonusKeys96.indexOf(stopID):stopID;
+const tuneName=()=>tunes96[trackKey96()][0];
+function levelTrack(id){
+ const [,tempo,root,a,b,rhythm]=tunes96[id],isle=charts[Math.floor((id>=20?bonusKeys96[id-20]:id)/4)];
+ const shift=(p,n)=>Array.from(p,x=>x==='.'?x:String(clamp(+x+n,1,9))).join('');
+ const bass=[[0,3,5,4,0,5,3,4],[0,5,2,4,3,0,4,0],[0,4,5,2,3,5,4,0],[0,2,3,4,5,3,4,0]][id%4];
+ return {...isle,root,tempo,rhythm,bass,meter:8,bars:[a,b,shift(a,1),shift(b,-1),a,shift(b,2),shift(a,2),b.slice(0,5)+'1..']}
+}
+const scores96=tunes96.map((_,i)=>levelTrack(i));
+let previewKey96=null;
+const voiceSet96=['pluck','flute','wood','pulse','flute','bell','pulse','pluck','flute','pulse','wood','bell','bell','flute','pluck','pulse','bell','wood','flute','pulse','wood','pulse','bell','pluck'];
+function fillSongs(){
+ const select=$('choose96');select.replaceChildren();
+ const group=(title,offset,items)=>{
+  const opt=document.createElement('optgroup');opt.label=title;
+  items.forEach((song,i)=>opt.append(new Option(song,String(offset+i))));
+  select.append(opt)
+ };
+ group('Island map',-5,charts.map(a=>a.title));
+ group('Campaign',0,tunes96.slice(0,20).map(([s],i)=>(i+1)+' · '+s));
+ group('Bonus',20,tunes96.slice(20).map(([s],i)=>classic95[bonusKeys96[i]]+' · '+s));
+ select.value=String(live()?trackKey96():Math.floor(stopID/4)-5);
+ select.onchange=()=>{stopMusic();$('previewSound').click()}
+}
+
+
+const cellVoices={DC:'bell',CAR:'pluck',ENG:'flute',MAC:'wood',NK:'pulse',B:'bell'};
+const voiceNames={DC:'Dendritic chimes',CAR:'T cell plucks',ENG:'Engager duet',MAC:'Macrophage bass',NK:'NK drums',B:'B cell bells'};
 const degree=(d,k)=>d.root+d.scale[(k%7+7)%7]+12*Math.floor(k/7);
 function scoreNotes(style,island,kind,n,energy,hot,play){
  const intro=style==='intro',fast=style==='play';
- const d=charts[island],meter=fast||intro?8:d.meter;
+ const sid=previewKey96??trackKey96(),d=fast?scores96[sid]:charts[island],meter=fast||intro?8:d.meter;
  const k=n%meter,b=Math.floor(n/meter)%8;
- const beat=30/(intro?120:fast?(hot?154:[116,128,113,132][island]+energy*.115):d.bpm);
+ const beat=30/(intro?120:fast?(hot?158:d.tempo+(synDC&&!testing?11:0)+energy*.115):d.bpm);
  const length=beat*(!fast&&!intro&&island===2?(k%2?.79:1.21):1);
  const note=(type,midi,len,vol,pan=0,lag=0)=>play(type,midi,beat*len,vol,pan,beat*lag);
  if(intro){
@@ -813,29 +937,32 @@ function scoreNotes(style,island,kind,n,energy,hot,play){
   if(n===55)note('bell',d.root+12,3,.1);
   return length
  }
- const root=d.bass[b],bass=degree(d,root)-24,lead=cellVoices[kind];
+ const root=d.bass[b],bass=degree(d,root)-24,lead=fast?voiceSet96[sid]:cellVoices[kind];
  const phrase=d.bars[b],idx=fast&&meter!==d.meter?Math.floor(k*d.meter/meter):k;
  const melody=phrase[idx];
  if(fast){
   // The rhythm changes on entering a challenge, retaining its island motif.
-  if(k===0||k===4||k===6&&kind==='MAC')note('wood',bass+(k===4?7:0),1.95,.165);
-  if(k===0||k===4||hot&&k%2===0||kind==='NK'&&k===3)note('kick',41,.8,.125);
+  const groove=sid%4;
+  if([[0,4],[0,3,6],[0,2,5],[0,4,6,7]][groove].includes(k))note(groove===1?'round':'wood',bass+(k===4||k===3?7:0),groove===3?1.25:1.95,.165);
+  if(groove===1&&k===0)for(const o of [0,2,4])note('pad',degree(d,root+o)-12,6,.044,(o-2)*.28);
+  if(groove===2&&k===5)note('wood',degree(d,root)-12,1.6,.073,.41,.43);
+  if(d.rhythm[k]==='1'||hot&&k%2===0||kind==='NK'&&k===3)note('kick',41,.8,.125);
   if(k%2)note('tick',75,.36,kind==='NK'?.06:.035,k<4?-.24:.24);
   if(k===2||k===6)note('snap',73,.54,.049);
-  const run=[0,4,2,7,4,2,4,6][k];
+  const run=[[0,4,2,7,4,2,4,6],[7,4,2,0,4,7,2,4],[0,2,4,2,5,4,2,0],[0,7,4,2,6,4,0,2]][groove][k];
   if(k%2||hot||energy>=55)note('pluck',degree(d,root+run)-12,.83,.062,-.4);
   if(melody!=='.'){
    const m=degree(d,+melody-1);
    note(lead,m+(kind==='MAC'?0:12),1.5,.108,.22);
-   note('pluck',m,1.45,.067,-.16)
+   note(['pluck','bell','wood','pulse'][groove],m,1.45,.067,-.16,groove===1?.42:0)
   }
   if(hot)note('bell',degree(d,root+run)+12,.62,.034,.5,.42)
  }else{
-  const bassHit=[[0,4],[0,3],[0,3,5],[0,4,6]][island].includes(k);
+  const bassHit=[[0,4],[0,3],[0,3,5],[0,4,6],[0,3,6]][island].includes(k);
   if(bassHit)note(island===2?'wood':'round',bass+(k&&k!==5?7:0),island===1?2.6:2.9,.144);
   if(k===0)for(let j of [0,2,4])note('pad',degree(d,root+j)-12,meter*.97,.038,(j-2)*.32,j*.035);
-  const arp=[[0,4,2,4,7,4,2,4],[0,2,4,7,4,2],[0,2,4,2,7,4,2,4],[0,4,7,4,2,4,7,9]][island][k];
-  if(k%2||island===1||island===3)note(['wood','bell','pluck','flute'][island],degree(d,root+arp)-(island===1?0:12),1.54,.057,-.44);
+  const arp=[[0,4,2,4,7,4,2,4],[0,2,4,7,4,2],[0,2,4,2,7,4,2,4],[0,4,7,4,2,4,7,9],[0,4,2,7,4,2,7,4]][island][k];
+  if(k%2||island===1||island===3)note(['wood','bell','pluck','flute','wood'][island],degree(d,root+arp)-(island===1?0:12),1.54,.057,-.44);
   if(island===2&&k%2===0||island===3&&k===0)note('kick',37,.86,.085);
   if(kind==='NK'&&[0,3,4,6].includes(k))note('snap',69,.53,.057);
   if(k%2&&island!==1)note('tick',77,.34,.026,.32);
@@ -888,7 +1015,7 @@ function voice95(ac,bus,atTime,type,midi,len,gain,pan,delay){
 let track95='',trackIsland=0,trackKind='CAR';
 function mapTheme(){
  if(openingMode||phase!=='lobby'||modal.open||stage.open||testing||document.hidden||!save.music||!audio)return;
- const i=islandIndex(),k=trip()[1];
+ const i=Math.floor(stopID/4),k=trip()[1];
  if(track95==='map'&&i===trackIsland&&beatTimer){trackKind=k;return}
  stopMusic(.16);trackIsland=i;trackKind=k;track95='map';step=0;startMusic()
 }
@@ -900,13 +1027,13 @@ function stopMusic(fade=.045){
   prev.gain.setTargetAtTime(.00001,audio.currentTime,fade*.3);
   setTimeout(()=>prev.disconnect(),fade*1700+50)
  }
- track95='';nextBeat=0
+ track95='';nextBeat=0;previewKey96=null
 }
 function startMusic(){
  if(!save.music||!audio)return;
  if(!track95){
   if(!testing&&(!live()||paused))return;
-  track95='play';trackIsland=islandIndex();trackKind=trip()[1];step=0
+  track95='play';trackIsland=Math.floor(stopID/4);trackKind=trip()[1];step=0
  }
  if(!beatTimer)beatTimer=setInterval(musicTick,50);musicTick()
 }
@@ -920,24 +1047,24 @@ function musicTick(){
  nextBeat=Math.max(nextBeat,now+.01);
  while(nextBeat<now+.18){
   if(track95==='intro'&&step>=56)return;
-  nextBeat+=scoreNotes(track95,trackIsland,trackKind,step,charge||0,!!frenzy&&!testing,(...args)=>voice95(audio,band,nextBeat,...args));step++
+  nextBeat+=scoreNotes(track95,trackIsland,trackKind,step,testing?0:charge||0,!!frenzy&&!testing,(...args)=>voice95(audio,band,nextBeat,...args));step++
  }
 }
 function syncMixer(){
  const label=$('mixNote');
  if(!label)return;
- $('trackInfo').textContent=charts[islandIndex()].title+' · '+voiceNames[trip()[1]]+(live()?' · Stage mix':' · Map mix');
+ $('trackInfo').textContent=testing?'♫ '+$('choose96').selectedOptions[0].textContent:live()?'♫ '+tuneName():'♫ '+charts[Math.floor(stopID/4)].title+' · '+voiceNames[trip()[1]];
  $('previewSound').textContent=testing?'Stop test':'Test music';
  $('volume').value=musicVolume()*100;
  $('volumeOut').textContent=Math.round(musicVolume()*100)+'%';
  $('pauseFX').textContent='Effects '+(save.sound?'on':'off');
- label.textContent=!save.music?'Music muted':testing?(audio?.state==='running'?'Playing a 6-second sample':'Audio blocked · tap to retry'):'Changes are saved on this device.'
+ label.textContent=!save.music?'Music muted':testing?(audio?.state==='running'?'Playing a 12-second sample':'Audio blocked · tap to retry'):'Changes are saved on this device.'
 }
 function mixerMarkup(){
- return '<section id="mixpanel"><div id="trackInfo"></div><label for="volume">Music volume <output id="volumeOut"></output></label><input type="range" id="volume" min="0" max="100" step="5"><div class="actions"><button id="previewSound"></button><button id="pauseFX"></button></div><div id="mixNote" role="status"></div></section>'
+ return '<section id="mixpanel"><div id="trackInfo"></div><select id="choose96" aria-label="Preview a soundtrack" style="width:100%;padding:8px;border:2px solid #202743;border-radius:10px;font:inherit;background:white;color:#202743;margin:3px auto 10px"></select><label for="volume">Music volume <output id="volumeOut"></output></label><input type="range" id="volume" min="0" max="100" step="5"><div class="actions"><button id="previewSound"></button><button id="pauseFX"></button></div><div id="mixNote" role="status"></div></section>'
 }
 function setupMixer(){
- syncMixer();
+ fillSongs();syncMixer();
  $('volume').oninput=e=>{
   save.volume=+e.target.value;save.music=save.volume>0;
   if(!save.music)stopMusic();
@@ -949,8 +1076,10 @@ function setupMixer(){
   if(testing&&audio?.state==='running'){stopMusic();syncMixer();return}
   if(!save.music){save.music=true;save.volume=save.volume||80;store();soundIcon()}
   stopMusic();testing=true;step=0;unlock();
-  track95=live()?'play':'map';trackKind=trip()[1];trackIsland=islandIndex();startMusic();syncMixer();
-  previewTimer=setTimeout(()=>{stopMusic();syncMixer()},6000)
+  const key=Number($('choose96').value);
+  const id=key<0?(key+5)*4:key>=20?bonusKeys96[key-20]:key;
+  previewKey96=key<0?null:key;track95=key<0?'map':'play';trackKind=trips[id][1];trackIsland=Math.floor(id/4);startMusic();syncMixer();
+  previewTimer=setTimeout(()=>{stopMusic();syncMixer()},12000)
  }
 }
 function openMixer(){
@@ -961,8 +1090,8 @@ function openMixer(){
 }
 $('music').onclick=openMixer;
 $('mix').onclick=openMixer;
-document.addEventListener('pointerup',()=>{if(live()&&!paused&&audio?.state!=='running')unlock()},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&testing){stopMusic();syncMixer()}});
+if(!training)document.addEventListener('pointerup',()=>{if(live()&&!paused&&audio?.state!=='running')unlock()},{passive:true});
+if(!training)document.addEventListener('visibilitychange',()=>{if(document.hidden&&testing){stopMusic();syncMixer()}});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let W,H,topY,botY,S,phase='lobby',level=0,car=false,t=0,anim=0,left=0,charge=0,score=0,gap=1,nextEnemy,lossAt,combo,bops,bonds,drains,chainTime,shield,boost,adhCD,boostCD,pingTime=0,freeze=0,hitFlash=0,lossIndex=-1,lastSide=0;
 let foes=[],lanes=[],bits=[],words=[],paused=false;
@@ -978,7 +1107,7 @@ function links(l,lit=false){
 let plc=0,ip3=0,calcineurin=0,nfat=0,heartTime=0,heartKick=0;
 let clutter=[],sweeps=0,recalls=0,lost=0,uptake=null,nextUptake=0;
 const covered=l=>clutter.find(d=>d.l===l&&d.wait<=0);
-const recName=()=>car?'CAR':'TCR';
+const recName=()=>synDC?'TCR':car?'CAR':'TCR';
 function prepareField(){
  plc=ip3=calcineurin=nfat=heartTime=heartKick=0;
  sweeps=recalls=lost=0;uptake=null;nextUptake=3.8;
@@ -1222,7 +1351,7 @@ function frenzyTick(dt){
 }
 let hover=-1,press=null,lastWidth=0;
 let cards=[],started=false;
-const live=()=>phase==='play',modal=$('modal'),lights=[...document.querySelectorAll('.battery i')];
+const live=()=>phase==='play',modal=$('modal'),lights=[...scope.querySelectorAll('.battery i')];
 function resize(){
  if(phase==='lobby'){resizeMap();return}
  if(mini)mini.held=null;
@@ -1299,7 +1428,7 @@ function mechanics(dt,demo){
    const l=lanes[i],d=u-(l.u+receptors[l.rec].u)*.5;
    if(demo&&phase==='lobby'?i!==1&&i!==4:!l.hp)continue;
    const preferred=demo?.766:ideal(l);
-   rate+=10*(preferred-g)*gauss(d,.36);
+   rate+=(stopID>=8&&!demo&&(l.age<1.1||shield||links(l))?18:10)*(preferred-g)*gauss(d,.36);
    if(shield||l.clasp)rate+=4*(.94-g)*gauss(Math.abs(d)-.49,.14)
   }
   if(press?.pull&&press.reach>0){
@@ -1312,7 +1441,7 @@ function mechanics(dt,demo){
  }
  for(let j=0;j<=N;j++)sheet[j]=clamp(sheet[j]+rates[j]*dt,.675,1.165);
  if(stopID>=8&&!demo)checkContact(dt);
- else keepWithinSpan()
+ keepWithinSpan()
 }
 function relay(dt){
  // Local kinase / phosphatase competition, then a shared downstream response.
@@ -1419,7 +1548,7 @@ function hud(){
  const count=cards.filter(loose).length;
  if(live()){
   put($('gap'),count+' ready');
-  document.body.classList.toggle('fever',frenzy>0);
+  if(!training)document.body.classList.toggle('fever',frenzy>0);
   cards.forEach((card,i)=>{
    const slot=$('kit').children[i];
    const rescue=card.lane>=0&&danger(lanes[card.lane]);
@@ -1454,20 +1583,22 @@ const trips=[
  ['Memory match','B',1,'Read MATCH COLOUR or MATCH SHAPE before the half-second flash. Only that trait counts.'],
  ['Hide and seek','ENG',7,'Slide TCRs beneath gold. When a target flashes pink, move its bridge to another target within spring reach.'],
  ['The great escape','CAR',8,'Save fragile CAR bonds on a sparse field. Follow the star and use adhesion to hold your ground.'],
- ['The last synapse','ENG',9,'The shortest spring! Line up TCRs, dodge CD45 and chain perfect bursts to reach the summit.'],
- ['Antigen relay','DC',0,'Tap an antigen to load it onto MHC. Drag the displayed antigen to the T cell with the matching shape.']
+ ['Summit sprint','ENG',9,'The shortest spring! Line up TCRs, dodge CD45 and chain perfect bursts to reach the summit.'],
+ ['First delivery','DC',0,'Catch a microbe, tap to digest, then display a peptide. Bring its matching T cell close and activate it.'],
+ ['Shape shifter','DC',1,'Match the peptide to the MHC outline. Pick the right T cell, then push CD45 away from the contact.'],
+ ['Passing notes','DC',2,'Sort four peptides and four T cells. In the synapse, use the DNA and ribosome to add a receptor.'],
+ ['All together','DC',3,'Find the match before time runs out. Keep TCRs together, rescue fading bonds and fire bursts on gold.']
 ];
-const species={
+const species={DC:['Dendritic cell','#7de5bb','#b9f8d9'],
  CAR:['CAR T cell','#66daca','#b9f6dc'],ENG:['T cell + engager','#67b8ff','#c9eaff'],
- MAC:['Macrophage','#ffa15d','#ffe1aa'],NK:['NK cell','#c695fd','#ead5ff'],B:['B cell','#ff8db7','#ffd8e6'],DC:['Dendritic cell','#73ddca','#d2fff1']
+ MAC:['Macrophage','#ffa15d','#ffe1aa'],NK:['NK cell','#c695fd','#ead5ff'],B:['B cell','#ff8db7','#ffd8e6']
 };
-const biomes=['Lymph Lagoon','Coral Crossing','Marrow Marsh','Cytokine Peaks'];
+const biomes=['Lymph Lagoon','Coral Crossing','Marrow Marsh','Cytokine Peaks','Dendrite Delta'];
 let stopID=0,practice=false,mini=null,atlasW=0,atlasH=0,mapScale=1,mapTime=0,paintedAt=-1;
-const islandIndex=()=>Math.min(charts.length-1,Math.floor(stopID/4));
 const trip=()=>trips[stopID],sideTrip=()=>!['CAR','ENG'].includes(trip()[1]);
 const atlas=$('mapPic'),ports=$('ports');
 const countWins=()=>save.stars.filter(Boolean).length;
-const routes=i=>(i%4===0?[i+1,i+2]:i%4===1?[i+2]:[i+1]).filter(j=>j<trips.length);
+const routes=i=>i%4===0?[i+1,i+2]:i%4===1?[i+2]:i===19?[]:[i+1];
 const parents=i=>trips.map((_,j)=>j).filter(j=>routes(j).includes(i));
 const unlocked=i=>i===0||parents(i).some(j=>save.stars[j]);
 const access=i=>practice||unlocked(i);
@@ -1553,8 +1684,9 @@ function checkContact(dt){
  if(!live())return;
  for(const l of lanes){
   if(!l.hp){l.separation=0;continue}
-  l.separation=contactOutOfRange(l)?(l.separation||0)+dt:0;
-  if(l.separation>=.30){
+  // Let membrane anchors relax into place before testing a new connection.
+  l.separation=l.age>.85&&contactOutOfRange(l)?(l.separation||0)+dt:0;
+  if(l.separation>=1.15){
    release(l,.45);
    puff(l.x,l.y,blue,6);pop(l.x,l.y-12,'Too far!','#b02c44');beep(239,.09,.62)
   }
@@ -1583,18 +1715,19 @@ function configure(i){
  car=m[1]==='CAR';level=sideTrip()?0:m[2]
 }
 function coordinates(i){
- if(i===16)return {x:.267*atlasW,y:Math.max(32,.085*atlasH)};
  const row=Math.floor(i/4),j=i%4;
  let u=[.127,.39,.61,.873][j];
  if(row%2)u=1-u;
- return {x:u*atlasW,y:(.865-row*.244+(row===3?.068:0)+[0,-.056,.048,-.009][j])*atlasH}
+ return {x:u*atlasW,y:(.9-row*.2+[0,-.032,.031,-.005][j])*atlasH}
 }
-function duration9(){return sideTrip()?miniSpec().seconds:roundTime()}
+function dcTime(){return [38,37,36,41][stopID-16]}
+function duration9(){return dcStage()?miniSpec().seconds+'s + '+dcTime():sideTrip()?miniSpec().seconds:roundTime()}
 function mapCard(){
  const [name,kind,idx,desc]=trip(),done=save.stars[stopID]||0;
- const chart=charts[islandIndex()];
- $('routeTop').innerHTML='<span>'+(save.music?'♫ '+chart.title:'Music off')+' &nbsp; · &nbsp; '+(practice?'Free Play':countWins()+'/'+trips.length)+'</span><b>★ '+save.stars.reduce((v,n)=>v+(n||0),0)+' / '+(trips.length*3)+'</b>';
- $('chapter').textContent=(stopID===16?'Presentation Point':biomes[islandIndex()])+'   /   '+String(stopID+1).padStart(2,'0');
+ const chart=charts[Math.floor(stopID/4)];
+ $('north96').disabled=stopID>=16;$('south96').disabled=stopID<4;
+ $('routeTop').innerHTML='<span>'+(save.music?'♫ '+chart.title:'Music off')+' &nbsp; · &nbsp; '+(practice?'Free Play':countWins()+'/20')+'</span><b>★ '+save.stars.reduce((v,n)=>v+(n||0),0)+' / 60</b>';
+ $('chapter').textContent=biomes[Math.floor(stopID/4)]+'   /   '+String(stopID+1).padStart(2,'0');
  $('isleTitle').textContent=name;
  $('heroType').textContent=species[kind][0];
  $('heroType').style.background=species[kind][2];
@@ -1617,11 +1750,22 @@ function mapCard(){
  paintedAt=-1;drawPortrait()
 }
 function selectStop(i){
- configure(i);mapCard();unlock();mapTheme();beep(380+(i%4)*70,.12,1.18);
+ if(!trips[i])return;
+ configure(i);mapCard();look96(i,true);unlock();mapTheme();beep(380+(i%4)*70,.12,1.18);
  if(!practice&&unlocked(i)){save.last=i;store()}
  if($('depart').getBoundingClientRect().bottom>innerHeight&&innerWidth<790)$('depart').scrollIntoView({block:'nearest',behavior:reduced.matches?'auto':'smooth'})
 }
+function look96(i,instant=false){
+ const v=$('isles'),p=coordinates(i);
+ if(!atlasH)return;
+ if(instant||p.y<v.scrollTop+mapScale*65||p.y>v.scrollTop+v.clientHeight-mapScale*65){
+  v.scrollTo({top:p.y-v.clientHeight/2,behavior:instant||reduced.matches?'instant':'smooth'})
+ }
+}
 function setupWorld(){
+ $('north96').onclick=()=>selectStop((Math.floor(stopID/4)+1)*4);
+ $('south96').onclick=()=>selectStop((Math.floor(stopID/4)-1)*4);
+
  trips.forEach((_,i)=>{
   const b=document.createElement('button');b.title=(i+1)+' · '+trips[i][0];b.onclick=()=>selectStop(i);
   b.onkeydown=e=>{
@@ -1632,12 +1776,12 @@ function setupWorld(){
   };
   ports.append(b)
  });
- $('mode').onclick=()=>{practice=!practice;if(!practice&&!unlocked(stopID))configure(save.last||0);mapCard();unlock();mapTheme()};
+ $('mode').onclick=()=>{practice=!practice;if(!practice&&!unlocked(stopID))configure(save.last||0);mapCard();look96(stopID,true);unlock();mapTheme()};
  $('depart').onclick=()=>{if(access(stopID)){bonus95=false;begin()}};
  $('bonus95').onclick=()=>{if(access(stopID)&&classic95[stopID]){bonus95=true;begin()}};
  $('worldTools').append($('showWins'));
  $('showWins').innerHTML='✦ Win gallery';
- if(window.ResizeObserver)new ResizeObserver(resizeMap).observe(atlas);
+ if(!training&&window.ResizeObserver)new ResizeObserver(resizeMap).observe(atlas);
  lobby(save.last||0)
 }
 function resizeMap(){
@@ -1645,16 +1789,16 @@ function resizeMap(){
  atlasW=atlas.clientWidth;atlasH=atlas.clientHeight;
  const dpr=Math.min(2,devicePixelRatio||1);
  atlas.width=Math.round(atlasW*dpr);atlas.height=Math.round(atlasH*dpr);
- mapScale=Math.min(atlasW/470,atlasH/570,1.42);
+ mapScale=Math.min(atlasW/470,atlasH/786,1.42);
  const d=Math.max(44,84*mapScale);
  [...ports.children].forEach((b,i)=>{
   const {x,y}=coordinates(i);Object.assign(b.style,{left:x-d/2+'px',top:y-d/2+'px',width:d+'px',height:d+'px'})
  });
- buildIsles();drawMap();drawPortrait()
+ buildIsles();drawMap();drawPortrait();look96(stopID,true)
 }
 const terrain=document.createElement('canvas');
 function champ(c,x,y,r,k,m=0,angle=0){
- if(k==='DC'){at(c,x,y,angle);dendriticCameo(c,r);c.restore();return}
+ if(k==='DC'){at(c,x,y,angle);dendriticCameo(c,r*1.06);c.restore();return}
  at(c,x,y,angle,r/32);
  const [,color,light]=species[k];
  const body=k==='MAC'?'M-30 4 Q-45 -11 -27 -16 Q-22 -36 -5 -28 Q16 -42 23 -21 Q44 -18 32 3 Q39 25 14 25 Q4 39 -13 29 Q-36 34 -30 4Z':null;
@@ -1726,10 +1870,10 @@ function buildIsles(){
   const x=((i*.618)%1)*w,y=((i*.4473)%1)*h;
   oval(c,x,y,3+i%9,1.8,'#e4fffb76',null)
  }
- const colors=[['#9be880','#41ad78'],['#ffbd90','#de7873'],['#ffe07d','#e09a5c'],['#d6b6ff','#907ccb']];
- for(let r=0;r<4;r++){
-  const cy=h*(.861-r*.244),[top,low]=colors[r];
-  c.save();c.translate(w/2,cy);c.scale(r%2?-w/1000:w/1000,h/730);
+ const colors=[['#9be880','#41ad78'],['#ffbd90','#de7873'],['#ffe07d','#e09a5c'],['#d6b6ff','#907ccb'],['#85f1c2','#239e89']];
+ for(let r=0;r<5;r++){
+  const cy=h*(.9-r*.2),[top,low]=colors[r];
+  c.save();c.translate(w/2,cy);c.scale(r%2?-w/1000:w/1000,h/942);
   const island='M-464 9 Q-488 -52 -413 -56 Q-360 -87 -278 -69 Q-190 -91 -113 -80 Q-42 -98 39 -69 Q95 -43 206 -63 Q397 -93 455 -43 Q503 -2 438 29 Q481 61 357 63 Q282 54 220 74 Q141 94 67 84 Q-29 92 -106 59 Q-161 36 -221 55 Q-306 85 -393 55 Q-474 56 -464 9Z';
   for(const [off,col,stroke,d] of [[11,'#5ecfce','#a1ebed',8],[7,low,'#417381',5],[0,'#ffedb0','#71576b',3]]){
    c.save();c.translate(0,off);path(c,island,col,stroke,d);c.restore()
@@ -1744,9 +1888,6 @@ function buildIsles(){
    islandPlant(c,(r%2?1-x:x)*w,cy+y*h,s*n,r)
   }
  }
- const point17=coordinates(16);
- oval(c,point17.x,point17.y+12*s,51*s,18*s,'#f5d68e','#4f827a',2);
- oval(c,point17.x,point17.y+7*s,47*s,14*s,'#78d7bd',null);
  for(let i=0;i<trips.length;i++)for(const j of routes(i))routeLine(c,i,j,save.stars[i]>0);
 }
 function drawMap(){
@@ -1755,8 +1896,8 @@ function drawMap(){
  const c=atlas.getContext('2d'),s=mapScale;
  c.setTransform(1,0,0,1,0,0);c.drawImage(terrain,0,0);
  c.scale(atlas.width/atlasW,atlas.height/atlasH);pen(c);
- for(let i=0;i<12;i++){
-  const x=atlasW*(.06+(i*.353% .87)),y=atlasH*(.013+(i%4)*.242);
+ for(let i=0;i<15;i++){
+  const x=atlasW*(.06+(i*.353% .87)),y=atlasH*(.013+(i%5)*.20);
   spark(c,x,y,3.6+2*Math.sin(mapTime*2+i),'#eeffff')
  }
  trips.forEach((v,i)=>{
@@ -1775,7 +1916,7 @@ function drawMap(){
   }
   if(sel){for(const d of [-1,1])spark(c,d*33,-21+bob,8,'#fff683')}
   if(done)for(let j=0;j<3;j++)prizeStar(c,(j-1)*14,36,7,0,j<done);
-  if(i===trips.length-1){
+  if(i===19){
    path(c,'M-14 -35 L-17 -47 L-6 -42 L0 -52 L7 -42 L17 -48 L14 -35Z','#ffcc39',ink,2.3)
   }
   c.restore()
@@ -1796,6 +1937,190 @@ function drawPortrait(){
 }
 // An IgG sprite represents a small patch of antibodies. Distances are in
 // screen units. Only the Fc stalk stretches, even on very long drags.
+const dcStage=()=>trip()[1]==='DC';
+let synDC=null;
+function dcReset(m){
+ m.mode='catch';m.clock=0;m.held=null;m.goal=4;m.got=0;
+ m.n=stopID<18?3:4;m.good=m.hard?Math.floor(random(0,3)):1;
+ m.tokens=shuffledIndices(6).slice(0,m.n);
+ m.cells=shuffledIndices(m.n).map(i=>m.tokens[i]);m.code=-1;
+ m.want=stopID===16?-1:m.tokens[Math.floor(random(0,m.n))]
+}
+function dcGeo(m){
+ const r=Math.min(W*(m.n===4?.093:.106),H*.083),x=W/2,y=H*.466;
+ const row=(i,count,top)=>{
+  const u=i-(count-1)/2,space=Math.min(W/count,H*.39);
+  return {x:x+space*u+(reduced.matches?0:Math.sin(t*(1.35+m.hard*.52)+i)*r*(.17+.037*m.hard)),
+   y:H*(top?.19:.801)+r*.13*Math.sin(anim*3+i)}
+ };
+ return {r,x,y,row,catch:{x,y},digest:{x,y},load:{x,y:y+r*1.31},pair:{x,y:y+2.17*r}}
+}
+function dcSlot(m,g,i){return g.row(i,m.mode==='catch'?3:m.n,m.mode!=='pair')}
+function dcAct(m,i){
+ if(m.mode==='zoom'||m.won)return;
+ m.toastTime=0;m.clock=0;
+ if(m.mode==='catch'){
+  if(i!==m.good){miniFeedback('Red cell!  −2s',false);return}
+  m.mode='digest'
+ }else if(m.mode==='digest'){
+  m.mode='load';beep(294,.17,2.5)
+ }else if(m.mode==='load'){
+  if(m.want>=0&&m.tokens[i]!==m.want){miniFeedback('Match the MHC outline!  −2s',false);return}
+  m.code=m.tokens[i];m.mode='pair'
+ }else if(m.mode==='pair'){
+  if(m.cells[i]!==m.code){miniFeedback('Wrong T cell!  −2s',false);return}
+  m.mode='zoom';m.selected=i
+ }
+ m.got++;score+=60;
+ beep(355+m.got*81,.13,1.18);beep(553+m.got*72,.15,1.23,.08)
+}
+function dcDown(e,p){
+ const m=mini,g=dcGeo(m);
+ if(m.held||m.mode==='zoom'||paused||!live())return;
+ if(m.mode==='digest'){
+  if(fcDist(p,g)<1.53*g.r||Math.abs(p.y-.716*H)<.065*H&&Math.abs(p.x-g.x)<g.r*2.7)dcAct(m,0);
+  return
+ }
+ const i=[0,1,2,3].find(j=>j<(m.mode==='catch'?3:m.n)&&fcDist(p,dcSlot(m,g,j))<Math.max(g.r*1.25,22*p.pixel));
+ if(i===undefined)return;
+ m.held={...p,i,id:e.pointerId};board.setPointerCapture(e.pointerId)
+}
+function dcEnd(e){
+ const m=mini,h=m.held;if(!h||h.id!==e.pointerId)return;
+ m.held=null;
+ if(paused||!live()||e.type!=='pointerup')return;
+ const p=point(e),g=dcGeo(m);
+ if(fcDist(p,g[m.mode])<g.r*1.41||m.mode==='pair'&&fcDist(p,g.load)<g.r*1.4)dcAct(m,h.i)
+}
+function dcKey(k){
+ const m=mini;if(m.held)return;
+ if(m.mode==='digest'){if(k===' ')dcAct(m,0);return}
+ if(/^[1-4]$/.test(k)&&Number(k)<=(m.mode==='catch'?3:m.n))dcAct(m,Number(k)-1)
+}
+function dcPhase(m){
+ const points=score,miss=m.miss;
+ synDC={code:m.code,miss};
+ mini=null;car=true;level=[2,3,5,7][stopID-16];
+ document.body.classList.remove('special');$('specialTip').hidden=true;
+ reset();score=points;left=dcTime();updateUI();resize();
+ $('actName').textContent='T cell';$('part').textContent='TCRs';
+ $('boost').firstChild.nodeValue='B7 + CD28 ';
+ $('tactic').innerHTML='<b>Prime your T cell</b><br>Pull blue TCRs onto the displayed peptides. Connect neighbours, catch two bolts and fire on gold. Use B7 + CD28 to boost the burst.';
+ board.setAttribute('aria-label','Pull TCRs to the matching peptide on MHC. Catch two sparks and trigger a calcium burst.');
+ board.focus({preventScroll:true});last=performance.now();startMusic();
+ say('Pull blue TCRs to peptide–MHC!',2.2);
+ [392,523,659,784].forEach((f,i)=>beep(f,.23,1.11,i*.084))
+}
+function micro96(c,x,y,r,good=true){
+ at(c,x,y,.19,r/32);
+ if(good){
+  for(let i=-2;i<=2;i++)path(c,'M'+i*9+' -10v-11M'+i*9+' 9v11',null,ink,2.5);
+  path(c,'M-23 4Q-34 13 -37 3T-45 1',null,ink,2.4);
+  rect(c,-30,-16,60,32,16,'#81dc69',ink,2.8);
+  for(const d of [-1,1])path(c,'M'+d*16+' -13v26',null,'#30866b',5);
+  smile(c,0,0,.86,2)
+ }else{
+  oval(c,0,0,29,22,'#f56869',ink,3);oval(c,0,0,19,12,'#e1495c','#ffad9a',2);smile(c,0,0,.92)
+ }
+ c.restore()
+}
+function dcT(c,x,y,r,k,happy=false){
+ oval(c,x,y,r,r,'#7abdfa',ink,r*.073);
+ oval(c,x,y-r*.045,r*.84,r*.79,'#beeafa',null);
+ oval(c,x-r*.44,y-r*.48,r*.17,r*.09,'#fff',null,1,-.51);
+ smile(c,x,y+.1*r,r/29,happy?1:0);
+ if(k>=0){
+  oval(c,x,y-r*.86,r*.41,r*.41,cream,ink,r*.069);
+  glyph(c,x,y-r*.86,r*.269,k)
+ }
+}
+function dcDraw(dt){
+ const m=mini,c=ctx;
+ m.clock+=dt;m.toastTime=Math.max(0,m.toastTime-dt);
+ const stage=m.mode,zoom=stage==='zoom';
+ if(zoom){if(m.clock>.87){dcPhase(m);return}}
+ else{
+  left=Math.max(0,left-dt);if(!left){finish(false);return}
+ }
+ miniHUD();
+ const g=dcGeo(m),{x,y,r,row}=g,z=Math.min(W/325,H/445,1.6),h=m.held;
+ const grad=c.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#fff3c6');grad.addColorStop(.47,'#c5f6da');grad.addColorStop(1,'#9ed9ff');
+ rect(c,0,0,W,H,0,grad,null);
+ for(let i=0;i<39;i++){const w=r*(.04+.027*(i%6));oval(c,W*((i*.62+anim*.009)%1),H*(i*.35%1),w,w,'#fff4','#fff9',2)}
+ c.save();
+ const mag=zoom&&!reduced.matches?1+Math.pow(m.clock/.87,4)*6:1;
+ c.translate(x,g.load.y);c.scale(mag,mag);c.translate(-x,-g.load.y);
+ at(c,x,y);dendriticCameo(c,r*1.54);c.restore();
+ const load=stage==='load',pair=stage==='pair',grab=stage==='catch';
+ if(stage==='digest'){
+  const radius=r*(1.03+.058*Math.sin(anim*7));
+  oval(c,x,y,radius,radius,'#ffea8b',ink,3);micro96(c,x,y,r*.82);
+  tag6(c,x,H*.716,'Tap to digest',yellow,ink,z*1.14)
+ }else{
+  if(!grab){
+   const cy=g.load.y;
+   rect(c,x-r*.54,cy-r*.29,r*1.08,r*.64,r*.17,'#f5bc47',ink,2.8);
+   oval(c,x,cy,r*.426,r*.426,cream,ink,2.4);
+   if(m.code>=0)glyph(c,x,cy,r*.296,m.code);
+   else if(m.want>=0){at(c,x,cy,0,r*.015);path(c,memoryShapes[m.want],null,ink,3);c.restore()}
+   else text(c,'?',x,cy,r*.52);
+   tag6(c,x+r*1.38,cy,'MHC',cream,ink,z*.82)
+  }
+  if(zoom){dcT(c,x,g.pair.y,r,m.code,true)}
+  else{
+   const goal=g[stage];
+   c.save();c.setLineDash([6,6]);oval(c,goal.x,goal.y,r*(load?.73:1.07),r*(load?.73:1.07),'#fffeac2a','#148470',3);c.restore();
+   function item(i,p){
+    if(grab)micro96(c,p.x,p.y,r,i===m.good);
+    else if(load){oval(c,p.x,p.y,r*.76,r*.76,cream,ink,2.5);glyph(c,p.x,p.y,r*.52,m.tokens[i])}
+    else dcT(c,p.x,p.y,r*.91,m.cells[i])
+   }
+   const example=grab?m.good:load?Math.max(0,m.tokens.indexOf(m.want)):m.cells.indexOf(m.code);
+   const from=h||dcSlot(m,g,example);
+   if(h||stopID===16)guideArrow(c,from.x,from.y,goal.x,goal.y,.55+.14*Math.sin(anim*4),'#117964');
+   for(let i=0;i<(grab?3:m.n);i++){
+    if(h?.i===i)continue;
+    const end=dcSlot(m,g,i),u=load?out(ramp(m.clock,i*.048,.39+i*.048)):1;
+    const p={x:x+u*(end.x-x),y:y+u*(end.y-y)};
+    item(i,p);
+    if(u>.93)tag6(c,p.x-.72*r,p.y-.61*r,String(i+1),cream,ink,z*.78)
+   }
+   if(h)item(h.i,h);
+   if(!pair)tag6(c,x,H*.815,grab?'Leave red cells alone':m.want<0?'Choose any peptide':'Match the outline',cream,ink,z);
+   else tag6(c,x,H*.213,'Peptide on display','#ecffdc',ink,z)
+  }
+ }
+ c.restore();
+ const label={catch:'Drag the microbe to your dendritic cell',digest:'Break the microbe into peptides',load:'Drag a peptide to the gold MHC',pair:'Pull the matching T cell to MHC',zoom:'Match! Entering the synapse…'}[stage];
+ tag6(c,x,.055*H,m.toastTime?m.toast:label,m.toastTime?'#ffb8ae':zoom?'#87f2c4':cream,ink,z)
+}
+function dcWin(c,v){
+ winnerLabel(c,240,39,'Passing the signal',ramp(v,0,.6));
+ const f=out(ramp(v,.15,1.27)),happy=v>1.5;
+ at(c,95+77*f,171);dendriticCameo(c,75);c.restore();
+ dcT(c,390-84*f,178,58,happy?-1:(synDC?.code??2),happy);
+ if(happy)for(let i=0;i<15;i++){
+  const a=i*tau/15+v*.5; spark(c,240+Math.cos(a)*176,172+Math.sin(a)*101,7+4*Math.cos(v*6+i),yellow)
+ }
+}
+// Give disconnected patches a short window to rejoin the largest group.
+function checkGroup(dt){
+ if(stopID<8)return;
+ const active=lanes.filter(l=>l.hp>0).sort((a,b)=>a.u-b.u),groups=[];
+ for(const l of active){
+  const last=groups[groups.length-1];
+  if(!last||l.u-last[last.length-1].u>1.43)groups.push([l]);else last.push(l)
+ }
+ const age=a=>Math.max(...a.map(l=>l.age));
+ groups.sort((a,b)=>b.length-a.length||age(b)-age(a));
+ for(const l of active){
+  if(groups[0].includes(l)){l.alone=0;continue}
+  if(!l.alone){say('Too far! Move the red link closer',1.25);beep(290,.13,.75)}
+  l.alone=(l.alone||0)+dt;
+  if(l.alone>=2.2){release(l,.38);pop(l.x,l.y,'Detached!',red);beep(230,.2,.5)}
+ }
+}
+
 let bonus95=false;
 const classic95={2:'Snack patrol',3:'Missing shields',9:'Shield shuffle',10:'Fast food'};
 function fcRound(){
@@ -1827,7 +2152,7 @@ function fcCoat(a){
  const m=mini;if(!a)return;
  if(!a.good){miniFeedback(m.mac?'Red cell!  −2s':'Shielded!  −2s',false);return}
  const p=fcLoc(a);
- m.anchor=a;m.mode='pull';m.clock=0;m.toastTime=0;
+ m.anchor=a;m.mode='pull';m.keyPull=0;m.clock=0;m.toastTime=0;
  puff(p.x,p.y,yellow,9);beep(485,.09,1.24);beep(680,.12,1.1,.067)
 }
 function fcPull(h,g){
@@ -1867,8 +2192,8 @@ function fcTrace(p){
 }
 function fcGrow(i,f){
  const m=mini;
- if(f>m.wrap[i]+.015)m.gripAt=m.clock;
  if(Math.floor(m.wrap[i]*4)<Math.floor(f*4))beep(320+235*f,.07,1.17);
+ if(f>m.wrap[i]+.015)m.gripAt=m.clock;
  m.wrap[i]=f>.877?1:f;
  if(m.wrap[i]===1){
   m.held=null;beep(820,.115,1.19);
@@ -1932,14 +2257,21 @@ function fcKey(k){
 }
 function fcTick(dt){
  const m=mini;m.clock+=dt;
+ if(m.hard&&m.mode==='pull'){
+  const q=fcPull(m.held,fcGeo());
+  if(q.ready)m.clock=0;
+  if(m.clock>5){
+   m.keyPull=0;fcRound();fcHint('Too far away! Tag again');beep(240,.2,.6);return
+  }
+ }
  if(m.hard&&m.nk&&m.mode==='tag'&&(m.swap-=dt)<=0){
   m.swap=3.1;
   const ix=m.items.findIndex(a=>!a.good);
   m.items[ix].good=true;m.items[(ix+1)%3].good=false
  }
  if(m.mode==='wrap'&&stopID>=8&&fcGeo().slip>fcGeo().cap){
-  const anchor=m.anchor;m.held=null;m.wrap=[0,0];m.mode='pull';m.clock=0;
-  miniFeedback('Too far! Pull it close again.',false);m.anchor=anchor;return
+  m.held=null;m.wrap=[0,0];m.mode='pull';m.clock=0;
+  miniFeedback('Too far! Pull it close again.',false);return
  }
  if(!['gulp','fire'].includes(m.mode)||m.won)return;
  if(m.clock>=.59&&!m.burst){
@@ -1962,7 +2294,7 @@ function fcIg(c,x,y,r,tip=null,ok=false){
  }
  c.restore();
  if(tip){
-  coil(c,x,y,tip.ex,tip.ey,mini.hard?4:6,ok?'#49f29d':'#4de9ee',r/35);
+  coil(c,x,y,tip.ex,tip.ey,(mini?.hard??trip()[2])?4:6,ok?'#49f29d':'#4de9ee',r/35);
   oval(c,tip.ex,tip.ey,r*.18,r*.18,ok?'#54f084':'#4de9ee',ink,2)
  }
 }
@@ -2032,6 +2364,9 @@ function fcPaint(c,dt){
   msg=m.mac?'Drag IgG to a striped microbe':'Drag IgG to an unshielded cell'
  }else if(pull){
   if(!h)guideArrow(c,q.x,q.neck+.52*r,g.x,ry,.52+.18*Math.sin(anim*3),'#067f69');
+  if(m.hard&&!q.ready){
+   c.beginPath();c.arc(q.x,q.y,r*1.05,-tau/4,tau*(.75-m.clock/5));paint(c,null,m.clock>3?'#c53960':'#188773',4*z)
+  }
   fcIg(c,q.x,q.neck,r,q,q.ready);
   miniObject(c,m.anchor,q.x,q.y,r);
   if(!h)tag6(c,q.x+(q.x>W*.5?-1:1)*r*.95,q.neck+.21*r,'Fc','#a3fbef',ink,s*.87);
@@ -2094,7 +2429,7 @@ function fcPaint(c,dt){
 function miniSpec(){
  const [,kind,hard]=trip();
  const mac=kind==='MAC',nk=kind==='NK';
- if(kind==='DC')return {kind,hard,dc:true,goal:5,seconds:32,action:'T cells primed',hint:'Tap an antigen, then drag it from MHC to the matching T cell.',win:'T cells primed!'};
+ if(kind==='DC')return {kind,hard,dc:true,goal:4,seconds:[35,30,25,20][hard],action:'Presentation',hint:'Catch, digest, display, then match the T cell.',win:'T cell primed!'};
  if((mac||nk)&&!bonus95)return {kind,hard,mac,nk,fc:true,goal:mac?(hard?4:3):(hard?6:4),
  seconds:mac?(hard?40:45):(hard?35:36),action:mac?'Microbes eaten':'ADCC kills',
  hint:mac?'Tag with IgG, pull to green, then wrap both sides.':'Tag with IgG, pull to CD16 and release on green.',
@@ -2110,13 +2445,13 @@ function resetMini(){
  for(let i=0;i<(mini.colourMatch?10:6);i++)mini.items.push({i,phase:random(0,6),wait:0});
  mini.items[0].good=mini.items[2].good=true;
  if(mini.mac){mini.items[4].good=true;if(!mini.hard)mini.items[3].good=true}
- if(mini.dc)dcRound();else if(mini.fc)fcRound();else if(!mini.nk&&!mini.mac)nextShape();
+ if(mini.dc)dcReset(mini);else if(mini.fc)fcRound();else if(!mini.nk&&!mini.mac)nextShape();
  specialUI()
 }
 function specialUI(){
  $('specialTip').innerHTML='<strong>'+species[mini.kind][0]+'</strong> · '+mini.hint;
  $('board').setAttribute('aria-label',mini.hint+(mini.colourMatch?'. Use 1 to 9 or 0 for antigen 10.':'. Use the numbered keys 1 to 6 to choose an object.'));
- if(mini.dc)$('board').setAttribute('aria-label',mini.hint+' Keys 1–3 pick an antigen; keys 4–6 present it.');
+ if(mini.dc)$('board').setAttribute('aria-label','Keys 1–3 or 1–4 select a numbered item. Space digests the microbe.');
  if(mini.fc)$('board').setAttribute('aria-label',mini.hint+' Use 1 to 3 to tag, then press Space twice to engage.'+(mini.mac?' Press A and D four times each to wrap.':''));
  if(bonus95)$('specialTip').innerHTML='<strong>Bonus · '+classic95[stopID]+'</strong> · '+mini.hint;
  $('actName').textContent=mini.action;
@@ -2269,67 +2604,6 @@ function collect(a){
   puff(h.x,h.y,yellow,36)
  }
 }
-function dcRound(){
- const m=mini;
- m.antigens=shuffledIndices(6).slice(0,3);
- m.tCells=shuffledIndices(3).map(i=>m.antigens[i]);
- m.cargo=null
-}
-function dcBoard(){
- const r=Math.min(W*.082,H*.065);
- return {r,dc:{x:W*.5,y:H*.48},mhc:{x:W*.5,y:H*.59},
-  antigens:[.23,.5,.77].map(x=>({x:x*W,y:H*.235})),
-  tCells:[.23,.5,.77].map(x=>({x:x*W,y:H*.805}))}
-}
-function dcNear(p,list,r){return list.findIndex(q=>Math.hypot(q.x-p.x,q.y-p.y)<=Math.max(r,22*(p.pixel||1)))}
-function dcSelect(i){
- if(mini.won||mini.cargo!==null||i<0||i>=3)return;
- mini.cargo=mini.antigens[i];mini.toastTime=0;beep(520,.1,1.08)
-}
-function dcPresent(i){
- const m=mini;
- if(m.won||m.cargo===null||i<0||i>=3)return;
- if(m.tCells[i]!==m.cargo){miniFeedback('Wrong T cell!  −2s',false);return}
- m.got++;score+=150;miniFeedback('T cell primed!',true);
- if(m.got>=m.goal){m.won=.25;m.cargo=null;return}
- dcRound()
-}
-function dcDown(e,p){
- const m=mini;if(paused||m.won||m.held)return;
- const g=dcBoard();
- if(m.cargo===null){dcSelect(dcNear(p,g.antigens,g.r*1.4));return}
- if(dcNear(p,[g.mhc],g.r*1.3)<0)return;
- m.held={...p,id:e.pointerId};board.setPointerCapture(e.pointerId)
-}
-function dcEnd(e){
- const m=mini;if(m.held?.id!==e.pointerId)return;
- m.held=null;
- if(e.type==='pointerup'&&!paused&&live()){const g=dcBoard();dcPresent(dcNear(point(e),g.tCells,g.r*1.5))}
-}
-function dcKey(k){
- if(paused||mini.held)return;
- if(/^[1-3]$/.test(k))dcSelect(+k-1);
- if(/^[4-6]$/.test(k))dcPresent(+k-4)
-}
-function drawDC(c){
- const m=mini,g=dcBoard(),r=g.r,z=Math.min(W/330,H/410,1.5);
- const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#fff5d8');bg.addColorStop(1,'#b5f0e1');rect(c,0,0,W,H,0,bg,null);
- tag6(c,W*.5,H*.075,m.won?m.win:m.cargo===null?'1 · Tap an antigen':'2 · Drag MHC to the same shape',cream,ink,z);
- g.antigens.forEach((p,i)=>{
-  oval(c,p.x,p.y,r*.94,r*.94,'#fffbee',ink,2.3);glyph(c,p.x,p.y,r*.64,m.antigens[i]);
-  text(c,i+1,p.x,p.y+r*1.32,r*.45,ink,'center',.75)
- });
- champ(c,g.dc.x,g.dc.y,r*1.35,'DC');
- if(m.cargo!==null){
-  const p=m.held||g.mhc;oval(c,p.x,p.y,r*.79,r*.69,'#ffe395',ink,2.8);glyph(c,p.x,p.y,r*.54,m.cargo)
- }
- g.tCells.forEach((p,i)=>{
-  champ(c,p.x,p.y,r*1.05,'CAR');
-  oval(c,p.x,p.y-r*.9,r*.54,r*.54,'#fff',ink,2);glyph(c,p.x,p.y-r*.9,r*.36,m.tCells[i]);
-  text(c,i+4,p.x,p.y+r*1.38,r*.45,ink,'center',.75)
- });
- if(m.toastTime)tag6(c,W*.5,H*.965,m.toast,m.flash>0?'#a4f4cd':'#ffc4bc',ink,z*.91)
-}
 function miniTarget(p){
  let best=null,distance=Infinity;
  for(const a of mini.items){
@@ -2374,6 +2648,7 @@ function miniKey(k){
 }
 function playMini(dt){
  const m=mini;t+=dt;anim+=reduced.matches?0:dt;
+ if(m.dc)return dcDraw(dt);
  if(m.fc){
   if(m.won){if((m.won-=dt)<=0){finish(true);return}}
   else if(!['gulp','fire'].includes(m.mode)){left=Math.max(0,left-dt);if(!left){finish(false);return}}
@@ -2395,7 +2670,7 @@ function playMini(dt){
  }
  for(const a of m.items)a.wait=Math.max(0,a.wait-dt);
  m.toastTime=Math.max(0,m.toastTime-dt);m.meal=Math.max(0,m.meal-dt);
- miniHUD();if(m.dc)drawDC(ctx);else drawMini(dt)
+ miniHUD();drawMini(dt)
 }
 function drawMini(dt){
  const c=ctx,m=mini,h=arena9(),r=h.r;
@@ -2455,262 +2730,18 @@ function drawMini(dt){
 }
 const tLabel=board.getAttribute('aria-label')+' Slide a TCR sideways to bring it inside the spring limit.';
 function lobby(i=stopID){
+ synDC=null;
  bonus95=false;
  stopMusic();paused=false;press=null;mini=null;phase='lobby';
  document.body.classList.remove('fever','live','special');
  configure(i);mapCard();resizeMap();window.scrollTo(0,0);mapTheme()
 }
-const lesson=$('lesson');
-let lessonReturn='',reviewAt=null;
-const lessonMoves={
- car:['Pull the blue CAR from the lower membrane towards a gold target. Release when the ring turns green.','bridge'],
- pair:['Drag a floating blue-and-peach engager onto a gold target or a peach TCR to attach one end.','pair'],
- align:['Slide a peach TCR sideways until it lines up with gold, then stretch the attached engager and release on green.','bridge'],
- sparks:['Tap two blue lightning bolts beneath an active bridge as they appear.','spark'],
- burst:['Tap Calcium burst when the moving marker reaches the gold zone.','burst'],
- tag:['Drag a yellow antibody onto a striped microbe to coat it.','tag'],
- wrap:['Pull the coated microbe toward the Fc receptor and release on green. Then drag each gold rim around it until the cup closes.','wrap'],
- exposed:['Pick a cell without a shield and drag a yellow antibody onto it.','shield'],
- cd16:['Stretch the attached antibody towards CD16. Release on green to fire granules.','tag'],
- rescue:['When a bound site flashes a red SAVE ring, tap the site before the ring expires.','warn'],
- recover:['Tap the pink return arrow to keep a CAR from being pulled into the cell.','recall'],
- fit:['Look at the symbol above the B cell. Drag a floating piece with that same shape onto the cell.','shape'],
- cd45:['Nudge a bulky purple CD45 aside if it keeps the membranes too far apart.','sweep'],
- frenzy:['Land two perfect bursts in a row to trigger Frenzy. Keep neighbouring bridges active between bursts.','burst'],
- sweep:['Swipe a grey protein sideways to expose the gold target it is hiding.','sweep'],
- dna:['Once the heart’s DNA lights up, tap it to make mRNA. Tap the ribosome when it lights up to add a receptor.','dna'],
- short:['Line up the target and receptor first. With a short spring, the ring won’t turn green if the gap is too wide.','bridge'],
- moving:['Track the moving receptor before releasing: aim straight at it, not where it was.','pair'],
- brake:['Tap the red PD-1 brake to restore signalling at that site.','warn'],
- boost:['Tap CD28 to boost the next calcium burst, then time the burst for gold.','burst'],
- cue:['Read MATCH COLOUR or MATCH SHAPE above the board, before the target flashes for half a second.','cue'],
- colour:['If the badge says MATCH COLOUR and a blue star flashes, drag the blue circle. Same colour, different shape is fine.','colour'],
- shape:['If the badge says MATCH SHAPE and a blue star flashes, drag the yellow star. Same shape, different colour is fine.','shape'],
- pink:['When a bound target flashes pink, drag its bridge to a free gold target before the old one disappears.','recall'],
- follow:['Build near the star for bonus activation. Tap Adhesion when you need to keep fragile bonds stable.','spark'],
- eat:['In the bonus game, drag a striped microbe straight onto your macrophage. Leave red blood cells alone.','wrap'],
- aim:['In the bonus game, start your drag on the NK cell and release over an exposed target.','shield'],
- watch:['Wait or aim at a different cell when the shield moves. Avoid releasing over a shield.','warn'],
- dcGrab:['Tap any antigen at the top. For example, tap the blue star to load it onto the dendritic cell’s MHC.','tag'],
- dcShow:['Drag the displayed antigen to the T cell with the same shape. A star goes to the T cell marked with a star.','shape']
-};
-const stageLessons=[
- [['Connect','car'],['Catch two sparks','sparks'],['Fire on gold','burst']],
- [['Attach one end','pair'],['Line up and bridge','align'],['Build a burst','burst']],
- [['Coat the microbe','tag'],['Close the cup','wrap']],
- [['Find an exposed target','exposed'],['Connect to CD16','cd16']],
- [['Save a slipping bond','rescue'],['Keep the receptor','recover'],['Build a burst','burst']],
- [['Find the same shape','fit'],['Drag it to the B cell','fitDrop']],
- [['Clear the gap','cd45'],['Connect both ends','align'],['Chain perfect bursts','frenzy']],
- [['Uncover the target','sweep'],['Bridge to gold','car'],['Build a burst','burst']],
- [['Get within reach','short'],['Make another receptor','dna'],['Use the new receptor','align']],
- [['Wait for an opening','exposed'],['Follow moving CD16','moving'],['Fire granules','cd16']],
- [['Coat a fast microbe','tag'],['Follow the Fc receptor','moving'],['Seal both rims','wrap']],
- [['Turn off the brake','brake'],['Boost and burst','boost']],
- [['Read the badge','cue'],['Example: colour round','colour'],['Example: shape round','shape']],
- [['Line up the bridge','align'],['Move off pink','pink'],['Build a burst','burst']],
- [['Keep a fragile bond','rescue'],['Follow the star','follow'],['Fire on gold','burst']],
- [['Align for the shortest spring','short'],['Move purple CD45','cd45'],['Chain perfect bursts','frenzy']],
- [['Capture an antigen','dcGrab'],['Present it to the matching T cell','dcShow']]
-];
-const bonusLessons={
- 2:[['Choose a striped microbe','tag'],['Drag it to the macrophage','eat']],
- 3:[['Pick an unshielded cell','exposed'],['Aim from your NK cell','aim']],
- 9:[['Aim from the NK cell','aim'],['Watch the shields swap','watch']],
- 10:[['Grab a striped microbe','tag'],['Feed your macrophage quickly','eat']]
-};
-lessonMoves.fitDrop=['For example, if a star is shown, drop the floating star on your B cell. A circle won’t count.','shape'];
-function lessonArt(kind){
- const gold='#ffcb53',teal='#54debc',purple='#a968d8',blue='#4c9be8',pink='#ee799b';
- const dot=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
- const box=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+fill+'"/>';
- const path=(d,fill='none')=>'<path d="'+d+'" fill="'+fill+'"/>';
- const star=(x,y,c)=>'<path transform="translate('+x+' '+y+')" d="M0 -9L3 -3L9 -2L5 3L6 9L0 6L-6 9L-5 3L-9 -2L-3 -3Z" fill="'+c+'"/>';
- const arrow='M27 21H40M35 16L40 21L35 26';
- const bolt='M19 6L11 23H21L17 36L32 16H22Z';
- let art='';
- switch(kind){
-  case 'bridge':art=path('M7 10H65M7 35H65M35 32V13M29 26L35 21L41 26')+dot(35,10,6,gold)+dot(35,35,6,blue)+dot(50,21,5,teal);break;
-  case 'pair':art=path('M12 12L21 23L26 11M21 23V34M29 21H48')+dot(55,21,8,gold);break;
-  case 'spark':art=path(bolt,blue)+path('M45 12L39 23H47L44 33L55 19H48Z',blue);break;
-  case 'burst':art=box(7,29,56,6,teal)+box(40,28,13,8,gold)+path('M45 12L51 20H39Z',pink);break;
-  case 'tag':art=path('M9 11L17 22L24 11M17 22V32')+path(arrow)+dot(54,21,12,teal)+path('M47 15L58 27M51 12L62 23');break;
-  case 'wrap':art=dot(35,18,8,gold)+path('M13 16Q11 40 35 40Q59 40 57 16M13 16L19 22M57 16L51 22');break;
-  case 'shield':art=dot(18,21,12,purple)+dot(54,21,12,teal)+path('M18 11L24 15L23 24L18 30L13 24L12 15Z','#e0c9ff')+path('M49 21L53 25L60 17');break;
-  case 'warn':art=dot(19,22,11,'#ffc4bc')+path('M19 15V23M19 27V28')+path(arrow)+dot(56,22,8,gold);break;
-  case 'recall':art=dot(18,20,10,pink)+path('M20 14Q11 12 12 21Q14 29 23 24M20 14L16 15M20 14L18 10')+path(arrow)+dot(56,21,7,gold);break;
-  case 'sweep':art=box(9,11,20,21,'#b1a9be')+path(arrow)+dot(55,21,9,gold);break;
-  case 'dna':art=path('M9 8C35 9 9 33 30 34M30 8C9 9 35 33 9 34M13 12H26M15 21H25M13 29H26')+path('M34 21H47M42 17L47 21L42 25')+dot(58,21,9,teal);break;
-  case 'cue':art=box(8,5,56,13,gold)+path('M19 12H53')+star(35,32,blue);break;
-  case 'colour':art=star(16,21,blue)+path(arrow)+dot(55,21,9,blue);break;
-  case 'shape':art=star(16,21,blue)+path(arrow)+star(55,21,gold);break
- }
- return '<svg viewBox="0 0 72 44" aria-hidden="true" fill="none" stroke="#202743" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg>'
-}
-let demoSteps=[],demoIndex=-1,demoTime=0,demoStamp=null,demoRunning=false;
-const lessonBeat=2.6;
-function paintLessonDemo(c,key,v){
- const e=clamp((v-.16)/.54,0,1),u=e*e*(3-2*e),hit=v>.71;
- const lerp=(a,b)=>a+(b-a)*u;
- const bg=c.createLinearGradient(0,0,0,180);bg.addColorStop(0,'#fff4d8');bg.addColorStop(1,'#d2f3e9');
- rect(c,0,0,320,180,0,bg,null);
- const pointer=(x,y)=>{at(c,x+8,y+6,-.18,.67);path(c,'M0 -12L0 13L6 7L12 16L17 12L10 4L19 3Z','#fffbea',ink,2.5);c.restore()};
- const ringAt=(x,y,good=hit)=>oval(c,x,y,18+(good?5:0),18+(good?5:0),good?'#6ce7a746':null,good?'#0b7956':'#40877f',2.4);
- const target=(x,y)=>{oval(c,x,y,16,16,'#fff7cf',ink,2.4);prizeStar(c,x,y,13,0,true)};
- const token=(x,y,shape,colour)=>{oval(c,x,y,17,17,'#fffdf3',ink,2);glyph(c,x,y,12,shape,colour)};
- const note=(s)=>tag6(c,160,25,s,cream,ink,.82);
- const drag=(x1,y1,x2,y2,item)=>{
-  guideArrow(c,x1,y1,x2,y2,.13,'#488d8e');
-  const x=lerp(x1,x2),y=lerp(y1,y2);item(x,y);pointer(x,y)
- };
- const pressDemo=(x,y)=>{ringAt(x,y);pointer(x,y);if(hit)spark(c,x-22,y-17,9,yellow)};
- const microbe=(x,y)=>{oval(c,x,y,20,17,'#81db8c',ink,2.4);path(c,'M'+(x-12)+' '+(y+7)+'l14 -15M'+(x-2)+' '+(y+11)+'l14 -15',null,'#368955',2.2)};
- const pair=(x,y)=>{binder(c,x-8,y,.31,-1,blue,false);binder(c,x+8,y,.31,1,'#ffa580',false)};
- if(['car','align','short','moving'].includes(key)){
-  const isCAR=key==='car', x=key==='moving'?198+Math.sin(v*6)*10:195;
-  note(isCAR?'Pull up · release on green':key==='short'?'Line up before you pull':'Connect the two ends');
-  path(c,'M14 60Q152 51 306 60',null,'#f59488',8);path(c,'M14 146Q152 157 306 146',null,'#54bfae',8);
-  target(x,69);binder(c,144,141,.42,-1,isCAR?blue:'#ffa580',false);ringAt(x,69);
-  drag(145,135,x,69,(a,b)=>isCAR?binder(c,a,b,.45,-1,blue,false):pair(a,b))
- }else if(key==='pair'){
-  note('Attach one end first');target(225,105);ringAt(225,105);drag(91,105,213,105,pair)
- }else if(key==='sparks'||key==='follow'){
-  note(key==='sparks'?'Tap both blue bolts':'Follow the bonus star');
-  if(key==='follow'){target(222,99);binder(c,123,116,.43,-1,blue,false);drag(126,116,219,103,(x,y)=>binder(c,x,y,.42,-1,blue,false))}
-  else for(const [i,x] of [110,210].entries()){
-   const on=v>(i?.65:.34);
-   path(c,'M'+x+' 70l-15 33h13l-5 24 24-33h-13l7-24Z',on?'#a4edc7':blue,ink,2);
-   if(on)spark(c,x+18,84,9,yellow);
-   if(i===Number(v>.58))pointer(x,102)
-  }
- }else if(['burst','frenzy','boost'].includes(key)){
-  note(key==='boost'?'Tap CD28, then time the burst':key==='frenzy'?'Perfect burst · then do it again':'Tap when the marker reaches gold');
-  rect(c,49,108,222,23,10,'#bdd9df',ink,2.5);rect(c,189,108,41,23,4,'#ffd066',ink,2);
-  if(key==='boost')tag6(c,83,72,'CD28','#efd4fa',ink,.72);
-  const x=lerp(57,208);rect(c,x-4,99,8,41,3,ink,null);
-  if(key==='boost'&&v<.2)pointer(83,72);else pointer(x,126);
-  if(hit){spark(c,245,92,15,yellow);tag6(c,225,70,'Perfect!', '#b9f5cc',ink,.72)}
- }else if(['tag','cd16','exposed','aim','watch'].includes(key)){
-  const isMicrobe=key==='tag',launch=key==='cd16'||key==='aim';
-  note(isMicrobe?'Coat the striped microbe':key==='cd16'?'Release on green · CD16':key==='watch'?'Wait for an opening':'Choose an unshielded target');
-  if(isMicrobe)microbe(226,103);
-  else{
-   champ(c,104,111,22,'NK');oval(c,221,104,25,23,'#f798a1',ink,2);
-   rect(c,207,88,28,23,5,'#9f8cec',ink,2);if(v>.3||launch)oval(c,221,104,25,23,'#f798a1',ink,2)
-  }
-  ringAt(225,102);drag(95,103,218,102,(x,y)=>{binder(c,x,y,.47,-1,yellow,false)});
-  if(hit&&launch)for(let j=0;j<4;j++)spark(c,219+j*9,84+(j%2)*18,8,yellow)
- }else if(key==='wrap'||key==='eat'){
-  note(key==='wrap'?'Pull both rims around the microbe':'Drop the striped microbe on your cell');
-  champ(c,160,129,33,'MAC');
-  if(key==='wrap'){
-   microbe(160,93);
-   const a=Math.PI*(1.05+.41*u), b=Math.PI*(-.05-.41*u);
-   for(const angle of [a,b]){
-    const x=160+44*Math.cos(angle),y=96+43*Math.sin(angle);
-    path(c,'M'+(x<160?115:205)+' 127Q'+(x<160?105:215)+' 107 '+x+' '+y,null,'#e79b47',8);
-    oval(c,x,y,7,7,yellow,ink,2)
-   }
-   pointer(160+44*Math.cos(a),96+43*Math.sin(a));if(hit)ringAt(160,93,true)
-  }else drag(231,72,169,119,microbe)
- }else if(['colour','shape','cue','fit','fitDrop','dcGrab','dcShow'].includes(key)){
-  const colour=key==='colour',memory=colour||key==='shape'||key==='cue',dc=key==='dcGrab'||key==='dcShow';
-  note(memory?(colour?'MATCH COLOUR':key==='shape'?'MATCH SHAPE':'Read the cue before the flash'):key==='dcGrab'?'Load antigen onto MHC':key==='dcShow'?'Present to the matching T cell':'Match the symbol above the B cell');
-  if(key==='cue'){
-   if(v>.23&&v<.43)token(160,104,2,1);else tag6(c,160,108,'?', '#fff8e7',ink,1.15);
-  }else if(key==='dcGrab'){
-   champ(c,216,112,27,'DC');ringAt(210,91);drag(90,91,207,91,(x,y)=>token(x,y,2,1));
-  }else{
-   if(dc)champ(c,234,122,22,'CAR');else champ(c,235,124,20,'B');
-   token(235,80,colour?3:2,colour?1:2);ringAt(234,107);
-   if(!memory||v<.28)token(87,71,2,1);else tag6(c,87,71,'?',cream,ink,.65);
-   drag(89,127,225,106,(x,y)=>token(x,y,colour?3:2,colour?1:2))
-  }
- }else if(key==='dna'){
-  note('Tap DNA, then the ribosome');glyph(c,97,103,25,4,4);glyph(c,222,103,25,3,7);
-  guideArrow(c,121,104,196,104,.32,'#30907a');const x=v<.49?97:222;pressDemo(x,106);
-  tag6(c,97,147,'DNA',cream,ink,.62);tag6(c,222,147,'Ribosome',cream,ink,.62)
- }else if(key==='sweep'||key==='cd45'){
-  note(key==='sweep'?'Swipe the blocker sideways':'Move bulky CD45 out of the gap');
-  target(166,103);drag(166,103,78,103,(x,y)=>oval(c,x,y,24,24,key==='sweep'?'#a9aec5':violet,ink,2.5));
-  if(hit)ringAt(166,103,true)
- }else if(['rescue','recover','brake','pink'].includes(key)){
-  note(key==='pink'?'Move the pink bond':'Tap the warning before it expires');
-  target(219,103);oval(c,110,105,23,23,key==='recover'?'#f3b1d3':'#fa9faa',ink,2.5);
-  text(c,key==='recover'?'↻':'!',110,105,25,ink,'center',.75);
-  if(key==='pink')drag(110,106,221,106,(x,y)=>pair(x,y));else pressDemo(110,106)
- }
-}
-function renderLessonDemo(){
- if(!demoSteps.length)return;
- const i=Math.min(demoSteps.length-1,Math.floor(demoTime/lessonBeat));
- if(demoIndex!==i){
-  demoIndex=i;$('lessonDemoStep').textContent='Step '+(i+1)+' of '+demoSteps.length;
-  [...$('lessonStory').children].forEach((li,j)=>{
-   const btn=li.firstElementChild;if(j===i)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
-  })
- }
- const c=$('lessonDemo').getContext('2d');c.setTransform(2,0,0,2,0,0);
- paintLessonDemo(c,demoSteps[i][1],(demoTime-i*lessonBeat)/lessonBeat)
-}
-function startLessonDemo(steps){
- demoSteps=steps;demoIndex=-1;demoTime=reduced.matches?lessonBeat*.82:0;demoStamp=null;
- demoRunning=!reduced.matches;$('lessonDemoToggle').textContent=demoRunning?'Pause demo':'Play demo';renderLessonDemo()
-}
-function stepLessonDemo(now){
- if(!lesson.open||!demoRunning)return;
- if(demoStamp!==null)demoTime=(demoTime+Math.min(.12,Math.max(0,(now-demoStamp)/1000)))%(lessonBeat*demoSteps.length);
- demoStamp=now;renderLessonDemo()
-}
-$('lessonDemoToggle').onclick=()=>{demoRunning=!demoRunning;demoStamp=null;$('lessonDemoToggle').textContent=demoRunning?'Pause demo':'Play demo'};
-$('lessonDemoReplay').onclick=()=>{demoTime=reduced.matches&&!demoRunning?lessonBeat*.82:0;demoStamp=null;renderLessonDemo()};
-function begin(){showLesson(false)}
-function showLesson(review){
- if(!access(stopID)||lesson.open||review&&!live())return;
- lessonReturn=phase;
- reviewAt=review?performance.now():null;
- if(live()){paused=true;press=null;hover=-1;if(mini)mini.held=null}
- stopMusic();
- const isBonus=bonus95&&classic95[stopID],steps=isBonus?bonusLessons[stopID]:stageLessons[stopID];
- $('lessonNumber').textContent=isBonus?'Bonus · Example':'Stage '+(stopID+1)+' · Example';
- $('lessonTitle').textContent=isBonus?classic95[stopID]:trip()[0];
- $('lessonGoal').textContent=isBonus?'Follow the example to earn points.':stopID===12?'Make seven matches before the minute is up.':trip()[3];
- const story=$('lessonStory');story.replaceChildren();
- steps.forEach(([title,key],i)=>{
-  const [action,art]=lessonMoves[key],row=document.createElement('li'),btn=document.createElement('button');
-  btn.innerHTML=lessonArt(art);
-  const copy=document.createElement('span'),name=document.createElement('strong');
-  name.textContent=(i+1)+'. '+title;copy.append(name,document.createTextNode(action));btn.append(copy);
-  btn.onclick=()=>{demoTime=lessonBeat*(i+(demoRunning?0:.82));demoStamp=null;renderLessonDemo()};
-  row.append(btn);story.append(row)
- });
- const contactNote=stopID>=8&&['CAR','ENG'].includes(trip()[1])?' Stay close or bonds detach.':stopID===10&&!isBonus?' Keep wrapping: waiting too long lets the microbe slip away.':'';
- $('lessonTime').textContent=review?'Timer paused. Your progress is saved for this round.'+contactNote:duration9()+' seconds. Timer starts when you tap Start.'+contactNote;
- $('lessonBack').hidden=review;
- $('lessonStart').textContent=review?'Resume level':isBonus?'Start bonus':'Start level';
- lesson.showModal();
- startLessonDemo(steps)
-}
-function leaveLesson(){
- lesson.close();
- if(reviewAt!==null&&mini?.colourMatch){
-  const elapsed=performance.now()-reviewAt;
-  if(mini.cueUntil!==null)mini.cueUntil+=elapsed;
-  if(mini.revealUntil!==null)mini.revealUntil+=elapsed
- }
- reviewAt=null;
- if(lessonReturn==='play')resume();
- else if(lessonReturn==='result')lobby();
- else mapTheme()
-}
-$('lessonBack').onclick=leaveLesson;
-lesson.oncancel=e=>{e.preventDefault();leaveLesson()};
-$('lessonStart').onclick=()=>{if(!lesson.open)return;if(reviewAt!==null){leaveLesson();return}lesson.close();startStage()};
-$('levelHelp').onclick=()=>showLesson(true);
-function startStage(){
+function begin(){openCoach(false)}
+function launchGame(){
+ synDC=null;configure(stopID);$('boost').firstChild.nodeValue='CD28 boost ';
  if(!access(stopID))return;
  document.body.classList.remove('fever');document.body.classList.toggle('special',sideTrip());
- unlock();phase='play';paused=false;mini=null;
+ unlock();phase='play';paused=false;pauseAt96=0;mini=null;
  reset();updateUI();
  $('specialTip').hidden=!sideTrip();
  $('actName').textContent=car?'CAR T cell':'T cell · engager';
@@ -2735,9 +2766,9 @@ function finish(won){
   }
   [392,494,587,784].forEach((f,i)=>beep(f,.27,1.02,i*.09))
  }else beep(300,.48,.37);
- const end=won&&id===trips.length-1&&!practice;
+ const end=won&&id===19&&!practice;
  const prompt=bonus95?(practice?'Free Play · Scores stay unchanged.':'Bonus · Best '+(save.bonusBest[id]||0)+' points. Campaign stars stay unchanged.'):practice?'Free Play · Campaign progress stays unchanged.':
-  !won?trip()[3]:end?(countWins()===trips.length?'All '+trips.length+' stages cleared!':'You reached the summit! Explore the other paths for more stars.'):
+  !won?trip()[3]:end?(countWins()===20?'All 20 stages cleared!':'You reached the summit! Explore the other paths for more stars.'):
   next.length===2?'Choose your next path on the map.':'Next stop · '+trips[suggestion][0];
  const buttons=bonus95?[[won?'Play bonus again':'Try bonus again',begin],['World map',()=>lobby()]]:won?[[next.length===2?'Choose a path':'World map',()=>lobby(suggestion)],['Play again',begin]]:[['Try again',begin],['World map',()=>lobby()]];
  const stats=mini?mini.action+' · '+mini.got+' / '+mini.goal+'<br>'+mini.miss+' mistakes':Math.floor(charge)+'% activation · '+pulse.bursts+' bursts<br>'+pulse.perfects+' perfect · '+pulse.peak+' best streak<br>'+saves+' rescues · '+recalls+' receptors kept'+(gene.limit?'<br>'+gene.made+' new '+recName():'');
@@ -2745,9 +2776,9 @@ function finish(won){
   (won?'<div id="prize">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>':'')+
   '<p>'+score+' points · '+Math.max(0,Math.ceil(left))+'s left<br>'+stats+'</p><p>'+prompt+'</p><p class="muted">One star for clearing the stage, one for 4s left and one for '+(mini?'a flawless round.':'two perfect bursts.')+'</p>',
   buttons,bonus95?'Bonus · '+classic95[id]:'Stage '+(id+1)+' / '+trip()[0]);
- if(!won||mini?.dc){showResult();return}
- const k=mini?({MAC:6,NK:7,B:8})[mini.kind]:(save.nextFilm||0)%6;
- if(!practice&&!mini){save.nextFilm=(k+1)%6;store()}
+ if(!won){showResult();return}
+ const k=synDC?9:mini?({MAC:6,NK:7,B:8})[mini.kind]:(save.nextFilm||0)%6;
+ if(!practice&&!mini&&!synDC){save.nextFilm=(k+1)%6;store()}
  buttons.push(['Watch '+films[k]+' again',()=>playFilm(k,stars,showResult)]);
  playFilm(k,stars,showResult)
 }
@@ -2765,7 +2796,7 @@ function release(l,cd){
  if(pulse.spark&&lanes[pulse.spark.i]===l){pulse.spark=null;pulse.delay=.16}
  if(uptake?.l===l){uptake=null;nextUptake=t+1.25}
  let a=cards[l.piece];a.lane=-1;a.cd=cd;
- l.piece=-1;l.hp=0;l.clasp=false;l.braked=0;l.separation=0;
+ l.separation=0;l.alone=0;l.piece=-1;l.hp=0;l.clasp=false;l.braked=0;
 }
 function change(l,next){
  if(l.size===next)return;
@@ -2794,8 +2825,8 @@ function bind(i,moved=false,chosen=null,card=null){
  if(!dock(l,chosen))return;
  a.pin=null;
  l.life=levels[level][5]*(car?1.24:1)*random(.72,1.25);
- l.hp=l.life;l.saved=false;l.rang=false;l.piece=slot;a.lane=i;
- l.age=0;l.bright=.32;l.separation=0;bonds++;pingTime=0;
+ l.separation=0;l.alone=0;l.hp=l.life;l.saved=false;l.rang=false;l.piece=slot;a.lane=i;
+ l.age=0;l.bright=.32;bonds++;pingTime=0;
  const neighbours=links(l);
  earn(10+neighbours*10);
  puff(l.x,l.y,yellow);beep([392,494,587,698,784][laneCount()-1],.18,1.1);
@@ -2829,7 +2860,7 @@ function tick(dt){
  if(!live())return;
  if(!started){for(const d of clutter)d.travel=Math.max(0,d.travel-dt);advanceSynapse(dt,true);if((pingTime-=dt)<=0)$('message').hidden=true;return}
  t+=dt;left-=dt;
- drift(dt);
+ drift(dt);checkGroup(dt);
  for(let i=0;i<cards.length;i++){
   const a=cards[i];if(a.cd>0){
    a.cd=Math.max(0,a.cd-dt);if(!a.cd)a.recovering=false;
@@ -2879,7 +2910,7 @@ function tick(dt){
  hud()
 }
 function cell(top){
- const y=top?topY:botY,sgn=top?-1:1,c=ctx,hi=top?'#ffb4ad':'#8bedd3',lo=top?'#ff8e90':'#4cd4bb';
+ const y=top?topY:botY,sgn=top?-1:1,c=ctx,hi=top?(synDC?'#bbffda':'#ffb4ad'):'#8bedd3',lo=top?(synDC?'#5ac5a0':'#ff8e90'):'#4cd4bb';
  const wave=x=>edge(x,top);
  let g=c.createLinearGradient(0,y,0,top?0:H);g.addColorStop(0,lo);g.addColorStop(1,hi);
  c.beginPath();c.moveTo(0,top?0:H);for(let i=0;i<W+8;i+=7)c.lineTo(i,wave(i));c.lineTo(W,top?0:H);c.closePath();paint(c,g,null);
@@ -2889,12 +2920,12 @@ function cell(top){
  }
  for(let i=0;i<W+14;i+=13){
   const k=wave(i);
-  rect(c,i-6,k-7,13,14,3,top?'#ff807e':'#39c5b1',null);
-  for(let j of [-1,1])oval(c,i,k+j*5,6.55,5.4,top?'#ffd7b2':'#b7ffdc',top?'#a4405b':'#2c6c70',1.65)
+  rect(c,i-6,k-7,13,14,3,top&&!synDC?'#ff807e':'#39c5b1',null);
+  for(let j of [-1,1])oval(c,i,k+j*5,6.55,5.4,top&&!synDC?'#ffd7b2':'#b7ffdc',top&&!synDC?'#a4405b':'#2c6c70',1.65)
  }
  if(!top)return;
  let cy=top?topY*.32:H-21*S;
- let title=top?'Tumour':'T cell';
+ let title=synDC?'Dendritic cell':top?'Tumour':'T cell';
  let fs=W<500?16:17;
  const left=16;
  text(c,title,left,cy,fs,ink,'left',.45);
@@ -2911,6 +2942,7 @@ function cell(top){
    oval(c,x,cy,8,8,i<f?yellow:'#ffffff60','#306276',1.6);if(i<f)text(c,'Ca',x,cy+1,9)
   }
  }
+ if(synDC){smile(c,W/2,cy,1.28,charge>50?1:0);return}
  const worried=charge>=62||frenzy>0;
  at(c,W/2,cy,0,clamp(topY/100,.74,1.1));
  for(let d of [-1,1]){
@@ -2943,8 +2975,16 @@ function bridge(l,i,demo){
   oval(c,x,y,radius,radius,ready?'#aff6d6':'#fff3b988',l.warn?'#f2395f':ready?'#198a70':'#ffa909',ready?4:2.4);
   spark(c,x+26*S,y-11*S,6,'#f78c24')
  }
- if(!covered(l)||press?.blocker?.l===l)antigen(c,x,y,S*(!active?1:.91),l.off>0);
- if(danger(l)){
+ if(synDC&&!l.off&&(!covered(l)||press?.blocker?.l===l)){
+   rect(c,x-19*S,y-16*S,38*S,32*S,10*S,yellow,ink,2);glyph(c,x,y,13*S,synDC.code)
+ }else if(!covered(l)||press?.blocker?.l===l)antigen(c,x,y,S*(!active?1:.91),l.off>0);
+ if(l.separation>.2&&!l.alone){
+   c.beginPath();c.arc(x,y,28*S,-tau/4,tau*(.75-l.separation/1.15));paint(c,null,'#c83c50',4);
+   tag6(c,x,y-35*S,'Gap!','#ffbf9a',ink,.85)
+ }else if(l.alone>0){
+   c.beginPath();c.arc(x,y,29*S,-tau/4,tau*(.75-l.alone/2.2));paint(c,null,'#d62046',5);
+   tag6(c,x,y-35*S,'Move!','#ffb6c7',ink,.85)
+  }else if(danger(l)){
    const rr=S*(26+2*Math.sin(anim*18));
    oval(c,x,y,rr,rr,null,'white',7);oval(c,x,y,rr,rr,null,'#ed2848',4);
    rect(c,x-19,y-40*S,38,17,6,'#b91a42',ink,1.6);text(c,'SAVE',x,y-40*S+9,11,'white')
@@ -3438,7 +3478,7 @@ function fire(){
  earn(Math.round((sweet?280:140)*strength));
  pulse.waves.push({time:t,i,sweet});
  if(level>0)moveStar();
- if(!reduced.matches)$('charge').animate([{transform:'scale(1.5)',color:'#ffdb65'},{transform:'scale(1)',color:'white'}],{duration:480});
+ if(!training&&!reduced.matches)$('charge').animate([{transform:'scale(1.5)',color:'#ffdb65'},{transform:'scale(1)',color:'white'}],{duration:480});
  // A successful burst gives the player breathing room and protects their cluster.
  for(const f of foes){
   const k=position(f);
@@ -3452,7 +3492,7 @@ function fire(){
  say((entering?'Synapse Frenzy!':sweet?'Perfect!':'Ca²⁺ burst!')+(star?' ★':'')+'  +'+gain+'%',1.08);$('message').classList.add('win');
  beep(130,.43,2.1,0,'triangle');
  (sweet?[392,494,587,784,988,1175]:[330,415,494,659]).forEach((f,n)=>beep(f,.3,1.03,n*.063));
- if(!reduced.matches&&navigator.vibrate)try{navigator.vibrate(sweet?[22,35,42]:25)}catch{}
+ if(!training&&!reduced.matches&&navigator.vibrate)try{navigator.vibrate(sweet?[22,35,42]:25)}catch{}
  hud();if(charge>=100)finish(true)
 }
 function drawPulse(c,demo){
@@ -3496,9 +3536,9 @@ function drawPulse(c,demo){
 }
 
 // The gallery never advances the saved rotation or changes a run.
-const films=['Clonal expansion','Cell fates','Cytokine wave','Granule pop','Calcium comet','Llama cup','Phagocytosis','Granule volley','Antibody shower'];
+const films=['Clonal expansion','Cell fates','Cytokine wave','Granule pop','Calcium comet','Llama cup','Phagocytosis','Granule volley','Antibody shower','T cell priming'];
 const stage=$('stage'),film=$('film'),art=film.getContext('2d');
-const times=[1.94,1.48,1.68,1.56,1.42,1.37,1.65,1.68,1.7],duration=4.25;
+const times=[1.94,1.48,1.68,1.56,1.42,1.37,1.65,1.68,1.7,1.53],duration=4.25;
 let reel=null,previewIndex=0;
 const ramp=(v,start,end)=>clamp((v-start)/(end-start),0,1);
 const out=v=>1-(1-v)**3;
@@ -3769,15 +3809,15 @@ function cellParty(c,v,k){
 function showFrame(k,v,stars){
  const c=art,impact=times[k];
  c.setTransform(film.width/480,0,0,film.height/440,0,0);pen(c);
- backdrop(c,[0,1,2,0,1,2,2,1,0][k],v,impact);
- if(k>=6)cellParty(c,v,k);else [clones,cellFates,cytokineWave,granules,comet,cup][k](c,v);
+ backdrop(c,[0,1,2,0,1,2,2,1,0,2][k],v,impact);
+ if(k===9)dcWin(c,v);else if(k>=6)cellParty(c,v,k);else [clones,cellFates,cytokineWave,granules,comet,cup][k](c,v);
  scatter(c,v-impact,150);
  if(v>impact+.23){
   const f=spring(ramp(v,impact+.23,impact+.81));
   at(c,240,337,-.044,Math.max(.01,f));
   rect(c,-188,-24,376,58,20,ink,ink,4);
   rect(c,-188,-29,376,58,20,cream,ink,4);
-  text(c,k<6?'T cell activated!':['Cleanup complete!','Threats cleared!','Perfect match!'][k-6],0,2,34,ink,'center',1.2);c.restore()
+  text(c,k<6?'T cell activated!':['Cleanup complete!','Threats cleared!','Perfect match!','T cell primed!'][k-6],0,2,34,ink,'center',1.2);c.restore()
  }
  for(let i=0;i<3;i++){
   const f=spring(ramp(v,2.42+.21*i,2.97+.21*i));
@@ -3825,30 +3865,35 @@ $('nextFilm').onclick=()=>{previewIndex=(reel.k+1)%films.length;playFilm(preview
 $('replayFilm').onclick=()=>playFilm(reel.k,reel.stars);
 $('leaveFilm').onclick=closeFilm;
 stage.oncancel=e=>{e.preventDefault();closeFilm()};
+let pauseAt96=0;
 function pause(help=false){
  press=null;hover=-1;if(mini)mini.held=null;
- if(stage.open||modal.open||phase==='result')return;
- paused=live();stopMusic();
+ if(coach.open||stage.open||modal.open||phase==='result')return;
+ paused=live();pauseAt96=performance.now();stopMusic();
  let info=help?`<div class="guide"><b>1 · Build a cluster.</b> Drag a blue CAR up to a gold target. For an engager, drag a floating blue and peach pair to gold or a peach TCR. Lift to attach. Slide a peach TCR along the membrane to align it with gold. Drag the attached pair across. The dashed arc shows the spring limit. If the ring stays red, move the receptor closer. A TCR-bound pair can slide sideways as you pull. Tap it to return it to the pool. Both builds feel spring tension. Nearby CD45 increases resistance. Pull farther, hold a little longer, or nudge CD45 first. Release when the ring turns green. A short pull costs nothing. You start with three slots. Neighbours speed up signalling. Tap a bound target to recall it or drag it onto a free one. A red SAVE ring means the bond is slipping. Tap the target once to rescue it. Expired pieces return after a short rest.</div>
  <div class="guide"><b>2 · Catch two sparks.</b> A blue lightning bolt appears below a signalling bridge. Tap it before the ring runs out. If you miss, you keep your first spark. Nudge purple CD45 away to get the signal flowing again.</div>
  <div class="guide"><b>3 · Fire!</b> Tap Calcium burst when the moving marker reaches gold. Any burst adds activation. Perfect timing gives a bigger wave, refreshes active bonds and shoves CD45 aside. Two perfect bursts in a row trigger five seconds of Synapse Frenzy. Keep at least two nearby sites signalling for free activation pulses.</div>
  <div class="guide"><b>4 · Power up.</b> From stage 2 in T cell missions, signal at the star for +4% on your burst. It moves after each wave. Green LFA-1 clasps steady nearby bonds. Adhesion protects all of them. Stage 5 adds CD28 to boost your next burst while active. From stage 12, tap red PD-1 brakes to release them. Pink Move! warnings mean a target will disappear.</div>
  <div class="guide"><b>5 · Switch on the DNA.</b> Watch gold NFAT and purple AP-1 accumulate inside the beating heart. Together they drive RNA synthesis and give bursts up to two extra activation points.</div>
- <div class="guide"><b>Gene boost · T cell stages 9–16.</b> Tap the glowing DNA to make mRNA. When it reaches the ribosome, tap there to translate it. Your new receptor travels to the membrane and unlocks another binding slot for the rest of the round. The limit rises from four to five on stage 14.</div>
+ <div class="guide"><b>Gene boost · Later T cell stages.</b> Tap the glowing DNA to make mRNA. When it reaches the ribosome, tap there to translate it. Your new receptor travels to the membrane and unlocks another binding slot for the rest of the round. The limit rises from four to five on stage 14.</div>
  <div class="guide"><b>6 · Keep receptors in play.</b> From stage 5, tap a pink ↻ before the ring runs out. Miss it and a TCR (or CAR) goes inside the T cell, taking one slot out for a few seconds. Recalling the bond early also avoids the penalty.</div>
  <div class="guide"><b>7 · Sort the proteins.</b> From stage 8, swipe the grey scowling proteins left or right to uncover gold targets. Tapping a blocker won’t spend a binder. Hidden targets marked × reappear on their own.</div>
  <p class="muted">Engager · press 1–8 to attach first<br>Hold 1–8 to pull, release on green<br>Tap a bound number to recall · F catch · B burst<br>R keep receptor · X sweep a blocker<br>G activate DNA · T translate<br>Space nudge · D brake · A adhesion · S boost · P pause</p>
  <div class="guide muted">${$('notes').innerHTML}</div>`:
  '<p>'+(bonus95?'Bonus · '+classic95[stopID]:'Stage '+(stopID+1)+' · '+trip()[0])+' · '+Math.ceil(left)+'s left<br>'+(bonus95?mini.hint:trip()[3])+'</p>';
- if(help)info='<div class="guide"><b>Immune Isles</b><br>Tap a character to read its mission. Clear one path at each fork to reach the next island. Free Play opens every stage for practice.</div><div class="guide"><b>Cell challenges</b><br>Drag a yellow IgG onto a striped microbe or an unshielded target. Pull it toward the receptor until the Fc reaches the dashed ring. Release on green. At the macrophage, drag each gold rim along the dots to seal the cup. At the NK cell, CD16 binding triggers a granule volley. Use keys 1–3 to tag, Space twice to bind, and A and D to wrap. A single IgG stands for a cluster. Spring limits and shields are arcade rules. Try the original feeding and aiming games with the Bonus buttons. Match the B cell’s shape. Choose numbered objects with keys 1–6. In Memory Match, follow the MATCH COLOUR or MATCH SHAPE badge. The target flashes once for 0.5 seconds. Press 0 for piece 10. These are simplified arcade rules.</div>'+info;
- if(mini?.dc&&!help)info+='<p>Keys 1–3 pick an antigen; keys 4–6 present it.</p>';
+ if(help)info='<div class="guide"><b>Immune Isles</b><br>Tap a character to read its mission. Clear one path at each fork to reach the next island. Free Play opens every stage for practice.</div><div class="guide"><b>Cell challenges</b><br>Drag a yellow IgG onto a striped microbe or an unshielded target. Pull it toward the receptor until the Fc reaches the dashed ring. Release on green. At the macrophage, drag each gold rim along the dots to seal the cup. At the NK cell, CD16 binding triggers a granule volley. Use keys 1–3 to tag, Space twice to bind, and A and D to wrap. A single IgG stands for a cluster. Spring limits and shields are arcade rules. Try the original feeding and aiming games with the Bonus buttons. Match the B cell’s shape. Choose numbered objects with keys 1–6. In Memory Match, follow the colour or shape rule after the flash. From stage 9, disconnected synapse links detach after 2.2 seconds. On Dendrite Delta digest a pathogen, display a peptide on MHC, then match and activate a T cell. The game compresses antigen processing and priming into a few gestures. These are simplified arcade rules.</div>'+info;
+ if(synDC&&!help)info+='<p>Pull blue TCRs to peptide–MHC, connect neighbouring sites, catch two sparks and time your burst. Tap B7 + CD28 to boost.</p>';
+ if(mini?.dc&&!help)info+='<p>Use number keys to choose a microbe, peptide or T cell. Space digests.</p>';
  else if(mini?.fc&&!help)info+='<p>Keys 1–3 tag a target. Press Space twice to engage.'+(mini.mac?' Press A and D four times each to wrap.':'')+'</p>';
- else if(mini&&!help)info+='<p>'+(mini.colourMatch?'Use keys 1–9 or 0 for piece 10.':'Use keys 1–6 to pick a numbered object.')+' Mistakes cost two seconds.</p>';
+ else if(mini?.colourMatch&&!help)info+='<p>Use keys 1–9 or 0 for the tenth antigen. Follow only the requested trait.</p>';
+ else if(mini&&!help)info+='<p>Use keys 1–6 to pick a numbered object. Mistakes cost two seconds.</p>';
  if(paused)info+=mixerMarkup();
  dialog(help?'How to play':'Time out',info,paused?[['Resume',resume],['Restart level',()=>{paused=false;begin()}],['World map',()=>{paused=false;lobby()}]]:[['Got it',resume]]);
  if(paused)setupMixer()
 }
-function resume(){stopMusic();unlock();paused=false;if(live())startMusic();else if(phase==='lobby'){mapCard();mapTheme()}last=performance.now();if(live()){if(!mini)updatePulseUI();board.focus({preventScroll:true})}}
+function resume(){
+ if(pauseAt96&&mini?.colourMatch)for(const k of ['revealUntil','cueUntil'])if(mini[k]!=null)mini[k]+=performance.now()-pauseAt96;
+ pauseAt96=0;stopMusic();unlock();paused=false;if(live())startMusic();else if(phase==='lobby'){mapCard();mapTheme()}last=performance.now();if(live()){if(!mini)updatePulseUI();board.focus({preventScroll:true})}}
 modal.oncancel=e=>{e.preventDefault();modal.close();if(phase==='result')lobby();resume()};
 $('help').onclick=()=>pause(true);$('pause').onclick=()=>pause();$('redo').onclick=begin;
 for(let id of ['adh','boost'])$(id).onclick=()=>ability(id);
@@ -3870,7 +3915,7 @@ const pinOn=obj=>obj&&cards.find(q=>q.pin&&(q.pin.a===obj||q.pin.l===obj));
 const floating=()=>car?[]:cards.filter(loose);
 const vacantL=l=>openTarget(l)&&!pinOn(l);
 const vacantA=a=>freeBase(a)&&!pinOn(a);
-const firstHint=()=>car?'Stretch a CAR to gold':springSpec().name+' spring · Attach a pair';
+const firstHint=()=>synDC?'Pull TCR to peptide–MHC':car?'Stretch a CAR to gold':springSpec().name+' spring · Attach a pair';
 const pullHint=()=>!car&&cards.some(q=>q.pin)?'Pull the attached pair across':firstHint();
 function floatPos(q){
  const i=cards.indexOf(q),n=cards.length;
@@ -4134,14 +4179,14 @@ function keyboardPull(k){
  if(!a){say('Recall a bond first',.7);return}
  startPull(null,{x:car?baseX(a):l.x,y:car?headY(a):l.y,pixel:W/board.clientWidth},l,car?a:null,k)
 }
-document.addEventListener('keyup',e=>{
+if(!training)document.addEventListener('keyup',e=>{
  const g=press;
  if(g?.key&&e.key===g.key){
   if(!live()||paused){press=null;return}
   finishPull(g,g)
  }
 });
-window.addEventListener('blur',()=>{press=null;hover=-1;if(mini)mini.held=null;else if(live())updatePulseUI()});
+if(!training)window.addEventListener('blur',()=>{press=null;hover=-1;if(mini)mini.held=null;else if(live())updatePulseUI()});
 function ring(c,x,y,r,color,fill){
  oval(c,x,y,r,r,fill,'#fffdf0',6*S);oval(c,x,y,r,r,null,color,3.2*S)
 }
@@ -4218,7 +4263,7 @@ function pullArt(c){
  if(locked)for(let j of [-1,1])spark(c,destX+j*31*S,destY-17*S,8*S,'#fff070')
 }
 
-function point(e){
+function point(e){if(training)return e.demoPoint;
  const r=board.getBoundingClientRect();
  return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,pixel:W/r.width}
 }
@@ -4347,12 +4392,13 @@ board.addEventListener('pointerup',endPress);
 board.addEventListener('pointercancel',endPress);
 board.addEventListener('lostpointercapture',endPress);
 board.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{
- if(openingMode||stage.open||lesson.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+if(!training)document.addEventListener('keydown',e=>{
+ if(coach.open||openingMode||stage.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
  const k=e.key.toLowerCase();
  if(modal.open){if(paused&&k==='p'){modal.close();resume()}return}
  if(k==='p'||k==='escape'){if(live())pause();return}
  if(phase==='lobby')return;
+ if(k==='h'){openCoach(true);return}
  if(mini){if(live()&&!paused){if(k===' '||mini.fc&&k.startsWith('arrow'))e.preventDefault();miniKey(k)}return}
  if(k===' '&&live()){
    e.preventDefault();let threat=foes.filter(f=>!f.cool).sort((a,b)=>b.contact-a.contact)[0];bop(threat);return
@@ -4367,14 +4413,14 @@ document.addEventListener('keydown',e=>{
  if(live()&&k==='b')fire();
  if(live()&&['a','s'].includes(k))ability(k==='a'?'adh':'boost')
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&live())pause()});
-window.addEventListener('resize',resize);
-if(window.ResizeObserver)new ResizeObserver(()=>{if(live())resize()}).observe(board.parentElement);
+if(!training)document.addEventListener('visibilitychange',()=>{if(document.hidden&&live())pause()});
+if(!training)window.addEventListener('resize',resize);
+if(!training&&window.ResizeObserver)new ResizeObserver(()=>{if(live())resize()}).observe(board.parentElement);
 let last=performance.now();
 function frame(now){
- stepLessonDemo(now);
  let dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
- if(openingMode)rollOpening(now);
+ if(coach.open)coachFrame(now);
+ else if(openingMode)rollOpening(now);
  else if(reel)playHead(now);
  else if(phase==='lobby'){
   if(!reduced.matches&&now-paintedAt>40){mapTime=now/1000;paintedAt=now;drawMap()}
@@ -4541,7 +4587,7 @@ $('skipIntro').onclick=()=>{if(save.seenIntro)playOpening()};
 $('jump').onclick=enterMap;
 $('replayIntro').onclick=playOpening;
 intro.oncancel=e=>{e.preventDefault();enterMap()};
-document.addEventListener('visibilitychange',()=>{
+if(!training)document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
   if(phase==='lobby')stopMusic(.035)
  }else if(openingMode==='film'){
@@ -4550,7 +4596,420 @@ document.addEventListener('visibilitychange',()=>{
  }else mapTheme()
 });
 
+const coach=$('coach96'),example=$('example96').getContext('2d');
+let lesson=[],move=0,shown=-1,stamp=0,frozen=false,review=false,pausedAt=0;
+function lessons96(){
+ const [,k,hard]=trip(),mac=k==='MAC',nk=k==='NK',dc=k==='DC';
+ let list=[];const add=(...a)=>list.push(a);
+ if(bonus95){
+  add(mac?'food':'aim',mac?'Feed the macrophage':'Aim the volley',miniSpec().hint+'.'+(mac?' Leave red cells alone.':' Avoid the shields.'));
+ }else if(mac||nk){
+  add('coat','Tag with IgG',mac?'Drag the yellow Y onto a striped microbe. Avoid red blood cells.':'Drag the yellow Y onto a cell without a shield.'+(hard?' Shields switch places.':''));
+  add('pull',mac?'Reach the Fc receptor':'Reach CD16','Pull the tagged target down. Line up the spring and release on green.'+(hard?' Get close within 5 seconds.':''));
+  add(mac?'cup':'kill',mac?'Seal the cup':'Watch the volley',mac?'Drag one gold handle up around the microbe. Close the other side before it slips.':'CD16 contact triggers a granule volley. Tag another exposed target to keep going.');
+ }else if(k==='B'){
+  if(hard)add('colour','Read the rule','Watch the half-second flash. Match COLOUR means ignore the shape. Drag the same colour to the B cell.');
+  add('shape',hard?'Match shape instead':'Find the match',hard?'When the rule says SHAPE, ignore colour. Drag the matching shape after the flash.':'Drag the shape shown above the B cell down to it. Each match brings a new shape.');
+ }else{
+  if(dc&&!synDC){
+   add('food','Catch a pathogen','Drag the striped microbe to your dendritic cell. Leave the red cells alone.');
+   add('digest','Digest it','Tap the microbe inside your cell. The pieces that pop out are peptides.');
+   add('load','Display a peptide',hard?'Drag the peptide matching the outline to the gold MHC slot.':'Drag any peptide to the gold MHC slot on the cell surface.');
+   add('match','Find the T cell','Look for the same symbol on a T cell. Pull that cell onto the displayed peptide to enter the synapse.');
+  }
+  
+  if([7,8,11,13,14,15,18,19].includes(stopID))add('clear','Uncover the target','Swipe a grey blocker sideways to uncover '+(dc?'a displayed peptide.':'a gold target.'));
+  if(k==='ENG'){
+   add('join','Attach the engager','Drag a floating blue and peach pair onto a gold target. Let go when the ring turns green.');
+   add('slide','Line up the TCR','Slide a peach TCR along the lower membrane until it sits below the pair. This puts it within spring reach.')
+  }
+  add(k==='ENG'?'eng':'link',dc?'Form the synapse':k==='CAR'?'Stretch your CAR':'Close the gap',dc?'Pull blue TCRs up to the displayed peptide–MHC. Let go on green.':k==='CAR'?'Drag a blue CAR up to a gold target. Hold against the tension and release on green.':'Pull the attached pair toward the TCR. Release on green. If the spring stops short, slide the TCR closer.');
+  if(stopID>=8)add('cluster','Stay together','Drag a lonely link to an open target beside another link before its red ring runs out.');
+  if([4,14,19].includes(stopID)){
+   add('save','Save a bond',dc?'Tap the peptide inside the red SAVE ring to rescue a slipping bond.':'Tap the gold target inside the red SAVE ring to rescue a slipping bond.');
+   add('return','Keep a receptor','Tap the pink return arrow below the membrane before the receptor goes inside the cell.')
+  }
+  if([13,15,19].includes(stopID))add('switch','Move the link','When a pink Move! warning appears, drag the bound target to an open neighbour before the old target disappears.');
+  if([11,13,14,15,19].includes(stopID))add('brake','Release the brake','Tap the red PD-1 sign to switch it off for a few seconds.');
+  if([0,6,17].includes(stopID))add('nudge','Clear CD45','Tap the purple CD45 to push it away. A clear contact helps the signal grow.');
+  add('sparks','Catch two sparks','Tap each blue bolt below a working link before it fades. Two sparks unlock a calcium burst.');
+  
+  if(dc||stopID===11)add('boost','Give a boost',dc?'After binding, tap B7 + CD28 before a burst for a stronger signal.':'Tap CD28 boost before you fire to get more activation from a burst.');
+  if([1,14].includes(stopID))add('adh','Steady your links','Tap Adhesion while a link is active. This helps keep bonds together while you collect sparks.');
+  if([6,15].includes(stopID))add('burst','Start a Frenzy','Tap Fire Ca²⁺ burst when the marker hits gold. Two perfect bursts in a row start a Frenzy.');
+  else if(stopID===14)add('burst','Follow the star','Bind the starred target for a bonus. Tap Fire Ca²⁺ burst on gold, then look for the new star.');
+  else add('burst','Fire on gold','Tap Fire Ca²⁺ burst as the white marker reaches the gold zone. Keep firing bursts to reach 100%.');
+  if([8,18].includes(stopID)){
+   add('dna','Send the message','Tap the glowing DNA in the heart. Watch the mRNA travel to the ribosome.');
+   add('translate','Add a receptor','Tap the glowing ribosome on the right to build and deliver another receptor to the membrane.')
+  }
+ }
+ return list
+}
+function openCoach(inGame){
+ if(coach.open||modal.open||stage.open||inGame&&(!live()||paused)||!inGame&&!access(stopID))return;
+ review=inGame;pausedAt=performance.now();press=null;if(mini)mini.held=null;
+ paused=true;lesson=lessons96();move=0;shown=-1;stamp=pausedAt;frozen=reduced.matches;still97=frozen;
+ $('name96').textContent=bonus95?classic95[stopID]:trip()[0];
+ $('stage96').textContent=(bonus95?'Bonus':('Stage '+(stopID+1)))+'  ·  '+species[trip()[1]][0]+'  ·  ♫ '+tuneName();
+ $('launch96').textContent=review?'Resume':bonus95?'Play bonus':'Play stage '+(stopID+1);
+ $('back96').textContent='Map';coach.showModal();coachFrame(stamp);$('launch96').focus({preventScroll:true})
+}
+function exitCoach(play){
+ if(!coach.open)return;
+ coach.close();paused=false;last=performance.now();
+ if(!play){lobby();return}
+ if(review){
+  if(mini?.colourMatch)for(const key of ['cueUntil','revealUntil'])if(mini[key]!=null)mini[key]+=last-pausedAt;
+  board.focus({preventScroll:true});unlock();if(!beatTimer)startMusic()
+ }else launchGame()
+}
+function moveStep(n){
+ still97=frozen;
+ move=(move+n+lesson.length)%lesson.length;stamp=performance.now();shown=-1;coachFrame(stamp)
+}
+$('replay96').onclick=()=>{frozen=false;move=0;moveStep(0)};
+$('prev96').onclick=()=>moveStep(-1);$('next96').onclick=()=>moveStep(1);
+$('freeze96').onclick=()=>{
+ const now=performance.now();
+ if(frozen){if(still97)shown=-1;stamp=still97?now:now-pausedProgress97;still97=false}
+ else pausedProgress97=now-stamp;
+ frozen=!frozen;$('freeze96').textContent=frozen?'Play example':'Pause example'
+};
+$('back96').onclick=()=>exitCoach(false);$('launch96').onclick=()=>exitCoach(true);
+$('demo96').onclick=()=>openCoach(true);
+coach.oncancel=e=>{e.preventDefault();exitCoach(review)};
+coach.onkeydown=e=>{if(e.key==='ArrowRight')moveStep(1);if(e.key==='ArrowLeft')moveStep(-1)};
+let projector97=null,still97=false,pausedProgress97=0,lastSample97=-1000;
+function newPreview97(){
+ const root=$('controls97').attachShadow({mode:'open'});
+ const store=document.createElement('div');store.hidden=true;
+ // Keep the original buttons, their state classes and all rendering assets.
+ for(const el of document.querySelectorAll('body > main,body > dialog'))store.append(el.cloneNode(true));
+ const style=document.createElement('style');
+ style.textContent=document.querySelector('style').textContent+`
+ :host{display:block;pointer-events:none}
+ #bar97{position:relative;padding:6px 8px 9px;background:#fff9e8;border-top:2px solid #202743;}
+ #bar97[hidden],#bar97 [hidden]{display:none!important}
+ #bar97 #burst{width:100%;min-height:53px;font-size:16px;gap:4px 12px;padding:4px 14px}
+ #bar97 #track{height:9px}
+ #bar97 #track b{height:17px}
+ #bar97 .battery i{width:22px;height:22px;font-size:17px}
+ #bar97 #powers{margin:0;display:flex}
+ #bar97 #powers button{flex:1;padding:5px;min-height:45px}
+ #bar97 #hand97{position:absolute;display:block;width:24px;height:24px;background:#ffffffa6;border:3px solid #202743;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 7px #ffac23;top:38%;transform:translate(-50%,-50%)}
+ `;
+ const panel=document.createElement('div');panel.id='bar97';panel.className='live';panel.hidden=true;
+ root.append(style,store,panel);
+ panel.append(root.getElementById('burst'),root.getElementById('powers'));
+ const hand=document.createElement('i');hand.id='hand97';hand.hidden=true;panel.append(hand);
+ return makeScramble(root,true)
+}
+function coachFrame(now){
+ if(shown===move&&(frozen||now-lastSample97<32))return;
+ lastSample97=now;
+ if(!projector97)projector97=newPreview97();
+ const length=()=>({cup:4900,kill:3150,dna:4100,translate:4600,colour:4400,shape:4400,burst:3900,eng:4400,sparks:4300,match:4150}[lesson[move][0]]||3800);
+ if(!frozen&&now-stamp>=length()){move=(move+1)%lesson.length;stamp=now;shown=-1}
+ const [art,name,words]=lesson[move];
+ if(shown!==move){
+  shown=move;$('move96').textContent=(move+1)+' · '+name;$('words96').textContent=words;
+  $('dots96').innerHTML=lesson.map((a,i)=>'<i class="'+(i===move?'on':'')+'"></i>').join('');
+  $('freeze96').textContent=frozen?'Play example':'Pause example';
+  $('example96').setAttribute('aria-label',name+'. '+words);
+  projector97.prepare(stopID,bonus95,art,synDC?.code??2)
+ }
+ const v=still97?({burst:.59,dna:.46,translate:.42,shape:.224,colour:.224,kill:.59,eng:.69,link:.69,cup:.6}[art]??.55):clamp((now-stamp)/length(),0,1);
+ projector97.render(example,v,length())
+}
+
+// The lesson director stages inputs, then renders the normal game board.
+// No keyboard, clock, sound, vibration, or save writes run in this instance.
+let take97;
+const smooth97=(v,a,b)=>{const f=ramp(v,a,b);return f*f*(3-2*f)};
+function stage97(id,bonus,art,code){
+ configure(id);bonus95=bonus;practice=true;phase='play';paused=false;mini=null;synDC=null;
+ const small=sideTrip()&&(!dcStage()||['food','digest','load','match'].includes(art));
+ const power=art==='boost'||art==='adh',deck=art==='burst'||art==='sparks';
+ $('bar97').hidden=!(power||deck);$('powers').hidden=!power;$('burst').hidden=!deck;
+ $('boost').hidden=level<2&&!dcStage();$('boost').firstChild.nodeValue=dcStage()?'B7 + CD28 ':'CD28 boost ';
+ $('hand97').hidden=true;
+ if(!small&&dcStage()){synDC={code};car=true;level=[2,3,5,7][id-16]}
+ W=small?450:540;H=small?405:520;
+ board.width=W*2;board.height=H*2;ctx.setTransform(2,0,0,2,0,0);pen(ctx);
+ reset();anim=0;take97={art,code,prev:0,actions:new Set(),hand:null,trace:[],deck,power};
+ const d=take97;
+ if(small){
+  resetMini();const m=mini;
+  m.items.forEach((a,i)=>a.phase=i*1.48);
+  if(m.dc){
+   m.good=1;m.tokens=[4,2,3,1].slice(0,m.n);m.cells=[2,3,4,1].slice(0,m.n);
+   m.want=id===16?-1:2;
+   if(art!=='food')dcAct(m,m.good);
+   if(['load','match'].includes(art))dcAct(m,0);
+   if(art==='match')dcAct(m,1);
+   m.clock=.9
+  }else if(m.fc){
+   if(art==='coat'&&m.nk&&m.hard){m.items[0].good=false;m.items[1].good=true}
+   if(art!=='coat')fcCoat(m.items[0]);
+   if(art==='cup'){
+    const g=fcGeo();fcBind(g,{x:g.x,y:g.y-1.4*g.r,ry:g.y});m.clock=.37
+   }
+  }else if(m.kind==='B'){
+   const colors=[5,0,1,8,3,4,2,9,7,6];
+   m.items.forEach((a,j)=>{a.shape=j;if(m.hard)a.colour=colors[j]});
+   m.target=2;
+   if(m.hard){m.targetColour=2;m.matchRule=art==='shape'?'shape':'colour'}
+  }
+  bits=[];return
+ }
+ $('kit').innerHTML='<span></span><span></span><span></span>';
+ d.i=Math.floor(lanes.length/2);d.l=lanes[d.i];d.a=receptors[1];
+ const {i,l,a}=d;
+ // Leave the flanking receptors and the actual CD45 sprites in view.
+ foes.forEach((f,j)=>f.x=W*[.19,.85,.065][j]);
+ if(art==='nudge')foes[0].x=W*.47;
+ if(art==='clear'){clutter[0].l=l;clutter=clutter.slice(0,1)}
+ else clutter=clutter.filter(b=>Math.abs(b.l.u-l.u)>1.32&&(art!=='cluster'||b.l!==lanes[i-2]));
+ if(art==='brake'&&brakes[0])brakes[0].u=2.44;
+ if(!car)a.u=l.u-(['slide','join'].includes(art)?1.16:0);
+ layout();
+ if(art==='slide'||art==='eng')placePair(cards[1],{l});
+ if(art==='eng'||art==='link'){
+  d.start=car?{x:baseX(a),y:headY(a)}:pinPos(cards[1]);
+  startPull(null,{...d.start,pixel:1},car?null:l,car?a:null,'',car?null:cards[1])
+ }
+ if(!['clear','nudge','join','slide','eng','link'].includes(art)){
+  bind(i,false,a);a.u=l.u;
+  if(art==='cluster'||art==='sparks'){
+   const j=art==='cluster'?i-2:i-1;bind(j);
+   receptors[lanes[j].rec].u=lanes[j].u
+  }
+  for(const lane of lanes)if(lane.hp){lane.p=.96;lane.z=.89;lane.age=2}
+  for(let j=0;j<=N;j++)sheet[j]=1-.235*gauss(j/6-l.u,.88);
+  if(!car&&(art==='cluster'||art==='switch')){
+   const source=art==='cluster'?lanes[i-2]:l,to=lanes[i-1];
+   receptors[source.rec].u=(source.u+to.u)/2;
+   for(let j=0;j<=N;j++)if(Math.abs(j/6-to.u)<1.28)sheet[j]=.675
+  }
+  keepWithinSpan();layout();charge=33;lat=.81;plc=.74;ip3=.54;calcium=.43;heartKick=.25;
+  if(art==='burst'&&[6,15].includes(id))pulse.streak=1;
+  if(art==='burst'&&id===14)pulse.star=i;
+  if(art==='save')l.hp=1;
+  if(art==='return')uptake={l,rec:a,slot:l.piece,remaining:2,total:2};
+  if(art==='switch')l.warn=1.2;
+  if(art==='burst'||power){pulse.stored=2;pulse.from=i}
+  if(art==='dna'||art==='translate'){
+   gene.stage=art==='dna'?'DNA':'ribosome';gene.energy=1;ap1=nfat=.9;transcription=.9
+  }
+ }
+ bits=[];words=[];hud()
+}
+function mark97(x,y,down=true){
+ const d=take97;
+ d.hand={x,y,down};
+ if(down){
+  const tail=d.trace[d.trace.length-1];
+  if(!tail||Math.hypot(tail.x-x,tail.y-y)>4)d.trace.push({x,y});
+  if(d.trace.length>10)d.trace.shift()
+ }
+}
+function drag97(a,b,v,start,end){
+ const u=smooth97(v,start,end),p={x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,pixel:1};
+ if(v<end+.075)mark97(p.x,p.y,v>start-.05&&v<end+.025);
+ return p
+}
+function once97(key,fn){
+ if(!take97.actions.has(key)){take97.actions.add(key);fn()}
+}
+function tap97(p,v,at,action){
+ if(v>at-.23&&v<at+.12)mark97(p.x,p.y,Math.abs(v-at)<.068);
+ if(v>=at)once97(at,action)
+}
+function mini97(d,v,dt){
+ const m=mini,{art}=d;
+ anim=t;
+ if(m.dc){
+  const g=dcGeo(m),idx=art==='match'?0:1;
+  if(art==='digest'){
+   tap97(g,v,.4,()=>dcAct(m,0));
+   if(v>.4)m.clock=(v-.4)*2
+  }else if(v<.69){
+   const p=drag97(dcSlot(m,g,idx),g[m.mode],v,.2,.665);
+   if(v>.16)m.held={...p,i:idx}
+  }else{
+   once97('drop',()=>{m.held=null;dcAct(m,idx)});
+   if(m.mode==='zoom')m.clock=Math.min(.838,(v-.69)*2.85)
+  }
+  dcDraw(0);return
+ }
+ if(m.fc){
+  const g=fcGeo(),a=m.items[0],loc=fcLoc(a,g);
+  if(art==='coat'){
+   if(m.nk&&m.hard&&v>=.15)once97('swap',()=>{m.swap=0;fcTick(0)});
+   if(v<.70){
+    const p=drag97(g.ig,loc,v,.19,.665);
+    if(v>.16)m.held=p
+   }else once97('coat',()=>{m.held=null;fcCoat(a)})
+  }else if(art==='pull'||art==='kill'){
+   const end=art==='pull'?.79:.355;
+   if(v<end&&m.mode==='pull'){
+    const p=drag97(loc,g,v,.1,end-.12);
+    if(v>.1)m.held={...p,ax:loc.x,ay:loc.y,ox:loc.x,oy:loc.y}
+   }else{
+    once97('bind',()=>{
+     const q=fcPull({ax:loc.x,ay:loc.y,ox:loc.x,oy:loc.y,x:g.x,y:g.y},g);
+     if(q.ready)fcBind(g,q)
+    });
+    m.clock=Math.min(.94,(v-end)*(art==='kill'?1.55:1.58));
+    fcTick(0)
+   }
+  }else if(art==='cup'){
+   for(let j=0;j<2;j++){
+    const start=.085+j*.382,end=start+.285,p=smooth97(v,start,end);
+    if(v>=start-.03&&v<end&&m.mode==='wrap'){
+     const pt=cup95(g,j?1:-1,p);mark97(pt.x,pt.y);
+     m.held={i:j}
+    }
+    if(p>m.wrap[j]&&m.mode==='wrap')fcGrow(j,p)
+   }
+   if(m.mode==='gulp'){m.clock=ramp(v,.735,.98)*.82;fcTick(0)}
+  }
+  fcPaint(ctx,dt);return
+ }
+ const hero=arena9(),aim=art==='aim';
+ const a=m.items[m.colourMatch?(art==='colour'?6:2):m.kind==='B'?2:0];
+ const pos=loc9(a);
+ if(m.colourMatch&&!m.got){
+  const now=performance.now();m.cueUntil=now+700-t*1000;m.revealUntil=now+1200-t*1000
+ }
+ if(v<.76){
+  const start=m.colourMatch?.37:.18;
+  if(v>start-.05){
+   const p=drag97(aim?hero:pos,aim?pos:hero,v,start,.73);
+   m.held={...p,a:aim?null:a}
+  }
+ }else{
+  once97('deliver',()=>{m.held=null;if(aim)shoot(a);else collect(a)});
+  if(m.shot){m.shot.life=.24-(v-.76)*1.7;if(m.shot.life<=0){m.shot=null;collect(a)}}
+  m.meal=.38*(1-ramp(v,.78,1))
+ }
+ drawMini(dt)
+}
+function contact97(d,v,dt){
+ const {art,l,i,a}=d;
+ const destination={x:l.x,y:l.y};
+ if(art==='join'){
+  const card=cards[1];
+  if(v<.69){
+   const p=drag97(floatPos(card),l,v,.15,.60);
+   if(v>.12){press={carry:card,angle:.1};movePair(press,p)}
+  }else once97('pin',()=>{press=null;placePair(card,{l})})
+ }else if(art==='slide'){
+  a.u=l.u-1.16*(1-smooth97(v,.19,.67));
+  if(v<.78){press={slide:true,a};mark97(baseX(a),headY(a),v>.14)}else press=null
+ }else if(art==='eng'||art==='link'){
+  if(press){
+   const goal=car?destination:{x:baseX(a),y:headY(a)};
+   const p=drag97(d.start,goal,v,.165,.58);
+   const bend=smooth97(v,.25,.62);
+   for(let j=0;j<=N;j++)sheet[j]=1-bend*.318*gauss(j/6-l.u,.69);
+   layout();if(car)p.y=l.y+(d.start.y-l.y)*(1-smooth97(v,.165,.58));
+   updatePull(press,p,Math.max(dt,.035));
+   if(v>.755&&press.locked){finishPull(press,p);d.released=true}
+  }else if(d.released){
+   l.age=(v-.755)*3;l.snap=.31;l.z=.7;l.p=.95;
+   receptors[l.rec].u=l.u;keepWithinSpan()
+  }
+ }else if(art==='clear'){
+  const b=clutter[0];
+  if(v<.57){
+   const p=drag97(l,{x:l.x+122,y:l.y},v,.18,.56);
+   press={blocker:b,x:p.x,y:p.y,ox:l.x}
+  }else{once97('swipe',()=>{press=null;sweep(b,1)});b.travel=Math.max(0,.34-(v-.57)*1.9)}
+ }else if(art==='nudge'){
+  const f=foes[0];tap97({x:f.x,y:foeY(f)},v,.39,()=>bop(f));
+  f.x=W*(.47-.335*smooth97(v,.39,.68))
+ }else if(art==='brake'){
+  const b=brakes[0];tap97({x:b.u*W/6,y:H*.39},v,.43,()=>block(b))
+ }else if(art==='cluster'||art==='switch'){
+  const cluster=art==='cluster',from=cluster?lanes[i-2]:l,to=lanes[i-1];
+  if(v<.68){
+   if(cluster)from.alone=.14+v*2.4;else from.warn=1.2-v;
+   const p=drag97(from,to,v,.28,.65);
+   if(v>.26)press={id:1,i:lanes.indexOf(from),bound:from.piece,drag:true,x:p.x,y:p.y}
+  }else once97('shift',()=>{
+   press={id:1,i:lanes.indexOf(from),bound:from.piece,drag:true,x:to.x,y:to.y};
+   endPress({pointerId:1,type:'pointerup',demoPoint:{x:to.x,y:to.y,pixel:1}});
+   if(to.hp){receptors[to.rec].u=to.u;to.z=to.p=.95;to.age=2;keepWithinSpan();layout()}
+  })
+ }else if(art==='save'){
+  tap97(l,v,.46,()=>bind(i))
+ }else if(art==='return'){
+  if(uptake)uptake.remaining=2-v*2.4;
+  tap97(recyclePos(l),v,.5,retain)
+ }else if(art==='sparks'){
+  for(const [slot,n] of [[0,i-1],[1,i]]){
+   const time=.315+slot*.444;
+   if(v<time-.25||d.actions.has(time))continue;
+   pulse.spark={i:n,end:t+Math.max(.1,(time-v+.12)*5),duration:1.95};
+   tap97(sparkPos(n),v,time,catchSpark)
+  }
+ }else if(art==='dna'||art==='translate'){
+  const pos=genePos(),dna=art==='dna';
+  tap97(dna?pos:{x:pos.rx,y:pos.ry},v,.29,()=>geneAction(dna?'DNA':'ribosome'));
+  if(v>=.29)geneTick(dt)
+ }else if(d.power){
+  const k=art==='boost'?'boost':'adh';
+  $('hand97').style.left=k==='boost'?'78%':level<2?'50%':'24%';
+  $('hand97').hidden=v<.24||v>.60;
+  if(v>.46)once97(k,()=>ability(k))
+ }else if(art==='burst'){
+  const period=Math.max(1.65,2.2-level*.075);
+  pulse.readyAt=t-period*.25*smooth97(v,.04,.60);
+  $('hand97').style.left='79%';$('hand97').hidden=v<.47||v>.69;
+  if(v>=.60)once97('burst',()=>{fire();calcium=1;nfat=.84;heartKick=1});
+  pulse.waves=pulse.waves.filter(w=>t-w.time<1.46)
+ }
+ if(d.power||d.deck)hud();
+ scene(dt)
+}
+function cursor97(c,d){
+ const p=d.hand;if(!p)return;
+ if(p.down&&d.trace.length>1){
+  c.beginPath();d.trace.forEach((q,j)=>j?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));
+  paint(c,null,'#fff7eec9',7);paint(c,null,'#263658ab',3)
+ }
+ at(c,p.x,p.y,0,p.down?1:1.09);
+ const size=p.down?16:22;
+ oval(c,0,0,size,size,'#ffdb491a','#fff',7);
+ oval(c,0,0,size,size,null,ink,2.5);
+ if(p.down)oval(c,0,0,size+4,size+4,null,'#ffb820',3);
+ c.rotate(-.42);
+ path(c,'M0 18V5Q0 -2 6 -2Q11 -2 11 5V15Q15 10 20 15Q26 12 29 19Q36 17 37 25V36Q37 41 31 48H9L-5 32Q-10 25 -5 23Q-2 21 3 25L6 28V18Z',cream,ink,3);
+ rect(c,9,44,23,8,3,yellow,ink,2.5);c.restore()
+}
+function render97(c,v,length){
+ const d=take97,dt=clamp((v-d.prev)*length/1000,0,.12);
+ d.prev=v;d.hand=null;t=v*length/1000;anim=t;
+ if(mini)mini97(d,v,dt);else contact97(d,v,dt);
+ const bottom=d.art==='dna'||d.art==='translate';
+ const ratio=c.canvas.clientHeight/(c.canvas.clientWidth||1)||.9;
+ const height=mini?H:Math.min(H,W*ratio);
+ const top=bottom?H-height:d.deck?Math.max(0,H*(d.art==='burst'?.58:.68)-height):d.power?Math.max(0,H*.56-height):0;
+ const desired=Math.round(940*height/W);
+ if(c.canvas.height!==desired)c.canvas.height=desired;
+ c.save();c.setTransform(940/W,0,0,desired/height,0,-top*desired/height);
+ c.drawImage(board,0,0,W,H);cursor97(c,d);c.restore()
+}
+
+if(training){
+ save.sound=save.music=false;
+ return {prepare:stage97,render:render97}
+}
 soundIcon();preview();setupWorld();openTitle();requestAnimationFrame(frame);
+}
+makeScramble(document);
 </script></body><!-- Nunito font license
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
