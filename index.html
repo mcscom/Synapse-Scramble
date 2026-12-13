@@ -200,6 +200,81 @@ h3{font-size:12px}#gap{font-size:10px;padding:2px 4px}
 }
 @media(max-height:700px) and (orientation:portrait){#trace{display:none}}
 @media(max-height:550px) and (orientation:landscape){#science,#trace{display:none}#pathway{padding:2px 9px 4px}}
+#kit{display:flex;gap:5px;margin-top:8px}
+#kit span{display:flex;align-items:center;justify-content:center;flex:1;line-height:1.2;min-height:30px;border:2px solid var(--ink);border-radius:10px;font-size:13px;background:#adedd9}
+#kit .bound{background:#ffda72}
+#kit .rest{background:#e7e4dc;color:#605b6f;border-color:#b9b3a7}
+#fit{min-height:0}
+#pulseDeck{display:grid;gap:7px}
+#pulseDeck h3{font-size:19px}
+#chain{font-size:13px;color:#53448f}
+#cue{font-size:14px;min-height:21px}
+#burst{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;position:relative;background:#5ddaff;box-shadow:0 4px var(--ink);min-height:77px;font-size:21px;line-height:1.12;padding:9px 16px;margin-bottom:4px}
+#burst:disabled{background:#d8e5ff;box-shadow:0 3px #434064}
+.battery{display:flex;gap:4px}
+.battery i{border-radius:50%;width:29px;height:29px;background:#fff9ea;border:2px solid var(--ink);display:grid;place-items:center;color:#99a2b6;font:1000 22px/1 sans-serif}
+.battery .lit{color:#242940;background:#77e5ff;box-shadow:0 0 0 3px white}
+#burst:not(:disabled) .lit{background:#ffe14d}
+#track{width:100%;height:13px;background:#272c4c;position:relative;border-radius:10px;display:block}
+#track i{position:absolute;inset:1px 36%;background:#ffcb45;border-radius:5px}
+#track b{position:absolute;top:-4px;height:21px;width:10px;margin-left:-5px;border:2px solid #252949;background:white;border-radius:5px}
+#burst:disabled #track{opacity:.25}
+#burst.ready{background:#72e2ff;box-shadow:0 4px var(--ink),0 0 0 6px #7be8f956}
+#burst.perfect{background:#ffda52}
+#burst.perfect #track i{background:#6efdd3}
+#burst:disabled #call{font-size:17px}
+#message{pointer-events:none;top:44%;box-shadow:0 3px var(--ink);font-size:17px}
+#message.win{background:#ffeb77;transform:translate(-50%,-50%) rotate(-3deg);font-size:21px}
+#trace{margin:0}
+#tactic{font-size:13px}
+#tactic b{font-size:16px}
+#how{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:12px;text-align:center;margin-top:7px}
+#how span{display:grid;justify-items:center;gap:3px}
+#how b{display:grid;place-items:center;width:31px;height:31px;background:#ffe484;border:2px solid var(--ink);border-radius:12px;line-height:1;font-size:20px}
+#how span:nth-child(2) b{background:#81eaff;border-radius:50%}
+#how span:nth-child(3) b{background:#e5caff;transform:rotate(7deg)}
+.live .footer{display:none}
+.live #reach{display:block}
+.live #fit{font-size:12px}
+.live #kit{margin-top:5px}
+@media(max-width:800px){
+ .live aside.box{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+ .live #reach{display:flex;align-items:center;gap:8px;justify-content:space-between}
+ .live #reach .line{display:flex}
+ .live #kit{flex:1;margin:0}
+ .live #fit,.live #gap{display:none}
+ #pulseDeck{gap:4px;grid-template-columns:auto 1fr;align-items:center}
+ #pulseDeck h3{display:none}
+ #chain{font-size:12px}
+ #cue{font-size:12px;text-align:right;line-height:1.2;min-height:16px}
+ #burst{grid-column:1/-1;min-height:62px;padding:6px 18px;font-size:18px}
+ .battery i{width:24px;height:24px;font-size:18px}
+ #track{height:10px}
+ #track b{height:18px}
+ #message.win{font-size:16px}
+ #how{font-size:11px}
+ #kit span{min-height:26px;font-size:12px}
+}
+@media(max-height:730px) and (orientation:portrait){
+ .live #reach{display:none}.live header{display:none}
+ .live #playing button{min-height:34px}
+ .live aside.box{gap:6px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #tactic,.live #reach{display:none}
+ #pulseDeck{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:6px}
+ #pulseDeck h3{display:block;font-size:14px}
+ #cue{font-size:12px;text-align:left}
+ #burst{padding:6px 12px;min-height:61px;font-size:17px}
+ .live aside.box{display:flex;flex-direction:column}
+ #how b{height:21px;width:21px;font-size:15px}
+ #how{font-size:10px}
+}
+#kit #how{width:100%}
+#kit #how span{background:none;border:0;font-size:12px;display:grid;justify-items:center}
+#fill{transition:width .22s ease-out}
+@media(prefers-reduced-motion:reduce){#fill{transition:none}}
+@media(max-width:365px){#kit #how span{font-size:10px}}
 </style></head><body>
 <main>
 <header>
@@ -211,7 +286,7 @@ h3{font-size:12px}#gap{font-size:10px;padding:2px 4px}
 <div class="hud"><div class="score" aria-label="Time left"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9" fill="#fff9e8"/><path d="M12 7v6l4 2M9 2h6M18 7l3-3" fill="none" stroke="#f7856d" stroke-width="2.7" stroke-linecap="round"/></svg><span id="timer">0:30</span></div>
 <div class="meter"><div class="read"><span>T cell activation</span><span id="charge">0%</span></div><div class="bar"><div id="fill"></div></div></div>
 <div class="score" aria-label="Points"><svg viewBox="0 0 26 26"><path d="M13 1l4 8 8 1-6 6 2 9-8-4-8 4 2-9-6-6 8-1z" fill="#ffce49"/></svg><span id="points">0</span></div></div>
-<div class="arena"><canvas id="board" tabindex="0" aria-label="Select a piece with Q W E and tap a gold antigen or press 1 through 6 to bind. Tap CD45 or press Space to nudge CD45."></canvas><div id="message" role="status" hidden></div></div>
+<div class="arena"><canvas id="board" tabindex="0" aria-label="Tap a gold target or press 1 to 6. Tap a blue spark or press F. Fire calcium with B. Tap CD45 or press Space to nudge CD45."></canvas><div id="message" role="status" hidden></div></div>
 <div id="pathway" hidden aria-label="Intracellular signalling">
 <div style="--tone:#e39600">pITAM<small></small><i><b></b></i></div>
 <div style="--tone:#8261ca">ZAP-70<small></small><i><b></b></i></div>
@@ -219,17 +294,28 @@ h3{font-size:12px}#gap{font-size:10px;padding:2px 4px}
 <div style="--tone:#007eae">Ca²⁺<small></small><i><b></b></i></div>
 </div>
 <div id="powers" hidden><button class="power" id="adh">Adhesion <span></span></button><button class="power" id="boost">CD28 boost <span></span></button></div>
-<div class="footer"><div class="tip"><canvas id="gold" width="90" height="90"></canvas><span>Match S, M, L <kbd>1–6</kbd></span></div><div class="tip"><canvas id="bad" width="90" height="90"></canvas><span>Nudge CD45 <kbd>Space</kbd></span></div></div>
+<div class="footer"><div class="tip"><canvas id="gold" width="90" height="90"></canvas><span>Bind gold <kbd>1–6</kbd></span></div><div class="tip"><canvas id="bad" width="90" height="90"></canvas><span>Nudge CD45 <kbd>Space</kbd></span></div></div>
 </section>
 <aside class="box">
 <div id="mission"><div class="track" aria-label="Levels"></div><div class="title"><h2 id="levelName"></h2></div><p id="levelText"></p></div>
 <div class="field" id="build"><h3>Pick a player</h3><div class="choice"><button id="eng"><canvas width="150" height="140"></canvas>Engager</button><button id="car"><canvas width="150" height="140"></canvas>CAR</button></div><p id="trait"></p></div>
-<div class="field" id="reach"><div class="line"><h3 id="part">Linker</h3><span id="gap"></span></div><div class="choice" id="length"><button>Short</button><button>Mid</button><button>Long</button></div><p id="fit"></p><p id="msgLine" hidden></p><div id="trace" hidden></div></div><div id="tactic" hidden><b>Chain reaction</b><br>Placing a piece shifts both neighbouring gaps one step toward its size. Matching neighbours give a bonus. Tap a bound target to recall its piece.</div>
-<button class="big" id="launch"></button>
+<div id="reach" class="field">
+<div class="line"><h3 id="part">Three binders</h3><span id="gap"></span></div>
+<div id="kit"></div><p id="fit"></p>
+</div>
+<section id="pulseDeck" hidden>
+<div class="line"><h3>Calcium burst</h3><span id="chain"></span></div>
+<div id="cue" role="status"></div>
+<button id="burst" aria-label="Fire calcium burst" disabled>
+<span class="battery"><i>ϟ</i><i>ϟ</i></span><span id="call"></span>
+<span id="track"><i></i><b></b></span>
+</button>
+</section>
+<div id="tactic" hidden></div><button class="big" id="launch"></button>
 <details id="science"><summary>Inside the synapse</summary><div id="notes"></div></details>
 <div id="playing" hidden><div class="actions"><button class="small" id="pause">Ⅱ　Pause</button><button class="small" id="redo">↻　Restart</button></div></div>
 </aside></div>
-<div class="under"><span id="best"></span><span>v0.2 · Illustrative model</span></div>
+<div class="under"><span id="best"></span><span>v0.3 · Arcade model</span></div>
 </main>
 <dialog id="modal" aria-labelledby="heading"><div class="eyebrow" id="over"></div><h2 id="heading"></h2><div id="info"></div><div id="buttons"></div></dialog>
 <script>
@@ -329,11 +415,11 @@ function preview(){
  }
 }
 const levels=[
- ['First contact','Three pieces, six targets. Match letters to pull cells together. Tap purple faces to slide CD45 away and build signal.',36,3.7,1.7],
- ['Hold tight','The membranes tug apart. Use LFA-1 and ICAM-1 adhesion to steady your contacts.',32,2.7,1.9],
- ['Double signal','Wait for calcium to rise. CD28 boosts ongoing signals for four seconds.',30,2.0,2.5],
+ ['First contact','Bind gold targets, catch two blue sparks, then unleash a calcium burst!',36,3.7,1.7],
+ ['Hold tight','Chase the star for +4% per burst. Use adhesion to keep your cluster together.',32,2.7,1.9],
+ ['Double signal','Time CD28 with a calcium burst to amplify the wave.',30,2.0,2.5],
  ['Hide & seek','The tumour is losing antigens. Grey targets go offline. Bind the others to keep charging.',33,1.95,2.65],
- ['Last stand','Survive the CD45 swarm and vanishing antigens. Time your adhesion and CD28 boosts together.',35,1.45,3.05]
+ ['Last stand','Survive the CD45 swarm and vanishing antigens. Chain perfect calcium bursts to win.',35,1.45,3.05]
 ];
 const lock='<svg width="15" height="16" viewBox="0 0 18 18"><rect x="2" y="7" width="14" height="10" rx="3" fill="currentColor"/><path d="M5 8V5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>';
 let save={stars:[],scores:[],sound:true};
@@ -354,17 +440,17 @@ function beep(f,d=.1,end=1.24,delay=0,type='sine'){
 }
 $('sound').onclick=()=>{save.sound=!save.sound;store();soundIcon();unlock();beep(520)};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let W,H,topY,botY,S,phase='lobby',level=0,car=false,reach=1,t=0,anim=0,left=0,charge=0,score=0,gap=1,nextEnemy,lossAt,combo,bops,bonds,drains,chainTime,shield,boost,adhCD,boostCD,pingTime=0,freeze=0,hitFlash=0,lossIndex=-1,lastSide=0;
+let W,H,topY,botY,S,phase='lobby',level=0,car=false,t=0,anim=0,left=0,charge=0,score=0,gap=1,nextEnemy,lossAt,combo,bops,bonds,drains,chainTime,shield,boost,adhCD,boostCD,pingTime=0,freeze=0,hitFlash=0,lossIndex=-1,lastSide=0;
 let foes=[],lanes=[],bits=[],words=[],paused=false;
-const letters=['S','M','L'],sizes=['Short','Mid','Long'], layouts=[[0,1,2,1,0,2],[2,0,1,2,0,1],[0,2,2,1,0,0],[1,0,1,2,0,2],[2,0,2,0,1,2]];
+const layouts=[[0,1,2,1,0,2],[2,0,1,2,0,1],[0,2,2,1,0,0],[1,0,1,2,0,2],[2,0,2,0,1,2]];
 let hover=-1,press=null;
 let cards=[],started=false,shiftAt=0,shiftIndex=0;
-const live=()=>phase==='play',modal=$('modal'),lenButtons=[...$('length').children];
+const live=()=>phase==='play',modal=$('modal'),lights=[...document.querySelectorAll('.battery i')];
 function resize(){
  const width=board.clientWidth;
  const land=innerHeight<=550&&innerWidth>innerHeight;
  const mobile=innerWidth<=800&&!land;
- const height=land?Math.max(182,Math.min(width*.77,innerHeight-(level&&live()?155:live()?108:73))):mobile?clamp(width*.98,257,Math.min(430,innerHeight*(live()?(innerHeight<=700?.443:.469):.388))):clamp(width*.68,405,516);
+ const height=land?Math.max(182,Math.min(width*.77,innerHeight-(level&&live()?155:live()?108:73))):mobile?clamp(width*.98,257,Math.min(430,innerHeight*(live()?(innerHeight<=730?.417:.425):.388))):clamp(width*.68,405,516);
  const old=W||1;
  W=land?Math.max(530,width/height*390):mobile?440:Math.max(550,width/height*480);
  H=W*height/width;
@@ -400,7 +486,7 @@ function layout(){
   l.y=edge(l.x,true)+(27+(2-l.visual)*17)*S;
  })
 }
-function ideal(l,piece=l.piece){return .766+.138*(piece-l.size)}
+function ideal(l){return .78+.037*(1-l.size)}
 function position(f){return f.x*6/W}
 function addCD(u){
  foes.push({x:(W||1)*u/6,v:random(-.22,.22),cool:0,hit:0,age:0,contact:0,dir:u>3?-1:1})
@@ -464,7 +550,7 @@ function relay(dt){
    f.contact+=field*l.p
   }
   const tight=clamp((1.04-g)/.19,0,1);
-  const fit=matched(l)?1:.35;
+  const fit=1;
   const bound=l.hp>0;
   const contact=bound?fit*(.28+.72*tight)*clamp(l.age/.4,0,1):0;
   const kinase=2.95*primed*contact;
@@ -481,9 +567,9 @@ function relay(dt){
  }
  lat=clamp(lat+dt*(Math.min(1,drive/2.15)-lat)*1.85,0,1);
  calcium=clamp(calcium+dt*(lat*lat/(.36+lat*lat)*1.32-calcium)*1.35,0,1);
- const gain=[1.2,1.02,.87,.86,.85][level]*(car?7.6:8.55);
+ const gain=car?.89:1.25;
  const co=boost?1.66:1;
- charge=clamp(charge+dt*(gain*calcium*co-.54*(1-calcium)),0,100)
+ charge=clamp(charge+dt*(gain*calcium*co-.18*(1-calcium)),0,100)
 }
 function advanceSynapse(dt,demo=false){
  subtime+=dt;
@@ -492,24 +578,35 @@ function advanceSynapse(dt,demo=false){
   subtime-=1/120
  }
 }
+const pulse={};
+function moveStar(){
+ const open=lanes.map((l,i)=>i).filter(i=>i!==pulse.star&&!lanes[i].off&&!lanes[i].hp);
+ pulse.star=open.length?open[Math.floor(Math.random()*open.length)]:-1
+}
+function starLit(){const a=lanes[pulse.star];return !!a&&a.hp>0&&a.z>.22}
+function clearPulse(){
+ Object.assign(pulse,{spark:null,stored:0,readyAt:0,delay:0,star:level>0?2:-1,lastLane:-1,burstAt:-10,bursts:0,perfects:0,streak:0,peak:0,waves:[],streakSteps:0,from:0,banner:0,echo:0});
+ $('message').classList.remove('win')
+}
 function reset(){
+ clearPulse();
  t=0;charge=score=combo=bops=bonds=drains=chainTime=shield=boost=adhCD=boostCD=pingTime=hitFlash=0;
- hover=-1;press=null;started=false;shiftAt=6;shiftIndex=0;reach=0;cards=[0,1,2].map(()=>({lane:-1,cd:0}));gap=1;left=levels[level][2];nextEnemy=2.1;lossAt=4;lossIndex=-1;lastSide=0;
+ hover=-1;press=null;started=false;shiftAt=6;shiftIndex=0;cards=[0,1,2].map(()=>({lane:-1,cd:0}));gap=1;left=levels[level][2];nextEnemy=2.1;lossAt=4;lossIndex=-1;lastSide=0;
  foes=[];sheet.fill(1);subtime=calcium=lat=0;primed=.8;
  addCD(.97);addCD(5.04);if(level>1)addCD(3.02);
  bits=[];words=[];lanes=layouts[level].map((size,i)=>({size,visual:size,p:0,z:0,drainWait:0,piece:-1,x:0,bx:0,hp:0,age:0,off:0,warn:0,lock:0,bright:0}));
  $('message').hidden=true;layout()
 }
 function laneCount(){return lanes.filter(l=>l.hp>0).length}
-function matched(l){return l.hp>0&&l.piece===l.size}
+function matched(l){return l.hp>0}
 function adjacent(){return lanes.reduce((a,l,i)=>a+Number(i>0&&matched(l)&&matched(lanes[i-1])),0)}
-function choose(i){reach=i;beep([345,450,585][i]);hud()}
+
 function updateUI(){
  const playing=live();
  document.body.classList.toggle('live',playing);
  $('launch').hidden=$('mission').hidden=playing;
  $('playing').hidden=!playing;
- $('pathway').hidden=$('trace').hidden=!playing;
+ $('pathway').hidden=$('pulseDeck').hidden=!playing;
  $('science').open=false;
  $('build').hidden=playing;
  $('powers').hidden=!playing||level<1;
@@ -519,10 +616,11 @@ function updateUI(){
  $('launch').innerHTML='<svg width="19" height="21" viewBox="0 0 20 22"><path d="M2 3Q2 0 5 2L18 10Q20 11 18 13L5 21Q2 22 2 19Z" fill="currentColor"/></svg>Play level '+(level+1);
  $('eng').setAttribute('aria-pressed',!car);$('car').setAttribute('aria-pressed',car);
  $('trait').textContent=car?'Anchored scFv · longer bonds':'Twin VHHs · faster charge';
- $('part').textContent=playing?(car?'Your CARs':'Your bsAbs'):(car?'CAR spacers':'Your bsAbs');
- $('msgLine').hidden=$('tactic').hidden=!playing;
- if(playing)$('tactic').innerHTML='<b>'+levels[level][0]+'</b><br>'+levels[level][1]+'<br><br>Close contacts crowd out bulky CD45. Its purple tail strips yellow phosphates nearby. Watch for blue calcium sparks inside the T cell.';
- lenButtons.forEach((b,i)=>b.setAttribute('aria-pressed',reach===i));
+ $('part').textContent=playing?(car?'CARs':'Engagers'):'How to play';
+ $('tactic').hidden=!playing;$('gap').hidden=!playing;
+ $('kit').innerHTML=playing?'<span></span><span></span><span></span>':'<div id="how"><span><b>●</b>Bind</span><span><b>ϟ</b>Catch ×2</span><span><b>✸</b>Burst</span></div>';
+ $('fit').textContent=playing?'':'Hit the gold zone for a perfect wave.';
+ if(playing)$('tactic').innerHTML='<b>'+levels[level][0]+'</b><br>'+levels[level][1]+'<br><br>1–6 bind · F catch · B burst<br>Space nudges CD45 · P pauses';
  $('best').textContent='★  '+save.stars.reduce((a,b)=>a+b,0)+'/15  ·  Best total  '+save.scores.reduce((a,b)=>a+b,0);
  const tr=document.querySelector('.track');tr.replaceChildren();
  levels.forEach((lv,i)=>{
@@ -539,32 +637,27 @@ function hud(){
  put($('timer'),'0:'+String(seconds).padStart(2,'0'));$('timer').classList.toggle('hot',seconds<=7);
  put($('charge'),Math.floor(charge)+'%');$('fill').style.width=charge+'%';put($('points'),String(score));
  const count=cards.filter(a=>a.lane<0&&a.cd<=0).length;
- put($('gap'),live()?count+' of 3 ready':'3 pieces');
- lenButtons.forEach((b,i)=>{
-  const a=cards[i],label=sizes[i],status=a.cd>0?'Rest '+a.cd.toFixed(1)+'s':a.lane<0?'Ready':'On '+(a.lane+1);
-  b.setAttribute('aria-pressed',live()&&reach===i);
-  b.classList.toggle('used',a.lane>=0);b.classList.toggle('wait',a.cd>0);b.disabled=!live();
-  const content=live()?label+'<small>'+status+'</small>':label;
-  if(b.dataset.content!==content){b.innerHTML=content;b.dataset.content=content}
- });
- const active=lanes.filter(matched).length;
  if(live()){
+  put($('gap'),count+' ready');
+  cards.forEach((card,i)=>{
+   const slot=$('kit').children[i];
+   const status=card.cd>0?'Rest '+Math.ceil(card.cd)+'s':card.lane>=0?'Site '+(card.lane+1):'Ready';
+   put(slot,status);slot.className=card.cd>0?'rest':card.lane>=0?'bound':''
+  });
+  updatePulseUI();
   const vals=[Math.min(1,lanes.reduce((s,l)=>s+l.p,0)/3),Math.min(1,lanes.reduce((s,l)=>s+l.z,0)/3),lat,calcium];
-  signals.forEach((el,i)=>{const value=Math.round(vals[i]*100)+'%';put(el.firstElementChild,value);el.lastElementChild.firstElementChild.style.width=value});
+  signals.forEach((el,i)=>{const value=Math.round((i===3?Math.max(vals[i],pulse.echo):vals[i])*100)+'%';put(el.firstElementChild,value);el.lastElementChild.firstElementChild.style.width=value});
   const tight=lanes.filter(l=>l.hp&&gapAt(6*l.bx/W)<.91).length;
-  put($('trace'),tight+' close contact'+(tight===1?'':'s')+'  ·  '+foes.filter(f=>f.contact>.12).length+' CD45 near pITAMs');
+  put($('fit'),tight+' close · '+adjacent()+' adjacent pairs · '+pulse.bursts+' bursts');
  }
-
- put($('fit'),!live()?'One of each. Reuse them as bonds expire.':!started?'Choose a piece, then tap a gold target. Time starts on placement.':active+' matched · '+adjacent()+' adjacent pairs · '+(car?'CAR':'bsAb')+' '+letters[reach]+' selected');
- put($('msgLine'),!started?'Close contacts squeeze CD45 sideways. Tap its face to help.':'Green = fit. Tap purple to nudge. Tap a bond to recall.');
  for(const [id,cd,on,desc] of [['adh',adhCD,shield,'LFA-1 + ICAM-1 · steady'],['boost',boostCD,boost,'Amplify signalling']]){
   let b=$(id);b.disabled=cd>0||(id==='boost'&&!laneCount());b.classList.toggle('active',on>0);
   put(b.firstElementChild,on>0?'Active · '+Math.ceil(on)+'s':cd>0?'Ready in '+Math.ceil(cd)+'s':b.disabled?'Bind first':desc)
  }
 }
 function lobby(i=level){phase='lobby';level=i;reset();updateUI()}
-function begin(){unlock();phase='play';reset();updateUI();window.scrollTo(0,0);beep(360);beep(600,.15,1.3,.09);say('Match S, M and L!',1.4)}
-function say(s,sec=1){pingTime=sec;put($('message'),s);$('message').hidden=false}
+function begin(){unlock();phase='play';reset();updateUI();window.scrollTo(0,0);beep(360);beep(600,.15,1.3,.09);say(level?'Bind the ★ for bonus charge!':'Tap neighbouring gold targets!',1.55)}
+function say(s,sec=1){$('message').classList.remove('win');pingTime=sec;put($('message'),s);$('message').hidden=false}
 function puff(x,y,color,n=10){
  if(reduced.matches)return;
  for(let i=0;i<n;i++){let a=random(0,tau),v=random(40,150);bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:random(.35,.75),color,r:random(2,5)})}
@@ -575,6 +668,7 @@ function pop(x,y,str,color=ink){
 function earn(n){score+=n}
 function release(l,cd){
  if(l.piece<0)return;
+ if(pulse.spark&&lanes[pulse.spark.i]===l){pulse.spark=null;pulse.delay=.16}
  let a=cards[l.piece];a.lane=-1;a.cd=cd;
  l.piece=-1;l.hp=0;
 }
@@ -586,29 +680,24 @@ function change(l,next){
 function bind(i){
  if(!live())return;
  const l=lanes[i];
- if(l.off>0){say('Target hidden! Try another.',.6);return}
+ if(l.off>0){say('Hidden target · pick another',.65);return}
  if(l.hp>0){
-  reach=l.piece;release(l,.38);beep(275,.1,.75);hud();return
+  if(pulse.spark?.i===i){pulse.spark=null;pulse.delay=.15}
+  release(l,.38);beep(275,.1,.75);hud();return
  }
- const a=cards[reach];
- if(a.cd>0){say('That piece is resting',.65);return}
- started=true;let move=a.lane>=0;
- if(move){
-  const prior=lanes[a.lane];
-  if(prior.age<.42){say('Let it settle',.5);return}
-  l.life=prior.life;l.hp=prior.hp;
-  release(prior,0)
- }else{
-  l.life=car?9.2:6.6;l.hp=l.life
+ let slot=cards.findIndex(a=>!a.cd&&a.lane<0);
+ if(slot<0){
+  say(laneCount()===3?'Tap a bound target to recall it':'A binder is resting',.85);return
  }
- l.piece=reach;a.lane=i;
- l.age=0;l.bright=.32;bonds++;
- pingTime=0;earn(move||!matched(l)?0:10);puff(l.x,l.y,yellow);beep([410,520,620][reach],.16,1.36);
-
- pop(l.x,l.y-18,matched(l)?'Fit!':'Weak',matched(l)?'#006353':'#9f3436');
- const next=cards.findIndex(p=>p.cd<=0&&p.lane<0);
- if(next>=0)reach=next;
- if(bonds===3&&level===0&&!bops)say('Nudge purple CD45!',.9);
+ started=true;
+ const a=cards[slot];
+ l.life=car?10:7.8;l.hp=l.life;l.piece=slot;a.lane=i;
+ l.age=0;l.bright=.32;bonds++;pingTime=0;
+ const neighbours=[lanes[i-1],lanes[i+1]].filter(n=>n?.hp).length;
+ earn(10+neighbours*10);
+ puff(l.x,l.y,yellow);beep([392,494,587][laneCount()-1],.18,1.1);
+ if(neighbours){pop(l.x,l.y-14,'Linked!','#006353');beep(784,.15,1.01,.09)}
+ else pop(l.x,l.y-14,'+10');
  hud()
 }
 function spawn(){
@@ -640,7 +729,7 @@ function tick(dt){
  for(let i=0;i<3;i++){
   const a=cards[i];if(a.cd>0){
    a.cd=Math.max(0,a.cd-dt);
-   if(!press&&!a.cd&&(cards[reach].cd>0||cards[reach].lane>=0&&cards.filter(c=>c.lane<0&&!c.cd).length===1))reach=i
+
   }
  }
  for(let l of lanes){
@@ -649,9 +738,10 @@ function tick(dt){
   if(l.hp>0){
    const strain=Math.max(0,Math.abs(gapAt(l.bx/W*6)-ideal(l))-.09);
    l.hp-=dt*(shield>0?.45:1)*(matched(l)?1:1.35)*(1+strain*3);
-   if(l.hp<=0){release(l,car?1.7:1.05);puff(l.x,l.y,blue,5)}
+   if(l.hp<=0){release(l,car?1.35:.75);puff(l.x,l.y,blue,5)}
   }
   if(l.warn>0&&(l.warn-=dt)<=0){l.off=4.6;release(l,.45);puff(l.x,l.y,'#919ab9');pop(l.x,l.y-20,'Hidden!')}
+  if(l.off&&l===lanes[pulse.star])moveStar();
   if(l.off>0&&l.off<=dt)change(l,(l.size+1)%3);
   l.off=Math.max(0,l.off-dt)
  }
@@ -666,6 +756,7 @@ function tick(dt){
  if((pingTime-=dt)<=0)$('message').hidden=true;
  if(t>=nextEnemy){spawn();nextEnemy=t+levels[level][3]*random(.86,1.08)}
  advanceSynapse(dt);
+ pulseTick(dt);
  if(charge>=100){charge=100;finish(true)}else if(left<=0)finish(false);
  hud()
 }
@@ -701,10 +792,10 @@ function cell(top){
    oval(c,x,cy,8,8,i<f?yellow:'#ffffff60','#306276',1.6);if(i<f)text(c,'Ca',x,cy+1,9)
   }
  }
- const mood=top?(charge>63?2:0):hitFlash?2:charge>52?1:0;
+ const mood=top?(charge>63?2:0):hitFlash?2:charge>52||t-pulse.burstAt<1.25||pulse.stored===2?1:0;
  at(c,W/2,cy,0,clamp(topY/100,.74,1.1));
  smile(c,0,0,1.64,mood);
- if(!top&&charge>50){spark(c,42,-7,8,yellow);spark(c,-44,3,6,cream)}
+ if(!top&&(charge>50||pulse.stored===2||t-pulse.burstAt<1.25)){spark(c,42,-7,8,yellow);spark(c,-44,3,6,cream)}
  c.restore()
 }
 function bridge(l,i,demo){
@@ -724,18 +815,13 @@ function bridge(l,i,demo){
   }
  }
  rect(c,x-6,topY-5,12,y-topY+3,5,l.off?'#ccc':yellow,ink,2.5);
- const ready=live()&&!active&&!l.off&&l.size===reach&&cards[reach].cd<=0;
+ const ready=live()&&!active&&!l.off&&cards.some(a=>!a.cd&&a.lane<0)&&(lanes[i+1]?.hp||lanes[i-1]?.hp);
  if(!active&&!l.off){
   const radius=30*S+Math.sin(anim*4+i)*2;
   oval(c,x,y,radius,radius,ready?'#aff6d6':'#fff3b988',l.warn?'#f2395f':ready?'#198a70':'#ffa909',ready?4:2.4);
   spark(c,x+26*S,y-11*S,6,'#f78c24')
  }
  antigen(c,x,y,S*(!active?1.10:.91),l.off>0);
- if(!l.off){
-   const cy=topY-16*S;
-   rect(c,x-15*S,cy-12*S,30*S,24*S,8,l.bright>0?'#ebafff':ready?'#7ff4bc':cream,ink,2);
-   text(c,letters[l.size],x,cy+1,17*S,ink,'center',.7)
-  }
  if(l.warn>0)text(c,'!',x+24,y-5,24,'#e21244', 'center',1.2);
  if(l.off>0)text(c,Math.ceil(l.off)+'s',x,y+32,15,'#636677');
  else if(!active){
@@ -773,7 +859,7 @@ function bridge(l,i,demo){
   if(!demo){
    const pos=(up+down)*.5;
    rect(c,x-12*S,pos-11*S,24*S,22*S,7,matched(l)?'#96f3ce':'#ffc2ae',ink,2);
-   text(c,letters[l.piece],x,pos+1,15*S,ink,'center',.5)
+   text(c,i+1,x,pos+1,15*S,ink,'center',.5)
   }
  }
  if(active||l.p>.04||l.z>.04)tail(c,l,b,m,demo)
@@ -855,13 +941,22 @@ function scene(dt){
  for(const f of foes)drawCD(f);
  lanes.forEach((l,i)=>bridge(l,i,demo));
  for(const f of foes)cdFace(f);
+ if(pulse.star>=0){
+  const z=lanes[pulse.star];
+  at(c,z.x,edge(z.x,true)-19*S,0,S);
+  const lit=starLit();
+  if(lit)oval(c,0,0,20,20,'#fff49188',null);
+  path(c,'M0 -16L5 -6L16 -5L8 3L10 14L0 9L-10 14L-8 3L-16 -5L-5 -6Z',lit?'#ffce32':'#fff4bd',ink,2.5);
+  if(lit)spark(c,0,0,8,'white');
+  c.restore()
+ }
  if(hitFlash>.01){c.fillStyle='rgba(255,50,80,'+hitFlash*.47+')';c.fillRect(0,0,W,H)}
  if(boost>0||shield>0){
   rect(c,4,4,W-8,H-8,10,null,boost?'#ffb400':'#449fed',6)
  }
  if(live()){
-  if(hover>=0&&!lanes[hover].hp&&!lanes[hover].off&&cards[reach].cd<=0){
-   const l=lanes[hover],mid=H*.436,h=H*.232*clamp(ideal(l,reach),.675,1.165);
+  if(hover>=0&&!lanes[hover].hp&&!lanes[hover].off&&cards.some(a=>!a.cd&&a.lane<0)){
+   const l=lanes[hover],mid=H*.436,h=H*.232*clamp(ideal(l),.675,1.165);
    c.save();c.setLineDash([5,4]);for(const k of [-1,1]){
     c.beginPath();c.moveTo(l.x-30,mid+k*h);c.lineTo(l.x+30,mid+k*h);paint(c,null,'#343661',3);
    }c.restore()
@@ -874,6 +969,7 @@ function scene(dt){
    }
   }
  }
+ drawPulse(c,demo);
  for(const p of bits){
   p.x+=dt*p.vx;p.y+=dt*p.vy;p.vy+=260*dt;p.life-=dt;
   c.globalAlpha=clamp(p.life*4,0,1);oval(c,p.x,p.y,p.r,p.r,p.color,ink,1.1)
@@ -892,28 +988,161 @@ function dialog(title,info,buttons,over='Synapse Scramble'){
  }
  modal.showModal()
 }
+// Arcade layer. Proximal signal determines when a spark can appear.
+// A burst is a player reward, separate from the dimensionless relay equations.
+function sparkPos(i){
+ const x=lanes[i].bx;
+ return {x,y:Math.min(H-39,edge(x,false)+54*S)}
+}
+function beat(){
+ const period=[2.22,2.08,1.96,1.88,1.8][level];
+ return .5-.46*Math.cos(tau*(t-pulse.readyAt)/period)
+}
+const onBeat=()=>Math.abs(beat()-.5)<=.14;
+function updatePulseUI(){
+ const armed=pulse.stored===2, sweet=armed&&onBeat(),b=$('burst');
+ b.disabled=!armed;
+ b.classList.toggle('ready',armed);b.classList.toggle('perfect',sweet);
+ $('track').lastElementChild.style.left=(armed?beat()*100:4)+'%';
+ lights.forEach((l,i)=>l.classList.toggle('lit',i<pulse.stored));
+ put($('chain'),starLit()?'★ +4% ready':pulse.streak?pulse.streak+' perfect streak':pulse.bursts+' burst'+(pulse.bursts===1?'':'s'));
+ put($('call'),armed?'Fire Ca²⁺ burst':pulse.stored+' / 2 sparks');
+ put($('cue'),armed?'Fire when the marker hits gold!':pulse.spark?'Tap the blue bolt!':!laneCount()?'Tap neighbouring gold targets':pulse.echo>.4?'Wave rolling!':lanes.some(l=>l.hp&&l.z>.28)?'Signal building…':'Bind more or nudge purple!');
+}
+function pulseTick(dt){
+ pulse.echo=Math.max(0,pulse.echo-dt*.85);
+ pulse.waves=pulse.waves.filter(w=>t-w.time<1.45);
+ pulse.delay=Math.max(0,pulse.delay-dt);
+ if(pulse.spark){
+  if(t>=pulse.spark.end){
+   const p=sparkPos(pulse.spark.i);
+   pop(p.x,p.y-15,'Miss','#755781');pulse.spark=null;pulse.delay=.34;
+   beep(300,.14,.62);
+  }
+  return
+ }
+ if(pulse.stored>=2||pulse.delay>0)return;
+ let best=-1,value=0;
+ lanes.forEach((l,i)=>{
+   if(l.hp<.56||l.z<.2||l.p<.19)return;
+   const v=l.z+Math.min(.3,l.hp*.12)+(i===pulse.lastLane?0:.7)+random(0,.09);
+   if(v>value){best=i;value=v}
+ });
+ if(best<0)return;
+ const duration=pulse.bursts===0&&level===0?3.6:[2.95,2.7,2.45,2.25,2][level];
+ pulse.spark={i:best,end:t+duration,duration};pulse.lastLane=best;
+ const p=sparkPos(best);
+ puff(p.x,p.y,'#83edff',5);beep(pulse.stored?784:659,.16,1.1);
+}
+function catchSpark(){
+ const bolt=pulse.spark;
+ if(!live()||paused||!bolt)return;
+ const p=sparkPos(bolt.i);
+ pulse.spark=null;pulse.from=bolt.i;pulse.stored++;earn(45);
+ pulse.delay=clamp(1.2-calcium*.52-adjacent()*.12,.45,1.12);
+ puff(p.x,p.y,'#f9ffff',14);puff(p.x,p.y,blue,7);
+ const second=pulse.stored===2;
+ pop(p.x,p.y-26,second?'Ready!':'One more!','#085998');
+ if(second){
+   pulse.readyAt=t;
+   [659,831,988].forEach((v,i)=>beep(v,.22,1.02,i*.075));
+ }else{beep(554,.17,1.1);beep(740,.18,1.03,.08)}
+ updatePulseUI()
+}
+function fire(){
+ if(!live()||paused||pulse.stored<2)return;
+ const sweet=onBeat(),i=pulse.from,origin=sparkPos(i);
+ pulse.bursts++;pulse.streak=sweet?pulse.streak+1:0;
+ if(sweet)pulse.perfects++;
+ pulse.peak=Math.max(pulse.peak,pulse.streak);
+ pulse.stored=0;pulse.echo=1;pulse.burstAt=t;
+ pulse.delay=sweet?1.6:2.05;
+ const star=starLit();
+ const strength=(1+Math.min(pulse.streak,4)*.055)*(boost?1.26:1);
+ const gain=Math.round(([13,10,8,7,6][level]+(sweet?5:0)+(star?4:0)+5*calcium)*strength);
+ charge=Math.min(100,charge+gain);
+ earn(Math.round((sweet?280:140)*strength));
+ pulse.waves.push({time:t,i,sweet});
+ if(level>0)moveStar();
+ if(!reduced.matches)$('charge').animate([{transform:'scale(1.5)',color:'#ffdb65'},{transform:'scale(1)',color:'white'}],{duration:480});
+ // A successful burst gives the player breathing room and protects their cluster.
+ for(const f of foes){
+  const k=position(f);
+  f.v=(f.x<origin.x?-1:1)*(sweet?6:3.2);f.hit=0
+ }
+ for(const l of lanes)if(l.hp){
+   l.hp=Math.min(l.life,l.hp+(sweet?2.25:.6));
+   puff(l.bx,edge(l.bx,false)+25*S,sweet?yellow:blue,10)
+ }
+ if(sweet&&level>=1)shield=Math.max(shield,1.5);
+ say((sweet?'Perfect!':'Ca²⁺ burst!')+(star?' ★':'')+'  +'+gain+'%',1.08);$('message').classList.add('win');
+ beep(130,.43,2.1,0,'triangle');
+ (sweet?[392,494,587,784,988,1175]:[330,415,494,659]).forEach((f,n)=>beep(f,.3,1.03,n*.063));
+ if(!reduced.matches&&navigator.vibrate)try{navigator.vibrate(sweet?[22,35,42]:25)}catch{}
+ hud();if(charge>=100)finish(true)
+}
+function drawPulse(c,demo){
+ if(!live()&&!demo)return;
+ for(const wave of pulse.waves){
+  const age=t-wave.time;
+  const p=sparkPos(wave.i),tone=wave.sweet?'#ffe56c':'#73edff';
+  c.save();
+  if(!reduced.matches){
+   c.globalAlpha=.26*clamp(1-age/.62,0,1);
+   c.fillStyle='#a0ffff';c.fillRect(0,0,W,H);
+   for(let j=0;j<3;j++){
+    const f=clamp((age-j*.13)/1.02,0,1);
+    if(!f||f>=1)continue;
+    c.globalAlpha=(1-f)*.94;
+    oval(c,p.x,p.y,f*W*1.1,f*H*.73,null,j===1?tone:'white',10*(1-f)+2)
+   }
+   for(let j=0;j<28;j++){
+    const f=clamp(age*.86,0,1),x=(j+.4)*W/28;
+    const y=H-(.1+.7*(j*1.618%1))*H*f;
+    c.globalAlpha=1-f;spark(c,x,y,6+6*Math.sin(j*4)**2,j%2?tone:'white')
+   }
+  }
+  c.restore()
+ }
+ const bolt=demo?{i:1}:pulse.spark;
+ if(!bolt)return;
+ const p=sparkPos(bolt.i),remaining=demo?1:clamp((bolt.end-t)/bolt.duration,0,1);
+ const radius=clamp(S*28,23,32);
+ at(c,p.x,p.y,0,radius/27);
+ if(!reduced.matches){
+  oval(c,0,0,33+Math.sin(anim*7)*3,33+Math.sin(anim*7)*3,'#ffffff66',null)
+ }
+ oval(c,0,0,28,28,ink,'white',3);
+ c.beginPath();c.arc(0,0,25,-Math.PI/2,-Math.PI/2+tau*remaining);
+ paint(c,null,remaining<.27?'#ff8166':'#73f9ff',4);
+ oval(c,0,0,20,20,'#2388f1',null);
+ path(c,'M2 -17L-12 2H-3L-7 17L13 -3H4L9 -17Z','#fff791',ink,1.6);
+ spark(c,20,-21,7,'white');spark(c,-22,19,5,yellow);
+ c.restore()
+}
+
 function finish(won){
  phase='result';$('message').hidden=true;
- const stars=won?1+Number(left>=4)+Number(drains<3):0;
+ const stars=won?1+Number(left>=4)+Number(pulse.perfects>=2):0;
  if(won){
   earn(Math.ceil(left)*10);save.stars[level]=Math.max(stars,save.stars[level]||0);
   save.scores[level]=Math.max(score,save.scores[level]||0);store();
   [392,494,587,784].forEach((f,i)=>beep(f,.27,1.02,i*.09));
   for(let i=0;i<10;i++)puff(Math.random()*W,H*.51,[mint,yellow,red,blue][i%4])
  }else beep(300,.48,.37);
- let prompt=won?(level===4?'All five levels cleared!':'Level '+(level+2)+' unlocked · '+levels[level+1][0]):'Match each piece to its letter and keep matching pairs together. Nudge CD45 away from yellow phosphates.';
+ let prompt=won?(level===4?'All five levels cleared!':'Level '+(level+2)+' unlocked · '+levels[level+1][0]):'Link neighbouring targets, tap two blue sparks, then fire your burst. Aim for gold!';
  let buttons=won&&level<4?[['Next level',()=>lobby(level+1)],['Replay',begin],['Change build',()=>lobby()]]:[['Play again',begin],['Choose level & build',()=>lobby()]];
- dialog(won?(level===4?'Campaign clear!':'T cell activated!'):'Time’s up!',(won?'<div id="prize">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>':'')+'<p>'+Math.floor(charge)+'% activation · '+score+' points<br>'+bonds+' bonds · '+bops+' nudges · '+drains+' drains</p><p>'+prompt+'</p><p class="muted">Earn a star for activation, one for ≥4 seconds left and one for fewer than 3 drains.</p>',buttons,'Level '+(level+1)+' / '+levels[level][0])
+ dialog(won?(level===4?'Campaign clear!':'T cell activated!'):'Time’s up!',(won?'<div id="prize">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>':'')+'<p>'+Math.floor(charge)+'% activation · '+score+' points<br>'+pulse.bursts+' bursts · '+pulse.perfects+' perfect · '+pulse.peak+' best streak</p><p>'+prompt+'</p><p class="muted">Earn a star for activation, one for ≥4 seconds left and one for two perfect bursts.</p>',buttons,'Level '+(level+1)+' / '+levels[level][0])
 }
 function pause(help=false){
  press=null;hover=-1;
  if(modal.open||phase==='result')return;
  paused=live();
- let info=help?`<div class="guide"><b>1 · Match.</b> You have one short, one mid and one long piece. Select one, then tap a gold target with the same letter. All three can work at once. Neighbouring matches earn extra signal.</div>
- <div class="guide"><b>2 · Plan.</b> Green rings mark a fit. Hold or hover to preview the gap a bridge prefers. Slide off to cancel. The membranes bend together, so a tight cluster helps push bulky CD45 out.</div>
- <div class="guide"><b>3 · React.</b> Tap a purple face to nudge CD45 sideways. Its tail removes local yellow phosphates. Give ZAP-70 and LAT time to build a calcium signal. Select a piece and tap another target to move it. Tap its own target to recall.</div>
- <div class="guide"><b>4 · Power up.</b> Level 2 adds adhesion to stabilize contacts. Level 3 adds CD28 to amplify active signals. From level 4, grey targets are temporarily hidden.</div>
- <p class="muted">1–6 bind · Space nudges CD45<br>Q W E reach · A adhesion · S boost · P pause</p>
+ let info=help?`<div class="guide"><b>1 · Build a cluster.</b> Tap up to three gold targets. Neighbours speed up signalling. Tap a bound target to recall it. Expired pieces return after a short rest.</div>
+ <div class="guide"><b>2 · Catch two sparks.</b> A blue lightning bolt appears below a signalling bridge. Tap it before the ring runs out. If you miss, you keep your first spark. Nudge purple CD45 away to get the signal flowing again.</div>
+ <div class="guide"><b>3 · Fire!</b> Tap Calcium burst when the moving marker reaches gold. Any burst adds activation. Perfect timing gives a bigger wave, refreshes active bonds and shoves CD45 aside. Chain perfect bursts to increase your bonus.</div>
+ <div class="guide"><b>4 · Power up.</b> From level 2, signal at the star for +4% on your burst. It moves after each wave. Adhesion steadies your bonds. Level 3 adds CD28 to boost your next burst while active. Later, watch for vanishing targets.</div>
+ <p class="muted">1–6 bind or recall · F catch · B burst<br>Space nudge · A adhesion · S boost · P pause</p>
  <div class="guide muted">${$('notes').innerHTML}</div>`:
  '<p>'+levels[level][0]+' · '+Math.ceil(left)+'s left<br>'+Math.floor(charge)+'% activation</p>';
  dialog(help?'How to play':'Time out',info,paused?[['Resume',resume],['Restart level',()=>{paused=false;begin()}],['Change build',()=>{paused=false;lobby()}]]:[['Got it',resume]])
@@ -923,7 +1152,7 @@ modal.oncancel=e=>{e.preventDefault();modal.close();if(phase==='result')lobby();
 $('help').onclick=()=>pause(true);$('pause').onclick=()=>pause();$('redo').onclick=begin;$('launch').onclick=begin;
 for(let id of ['adh','boost'])$(id).onclick=()=>ability(id);
 for(let id of ['eng','car'])$(id).onclick=()=>{car=id==='car';unlock();beep(car?540:410);updateUI()};
-lenButtons.forEach((b,i)=>b.onclick=()=>choose(i));
+$('burst').onclick=fire;
 board.addEventListener('pointermove',e=>{
  if(!live())return;
  if(press){
@@ -942,21 +1171,25 @@ board.addEventListener('pointerdown',e=>{
  const r=board.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  const lane={i:clamp(Math.floor(x/W*6),0,5)};
  hover=-1;
- if(!live()){const onTarget=y<botY-60;begin();if(onTarget){reach=lanes[lane.i].size;bind(lane.i)}return}
+ if(!live()){const onTarget=y<botY-60;begin();if(onTarget)bind(lane.i);return}
+ if(pulse.spark){
+   const p=sparkPos(pulse.spark.i);
+   if(Math.hypot(x-p.x,y-p.y)<Math.max(36*S,26*W/r.width)){catchSpark();return}
+ }
  const f=foes.slice().sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];
  if(started&&f&&Math.abs(x-f.x)<Math.max(32*S,W/r.width*23)&&Math.abs(foeY(f)-y)<Math.max(31*S,H/r.height*22)){bop(f);return}
  if(y>topY-40&&y<botY+25&&!press){
-   press={id:e.pointerId,i:lane.i,reach};
+   press={id:e.pointerId,i:lane.i};
    board.setPointerCapture(e.pointerId);
    hover=lane.i
  }
 });
 function endPress(e){
  if(!press||press.id!==e.pointerId)return;
- const {i,reach:pick}=press;press=null;hover=-1;
+ const {i}=press;press=null;hover=-1;
  const r=board.getBoundingClientRect();
  if(e.type==='pointerup'&&live()&&!paused&&!modal.open&&e.clientY>=r.top&&e.clientY<=r.bottom&&Math.floor((e.clientX-r.left)/r.width*6)===i){
-  reach=pick;bind(i)
+  bind(i)
  }
 }
 board.addEventListener('pointerup',endPress);
@@ -972,7 +1205,8 @@ document.addEventListener('keydown',e=>{
    e.preventDefault();let threat=foes.filter(f=>!f.cool).sort((a,b)=>b.contact-a.contact)[0];bop(threat);return
  }
  if('123456'.includes(k)&&k.length===1){if(!live())begin();bind(Number(k)-1)}
- if(live()&&['q','w','e'].includes(k))choose('qwe'.indexOf(k));
+ if(live()&&k==='f')catchSpark();
+ if(live()&&k==='b')fire();
  if(live()&&['a','s'].includes(k))ability(k==='a'?'adh':'boost')
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&live())pause()});
@@ -986,7 +1220,7 @@ function frame(now){
 $('notes').innerHTML=`<p>Engagers connect tumour antigen to CD3. CARs have their own signalling tail. Both routes use a simplified CD3ζ pathway here.</p>
 <p>CD45 is bulky. Crowding resists membrane closure, while narrow contacts favour lateral exclusion. Its intracellular phosphatase can remove ITAM phosphates locally. Away from the contact, CD45 helps prime Lck.</p>
 <p>Lck phosphorylates ITAMs (yellow P). Paired phosphates recruit ZAP-70, which activates LAT signalling. LAT helps recruit PLCγ1, leading to IP₃ and calcium release. The game combines those steps into a delayed calcium response. Blue sparks show calcium activity.</p>
-<p>Bars show relative game activity. One tail represents a cluster. The first two bars sum local activity across three pieces. LAT and calcium are pooled. CD28 is a temporary co-stimulation bonus. Gap sizes, nudges, diffusion, timing and scores are illustrative. No construct or potency predictions.</p>
+<p>Bars show relative game activity. One tail represents a cluster. The first two bars sum local activity across three pieces. LAT and calcium are pooled. CD28 is a temporary co-stimulation bonus. Blue sparks, the timing bonus and the wave pushing CD45 are arcade rewards. Gap sizes, diffusion, timing and scores are illustrative. No construct or potency predictions.</p>
 <p>Read more · <a href="https://www.nature.com/articles/ni.3392" target="_blank" rel="noopener">Close contacts</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6948007/" target="_blank" rel="noopener">CD45</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3870024/" target="_blank" rel="noopener">Microclusters</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35930653/" target="_blank" rel="noopener">CARs</a></p>`;
 soundIcon();preview();lobby();requestAnimationFrame(frame);
 </script></body><!-- Nunito font license
