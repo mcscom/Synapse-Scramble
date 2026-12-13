@@ -275,18 +275,46 @@ h3{font-size:12px}#gap{font-size:10px;padding:2px 4px}
 #fill{transition:width .22s ease-out}
 @media(prefers-reduced-motion:reduce){#fill{transition:none}}
 @media(max-width:365px){#kit #how span{font-size:10px}}
+
+#music{font-size:23px;background:#bdf5df}
+#music[aria-pressed=false],#sound[aria-pressed=false]{background:#e6dfd1;opacity:.76}
+#music[aria-pressed=false]{text-decoration:line-through}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#kit .save{background:#ff9484;color:#471129}
+#message{max-width:95%;text-align:center;white-space:normal;width:max-content}
+.fever #fill{background:linear-gradient(90deg,#ff6d9c,#ffc651,#fff389)}
+.fever #chain{color:#a32756}
+.fever #burst:disabled{background:#ffd7e9}
+.fever #arcade{box-shadow:0 5px var(--ink),0 0 28px #f09767}
+@media(max-width:800px){
+ header{gap:5px}.tools{gap:5px}
+ h1{font-size:clamp(16px,5.7vw,34px);white-space:nowrap}
+ .eyebrow{letter-spacing:.6px}
+ #llama{width:38px;height:41px}
+ .track{gap:3px}
+ .track button{min-height:28px}
+ #mission .title{align-self:center}
+ #kit span{font-size:11px}
+ #message{font-size:14px}
+}
+@media(max-width:365px){
+ .tools{gap:4px}.tools button{width:33px;min-height:34px}
+ .eyebrow{font-size:7px}#llama{width:29px;height:34px}
+ #chain,#cue{font-size:11px}
+}
+@media(max-height:550px) and (orientation:landscape){.track button{min-height:23px} .track{margin-bottom:3px}}
 </style></head><body>
 <main>
 <header>
 <div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Pocket Antibody Lab &nbsp; / &nbsp; Arcade</div><h1>Synapse <em>Scramble</em></h1></div></div>
-<div class="tools"><button id="sound" aria-label="Toggle sound" class="icon"></button><button id="help" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3"/></svg><span>How to play</span></button></div>
+<div class="tools"><button id="music" class="icon" aria-label="Toggle music" title="Music">♫</button><button id="sound" title="Sound effects" aria-label="Toggle sound effects" class="icon"></button><button id="help" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3"/></svg><span>How to play</span></button></div>
 </header>
 <div class="grid">
 <section class="box" id="arcade" aria-label="Synapse arena">
 <div class="hud"><div class="score" aria-label="Time left"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9" fill="#fff9e8"/><path d="M12 7v6l4 2M9 2h6M18 7l3-3" fill="none" stroke="#f7856d" stroke-width="2.7" stroke-linecap="round"/></svg><span id="timer">0:30</span></div>
 <div class="meter"><div class="read"><span>T cell activation</span><span id="charge">0%</span></div><div class="bar"><div id="fill"></div></div></div>
 <div class="score" aria-label="Points"><svg viewBox="0 0 26 26"><path d="M13 1l4 8 8 1-6 6 2 9-8-4-8 4 2-9-6-6 8-1z" fill="#ffce49"/></svg><span id="points">0</span></div></div>
-<div class="arena"><canvas id="board" tabindex="0" aria-label="Tap a gold target or press 1 to 6. Tap a blue spark or press F. Fire calcium with B. Tap CD45 or press Space to nudge CD45."></canvas><div id="message" role="status" hidden></div></div>
+<div class="arena"><canvas id="board" tabindex="0" aria-label="Tap a gold target or press 1 to 8. Tap a blue spark or press F. Fire calcium with B. Tap CD45 or press Space to nudge CD45."></canvas><div id="message" role="status" hidden></div></div>
 <div id="pathway" hidden aria-label="Intracellular signalling">
 <div style="--tone:#e39600">pITAM<small></small><i><b></b></i></div>
 <div style="--tone:#8261ca">ZAP-70<small></small><i><b></b></i></div>
@@ -294,7 +322,7 @@ h3{font-size:12px}#gap{font-size:10px;padding:2px 4px}
 <div style="--tone:#007eae">Ca²⁺<small></small><i><b></b></i></div>
 </div>
 <div id="powers" hidden><button class="power" id="adh">Adhesion <span></span></button><button class="power" id="boost">CD28 boost <span></span></button></div>
-<div class="footer"><div class="tip"><canvas id="gold" width="90" height="90"></canvas><span>Bind gold <kbd>1–6</kbd></span></div><div class="tip"><canvas id="bad" width="90" height="90"></canvas><span>Nudge CD45 <kbd>Space</kbd></span></div></div>
+<div class="footer"><div class="tip"><canvas id="gold" width="90" height="90"></canvas><span>Bind gold <kbd>1–8</kbd></span></div><div class="tip"><canvas id="bad" width="90" height="90"></canvas><span>Nudge CD45 <kbd>Space</kbd></span></div></div>
 </section>
 <aside class="box">
 <div id="mission"><div class="track" aria-label="Levels"></div><div class="title"><h2 id="levelName"></h2></div><p id="levelText"></p></div>
@@ -315,7 +343,7 @@ h3{font-size:12px}#gap{font-size:10px;padding:2px 4px}
 <details id="science"><summary>Inside the synapse</summary><div id="notes"></div></details>
 <div id="playing" hidden><div class="actions"><button class="small" id="pause">Ⅱ　Pause</button><button class="small" id="redo">↻　Restart</button></div></div>
 </aside></div>
-<div class="under"><span id="best"></span><span>v0.3 · Arcade model</span></div>
+<div class="under"><span id="best"></span><span>v0.4 · Arcade model</span></div>
 </main>
 <dialog id="modal" aria-labelledby="heading"><div class="eyebrow" id="over"></div><h2 id="heading"></h2><div id="info"></div><div id="buttons"></div></dialog>
 <script>
@@ -414,23 +442,35 @@ function preview(){
   if(id==='gold')antigen(c,45,45,1.72)
  }
 }
+// Name, briefing, clock, CD45 arrival interval, target count, typical bond life, CD45 cap.
 const levels=[
- ['First contact','Bind gold targets, catch two blue sparks, then unleash a calcium burst!',36,3.7,1.7],
- ['Hold tight','Chase the star for +4% per burst. Use adhesion to keep your cluster together.',32,2.7,1.9],
- ['Double signal','Time CD28 with a calcium burst to amplify the wave.',30,2.0,2.5],
- ['Hide & seek','The tumour is losing antigens. Grey targets go offline. Bind the others to keep charging.',33,1.95,2.65],
- ['Last stand','Survive the CD45 swarm and vanishing antigens. Chain perfect calcium bursts to win.',35,1.45,3.05]
+ ['First contact','Tap nearby gold targets. Catch two blue bolts, then fire when the marker hits gold.',36,4,6,10,2],
+ ['Molecular mayhem','Chase the star for +4%. Drag a bound target onto a free one to switch sites.',33,3,7,8,3],
+ ['Slippery business','Bonds break sooner. Tap a red-ringed gold target to rescue it once.',32,3,7,5.8,3],
+ ['Purple horde','Tap purple faces to clear CD45. Chain two perfect bursts for a five-second Frenzy!',31,1.8,8,5.7,5],
+ ['Stick together','Green clasps protect nearby bonds. Use Adhesion to hold the whole cluster.',30,2,8,5.1,4],
+ ['Double signal','Time CD28 with your burst. Without the boost, waves give less activation.',30,2,8,5.1,4],
+ ['Checkpoint Charlie','Red PD-1 brakes slow nearby signals. Tap a brake to disable it briefly.',31,2,8,4.7,4],
+ ['Hide & seek','Pink warnings mean a target will vanish. Move its binder before it goes!',32,1.8,8,4.5,4],
+ ['The great escape','Fewer targets and low-affinity binders. Rescue red rings and follow the star.',33,1.7,6,3.8,4],
+ ['Final boss','Low affinity, two checkpoint brakes and a CD45 swarm. Keep a cluster alive through Frenzy!',34,1.4,8,3.4,5]
 ];
+const finalLevel=levels.length-1;
 const lock='<svg width="15" height="16" viewBox="0 0 18 18"><rect x="2" y="7" width="14" height="10" rx="3" fill="currentColor"/><path d="M5 8V5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>';
-let save={stars:[],scores:[],sound:true};
-try{Object.assign(save,JSON.parse(localStorage.getItem('scramble-v1')||'{}'))}catch{}
+let save={stars:[],scores:[],sound:true,music:true};
+try{
+ const old=JSON.parse(localStorage.getItem('scramble-v1')||'{}');
+ Object.assign(save,old);
+ if(!('music' in old)&&old.sound===false)save.music=false
+}catch{}
 function store(){try{localStorage.setItem('scramble-v1',JSON.stringify(save))}catch{}}
 let audio;
 function soundIcon(){
+ $('music').setAttribute('aria-pressed',save.music);
  $('sound').innerHTML='<svg width="23" height="23" viewBox="0 0 24 24"><path d="M2 8h5l6-5v18l-6-5H2Z" fill="currentColor"/><path d="'+(save.sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m-6 0 6-6')+'" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/></svg>';
  $('sound').setAttribute('aria-pressed',save.sound)
 }
-function unlock(){try{if(save.sound){audio??=new AudioContext();if(audio.state==='suspended')audio.resume()}}catch{}}
+function unlock(){try{if(save.sound||save.music){audio??=new AudioContext();if(audio.state==='suspended')audio.resume()}}catch{}}
 function beep(f,d=.1,end=1.24,delay=0,type='sine'){
  if(!save.sound||!audio)return;
  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;
@@ -439,12 +479,146 @@ function beep(f,d=.1,end=1.24,delay=0,type='sine'){
  o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.02)
 }
 $('sound').onclick=()=>{save.sound=!save.sound;store();soundIcon();unlock();beep(520)};
+// Original 8-bar loop. Schedule against the audio clock, with extra voices
+// entering as the cluster grows. Keep effects and music independent.
+let step=0,nextBeat=0,band;
+function stopMusic(){
+ if(band){band.disconnect();band=null}
+ nextBeat=0
+}
+function musicTick(){
+ if(!save.music||!audio||audio.state!=='running'||paused||!live()||!started)return;
+ if(!band){band=audio.createGain();band.gain.value=.58;band.connect(audio.destination)}
+ const now=audio.currentTime;
+ if(nextBeat<now)nextBeat=now+.012;
+ const note=(midi,len,volume,wave='sine',sweep=false)=>{
+  const osc=audio.createOscillator(),g=audio.createGain(),when=nextBeat,hz=440*2**((midi-69)/12);
+  osc.type=wave;osc.frequency.setValueAtTime(hz,when);
+  if(sweep)osc.frequency.exponentialRampToValueAtTime(hz*.28,when+.08);
+  g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(volume,when+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,when+len);
+  osc.connect(g);g.connect(band);osc.start(when);osc.stop(when+len+.01)
+ };
+ while(nextBeat<now+.1){
+  const k=step%8,bar=Math.floor(step/8)%8;
+  const base=[48,45,41,43,48,45,41,43][bar];
+  const triad=[0,bar%4===1?3:4,7,12];
+  const tune=[[76,0,79,81,0,79,76,0],[72,0,76,0,0,74,72,0],[69,72,0,77,0,76,72,0],[74,0,71,0,67,0,0,0],
+    [72,0,76,79,0,84,0,79],[81,0,76,0,72,0,69,71],[72,0,77,0,76,0,72,0],[71,74,0,79,0,74,71,0]][bar][k];
+  if(k===0||k===4)note(base+(k?7:0),.43,.063,'triangle');
+  if(tune)note(tune,.26,.026);
+  if(k%2===0&&(charge>=25||lat>.48||frenzy))note(47,.16,.054,'sine',true);
+  if(k%2&&(charge>=48||frenzy))note(base+12+triad[(k-1)/2],.16,.026,'triangle');
+  if(frenzy)note(base+24+triad[step%4],.115,.032);
+  step=(step+1)%64;nextBeat+=30/(frenzy?154:110+charge*.17)
+ }
+}
+$('music').onclick=()=>{save.music=!save.music;store();soundIcon();unlock();if(!save.music)stopMusic()};
+let finishAt=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let W,H,topY,botY,S,phase='lobby',level=0,car=false,t=0,anim=0,left=0,charge=0,score=0,gap=1,nextEnemy,lossAt,combo,bops,bonds,drains,chainTime,shield,boost,adhCD,boostCD,pingTime=0,freeze=0,hitFlash=0,lossIndex=-1,lastSide=0;
 let foes=[],lanes=[],bits=[],words=[],paused=false;
-const layouts=[[0,1,2,1,0,2],[2,0,1,2,0,1],[0,2,2,1,0,0],[1,0,1,2,0,2],[2,0,2,0,1,2]];
+// Coordinates in membrane units. Target IDs follow the particles.
+let receptors=[],clasps=[],brakes=[],saves=0,frenzy=0,surgeIn=0,frenzies=0;
+const danger=l=>l.hp>0&&!l.saved&&l.hp<=1.08&&!l.warn;
+const linked=(a,b)=>a!==b&&Math.abs(a.u-b.u)<1.06;
+function links(l,lit=false){
+ let n=0;for(const a of lanes)if(a.hp&&linked(a,l)&&(!lit||a.z>.28))n++;
+ return n
+}
+function populate(){
+ stopMusic();step=0;saves=frenzy=surgeIn=frenzies=0;
+ const n=levels[level][4],make=(count,fn)=>Array.from({length:count},(_,i)=>fn(i));
+ const particle=u=>({u,v:random(-.38,.38)});
+ receptors=make(n,i=>particle((i+.5)*6/n));
+ lanes=make(n,i=>{
+  const size=[1,0,2,0,1,2,0,2][i];
+  return {...particle((i+.5)*6/n),size,visual:size,rec:i,p:0,z:0,drainWait:0,piece:-1,
+    x:0,bx:0,hp:0,age:0,off:0,warn:0,braked:0,clasp:false,bright:0,lock:0}
+ });
+ clasps=make(level?3:0,i=>({...particle(1+2*i),hold:0}));
+ brakes=make(level===9?2:level>=6?1:0,i=>({...particle(i?4.5:1.6),cool:0}))
+}
+function dock(l){
+ // Claim the nearest free receptor. The two moving ends then relax together.
+ let best=l;
+ for(const a of lanes)if(!a.hp&&Math.abs(receptors[a.rec].u-l.u)<Math.abs(receptors[best.rec].u-l.u))best=a;
+ [l.rec,best.rec]=[best.rec,l.rec];
+ receptors[l.rec].u=clamp(receptors[l.rec].u,l.u-.47,l.u+.47);
+ layout()
+}
+function glide(p,dt,speed,force=0){
+ p.v+=dt*(force-1.9*p.v)+Math.sqrt(dt)*random(-1,1)*speed*2.25;
+ p.v=clamp(p.v,-speed,speed);
+ p.u+=p.v*dt;
+ if(p.u<.35||p.u>5.65){p.v*=-.9;p.u=clamp(p.u,.35,5.65)}
+}
+function drift(dt){
+ const pace=.45+.049*level;
+ for(const l of lanes){
+  const a=receptors[l.rec];
+  let pull=0;
+  if(l.hp)for(const b of lanes)if(b.hp&&linked(b,l))pull+=(b.u-l.u)*.44;
+  glide(l,dt,l.hp?(shield||l.clasp?.15:.33):pace,pull);
+  if(!l.hp)glide(a,dt,.79);
+ }
+ // Contact radii are screen-friendly. There are no preferred positions.
+ for(let k=0;k<4;k++)for(let i=1;i<lanes.length;i++){
+  const a=lanes[i-1],b=lanes[i],dist=b.u-a.u;
+  const radius=Math.abs(a.visual-b.visual)>1.4?.52:.62;
+  if(dist<radius){
+   const push=(radius-dist)*.5;
+   a.u=Math.max(.35,a.u-push);b.u=Math.min(5.65,b.u+push);
+   if(a.v>b.v)[a.v,b.v]=[b.v*.8,a.v*.8]
+  }
+ }
+ for(const l of lanes){
+  const a=receptors[l.rec];
+  if(l.hp)a.u+=(l.u-a.u)*Math.min(1,dt*9);
+  else for(const b of receptors)if(b!==a&&Math.abs(a.u-b.u)<.34){
+   a.u=clamp(a.u+(a.u<b.u?-1:1)*dt*.55,.23,5.77)
+  }
+  l.clasp=false;l.braked=0
+ }
+ for(const a of clasps){
+  let closest=null;
+  for(const l of lanes)if(l.hp&&l.z>.23&&(!closest||Math.abs(l.u-a.u)<Math.abs(closest.u-a.u)))closest=l;
+  if(closest&&Math.abs(closest.u-a.u)<.82)a.hold=1.15;
+  else a.hold=Math.max(0,a.hold-dt);
+  glide(a,dt,a.hold?.16:.54);
+  if(a.hold||shield)for(const l of lanes)if(l.hp&&Math.abs(l.u-a.u)<.86)l.clasp=true
+ }
+ for(const b of brakes){
+  b.cool=Math.max(0,b.cool-dt);
+  let push=0;
+  for(const a of brakes)if(a!==b)push+=Math.sign(b.u-a.u)*gauss(b.u-a.u,.82)*3.6;
+  glide(b,dt,.7,Math.cos(t*1.2+b.u)*.55+push);
+  if(!b.cool)for(const l of lanes)if(l.hp)l.braked=Math.max(l.braked,gauss(b.u-l.u,.54))
+ }
+ layout()
+}
+function block(b){
+ if(!started||!b||b.cool)return;
+ b.cool=3.3;earn(30);beep(300,.19,1.9);
+ pop(b.u*W/6,H*.54,'Clear!','#942243');puff(b.u*W/6,H*.54,red)
+}
+function frenzyTick(dt){
+ if(!frenzy)return;
+ frenzy=Math.max(0,frenzy-dt);surgeIn-=dt;
+ if(surgeIn<=0){
+  surgeIn=.93;
+  const hot=lanes.filter(l=>l.hp&&links(l)&&l.z>.21);
+  if(!hot.length)return;
+  charge=Math.min(100,charge+.62*hot.length);earn(hot.length*20);
+  for(const l of hot){
+   puff(l.bx,edge(l.bx,false)+21*S,'#fff093',9);
+   l.p=Math.max(l.p,.87)
+  }
+  beep(830,.16,1.16);beep(1244,.16,1.04,.07)
+ }
+}
 let hover=-1,press=null;
-let cards=[],started=false,shiftAt=0,shiftIndex=0;
+let cards=[],started=false;
 const live=()=>phase==='play',modal=$('modal'),lights=[...document.querySelectorAll('.battery i')];
 function resize(){
  const width=board.clientWidth;
@@ -461,7 +635,7 @@ function resize(){
  for(let f of foes)f.x*=W/old;
  layout()
 }
-// Dimensionless sheet distance, sampled at six nodes per target interval.
+// Dimensionless sheet distance, sampled along a continuous six-unit membrane.
 // Equal displacement of each membrane keeps the local midplane fixed.
 const N=36, sheet=new Float64Array(N+1).fill(1),rates=new Float64Array(N+1);
 const signals=[...$('pathway').children];
@@ -480,9 +654,8 @@ function layout(){
  S=Math.min(1,H/455,W/480);
  topY=H*.204;botY=H*.668;
  lanes.forEach((l,i)=>{
-  const drift=reduced.matches?0:Math.sin(t*1.2+2.1*i)*4;
-  l.x=W*(i+.5)/6+drift;
-  l.bx=l.x+Math.sin(t+i)*4;
+  l.x=W*l.u/6;
+  l.bx=W*receptors[l.rec].u/6;
   l.y=edge(l.x,true)+(27+(2-l.visual)*17)*S;
  })
 }
@@ -516,12 +689,12 @@ function mechanics(dt,demo){
   const motion=level&&!demo&&!shield?.083*Math.sin(u*1.7+t*1.5):0;
   let rate=1.7*(1+motion-g)+12*tension-1.5*bending;
   for(const f of foes)rate+=14*Math.max(0,crowd-g)*gauss(position(f)-u,.235);
-  for(let i=0;i<6;i++){
-   const l=lanes[i],d=u-i-.5;
+  for(let i=0;i<lanes.length;i++){
+   const l=lanes[i],d=u-(l.u+receptors[l.rec].u)*.5;
    if(demo&&phase==='lobby'?i!==1&&i!==4:!l.hp)continue;
    const preferred=demo?.766:ideal(l);
    rate+=10*(preferred-g)*gauss(d,.36);
-   if(shield)rate+=4*(.94-g)*gauss(Math.abs(d)-.49,.14)
+   if(shield||l.clasp)rate+=4*(.94-g)*gauss(Math.abs(d)-.49,.14)
   }
   rates[j]=rate
  }
@@ -553,7 +726,7 @@ function relay(dt){
   const fit=1;
   const bound=l.hp>0;
   const contact=bound?fit*(.28+.72*tight)*clamp(l.age/.4,0,1):0;
-  const kinase=2.95*primed*contact;
+  const kinase=2.95*primed*contact*(1-.73*l.braked)*(frenzy?1.6:1);
   const removal=4.9*access*l.p;
   l.p=clamp(l.p+dt*(kinase*(1-l.p)-removal-(bound?.32:1.35)*l.p),0,1);
   l.z=clamp(l.z+dt*(3.1*l.p*l.p*(1-l.z)-.95*l.z),0,1);
@@ -562,12 +735,12 @@ function relay(dt){
    l.drainWait=1.15;near.hit=.28;drains++;combo=0;hitFlash=.12;
    pop(l.bx,edge(l.bx,false)+42*S,'−P','#9f2254');beep(157,.12,.6,0,'triangle')
   }
-  const neighbours=[lanes[i-1],lanes[i+1]].filter(a=>a&&a.hp&&a.z>.28).length;
-  drive+=l.z*(1+.20*neighbours)
+  const neighbours=links(l,true);
+  drive+=l.z*(1+.38*neighbours)*(1-.65*l.braked)
  }
  lat=clamp(lat+dt*(Math.min(1,drive/2.15)-lat)*1.85,0,1);
  calcium=clamp(calcium+dt*(lat*lat/(.36+lat*lat)*1.32-calcium)*1.35,0,1);
- const gain=car?.89:1.25;
+ const gain=car?.64:.93;
  const co=boost?1.66:1;
  charge=clamp(charge+dt*(gain*calcium*co-.18*(1-calcium)),0,100)
 }
@@ -590,16 +763,16 @@ function clearPulse(){
 }
 function reset(){
  clearPulse();
- t=0;charge=score=combo=bops=bonds=drains=chainTime=shield=boost=adhCD=boostCD=pingTime=hitFlash=0;
- hover=-1;press=null;started=false;shiftAt=6;shiftIndex=0;cards=[0,1,2].map(()=>({lane:-1,cd:0}));gap=1;left=levels[level][2];nextEnemy=2.1;lossAt=4;lossIndex=-1;lastSide=0;
+ finishAt=0;t=0;charge=score=combo=bops=bonds=drains=chainTime=shield=boost=adhCD=boostCD=pingTime=hitFlash=0;
+ hover=-1;press=null;started=false;cards=[0,1,2].map(()=>({lane:-1,cd:0}));gap=1;left=levels[level][2];nextEnemy=2.1;lossAt=4;lossIndex=-1;lastSide=0;
  foes=[];sheet.fill(1);subtime=calcium=lat=0;primed=.8;
  addCD(.97);addCD(5.04);if(level>1)addCD(3.02);
- bits=[];words=[];lanes=layouts[level].map((size,i)=>({size,visual:size,p:0,z:0,drainWait:0,piece:-1,x:0,bx:0,hp:0,age:0,off:0,warn:0,lock:0,bright:0}));
+ bits=[];words=[];populate();
  $('message').hidden=true;layout()
 }
 function laneCount(){return lanes.filter(l=>l.hp>0).length}
 function matched(l){return l.hp>0}
-function adjacent(){return lanes.reduce((a,l,i)=>a+Number(i>0&&matched(l)&&matched(lanes[i-1])),0)}
+function adjacent(){return lanes.reduce((n,l)=>n+(l.hp?links(l):0),0)/2}
 
 function updateUI(){
  const playing=live();
@@ -619,9 +792,9 @@ function updateUI(){
  $('part').textContent=playing?(car?'CARs':'Engagers'):'How to play';
  $('tactic').hidden=!playing;$('gap').hidden=!playing;
  $('kit').innerHTML=playing?'<span></span><span></span><span></span>':'<div id="how"><span><b>●</b>Bind</span><span><b>ϟ</b>Catch ×2</span><span><b>✸</b>Burst</span></div>';
- $('fit').textContent=playing?'':'Hit the gold zone for a perfect wave.';
- if(playing)$('tactic').innerHTML='<b>'+levels[level][0]+'</b><br>'+levels[level][1]+'<br><br>1–6 bind · F catch · B burst<br>Space nudges CD45 · P pauses';
- $('best').textContent='★  '+save.stars.reduce((a,b)=>a+b,0)+'/15  ·  Best total  '+save.scores.reduce((a,b)=>a+b,0);
+ $('fit').textContent=playing?'':'Two perfect bursts start Frenzy!';
+ if(playing)$('tactic').innerHTML='<b>'+levels[level][0]+'</b><br>'+levels[level][1]+'<br><br>1–'+lanes.length+' bind · F catch · B burst<br>Space nudge · D brake · P pause';
+ $('best').textContent='★  '+save.stars.reduce((a,b)=>a+b,0)+'/30  ·  Best total  '+save.scores.reduce((a,b)=>a+b,0);
  const tr=document.querySelector('.track');tr.replaceChildren();
  levels.forEach((lv,i)=>{
   const b=document.createElement('button');b.disabled=i>0&&!save.stars[i-1];
@@ -639,24 +812,26 @@ function hud(){
  const count=cards.filter(a=>a.lane<0&&a.cd<=0).length;
  if(live()){
   put($('gap'),count+' ready');
+  document.body.classList.toggle('fever',frenzy>0);
   cards.forEach((card,i)=>{
    const slot=$('kit').children[i];
-   const status=card.cd>0?'Rest '+Math.ceil(card.cd)+'s':card.lane>=0?'Site '+(card.lane+1):'Ready';
-   put(slot,status);slot.className=card.cd>0?'rest':card.lane>=0?'bound':''
+   const rescue=card.lane>=0&&danger(lanes[card.lane]);
+   const status=rescue?'Save '+(card.lane+1)+'!':card.cd>0?'Rest '+Math.ceil(card.cd)+'s':card.lane>=0?'Site '+(card.lane+1):'Ready';
+   put(slot,status);slot.className=rescue?'save':card.cd>0?'rest':card.lane>=0?'bound':''
   });
   updatePulseUI();
   const vals=[Math.min(1,lanes.reduce((s,l)=>s+l.p,0)/3),Math.min(1,lanes.reduce((s,l)=>s+l.z,0)/3),lat,calcium];
   signals.forEach((el,i)=>{const value=Math.round((i===3?Math.max(vals[i],pulse.echo):vals[i])*100)+'%';put(el.firstElementChild,value);el.lastElementChild.firstElementChild.style.width=value});
   const tight=lanes.filter(l=>l.hp&&gapAt(6*l.bx/W)<.91).length;
-  put($('fit'),tight+' close · '+adjacent()+' adjacent pairs · '+pulse.bursts+' bursts');
+  put($('fit'),tight+' close · '+adjacent()+' linked pairs · '+pulse.bursts+' bursts');
  }
  for(const [id,cd,on,desc] of [['adh',adhCD,shield,'LFA-1 + ICAM-1 · steady'],['boost',boostCD,boost,'Amplify signalling']]){
-  let b=$(id);b.disabled=cd>0||(id==='boost'&&!laneCount());b.classList.toggle('active',on>0);
+  let b=$(id);b.disabled=cd>0||!laneCount();b.classList.toggle('active',on>0);
   put(b.firstElementChild,on>0?'Active · '+Math.ceil(on)+'s':cd>0?'Ready in '+Math.ceil(cd)+'s':b.disabled?'Bind first':desc)
  }
 }
-function lobby(i=level){phase='lobby';level=i;reset();updateUI()}
-function begin(){unlock();phase='play';reset();updateUI();window.scrollTo(0,0);beep(360);beep(600,.15,1.3,.09);say(level?'Bind the ★ for bonus charge!':'Tap neighbouring gold targets!',1.55)}
+function lobby(i=level){document.body.classList.remove('fever');phase='lobby';level=i;reset();updateUI()}
+function begin(){document.body.classList.remove('fever');unlock();phase='play';reset();updateUI();window.scrollTo(0,0);beep(360);beep(600,.15,1.3,.09);say(level===6?'Tap red PD-1 brakes!':level===2?'Tap SAVE before bonds pop!':level?'Bind the ★ for bonus charge!':'Tap nearby gold targets!',1.55)}
 function say(s,sec=1){$('message').classList.remove('win');pingTime=sec;put($('message'),s);$('message').hidden=false}
 function puff(x,y,color,n=10){
  if(reduced.matches)return;
@@ -670,18 +845,22 @@ function release(l,cd){
  if(l.piece<0)return;
  if(pulse.spark&&lanes[pulse.spark.i]===l){pulse.spark=null;pulse.delay=.16}
  let a=cards[l.piece];a.lane=-1;a.cd=cd;
- l.piece=-1;l.hp=0;
+ l.piece=-1;l.hp=0;l.clasp=false;l.braked=0;
 }
 function change(l,next){
  if(l.size===next)return;
  l.size=next;l.bright=.65;
  puff(l.x,l.y,violet,6)
 }
-function bind(i){
- if(!live())return;
+function bind(i,moved=false){
+ if(!live()||paused||!lanes[i])return;
  const l=lanes[i];
  if(l.off>0){say('Hidden target · pick another',.65);return}
  if(l.hp>0){
+  if(danger(l)){
+   l.saved=true;l.hp=Math.max(l.life*.75,2.4);saves++;earn(65);
+   pop(l.x,l.y-22,'Saved!','#096448');puff(l.x,l.y,mint);beep(635);beep(975,.18,1.06,.07);hud();return
+  }
   if(pulse.spark?.i===i){pulse.spark=null;pulse.delay=.15}
   release(l,.38);beep(275,.1,.75);hud();return
  }
@@ -691,17 +870,19 @@ function bind(i){
  }
  started=true;
  const a=cards[slot];
- l.life=car?10:7.8;l.hp=l.life;l.piece=slot;a.lane=i;
+ dock(l);
+ l.life=levels[level][5]*(car?1.24:1)*random(.72,1.25);
+ l.hp=l.life;l.saved=false;l.rang=false;l.piece=slot;a.lane=i;
  l.age=0;l.bright=.32;bonds++;pingTime=0;
- const neighbours=[lanes[i-1],lanes[i+1]].filter(n=>n?.hp).length;
+ const neighbours=links(l);
  earn(10+neighbours*10);
  puff(l.x,l.y,yellow);beep([392,494,587][laneCount()-1],.18,1.1);
  if(neighbours){pop(l.x,l.y-14,'Linked!','#006353');beep(784,.15,1.01,.09)}
- else pop(l.x,l.y-14,'+10');
+ else pop(l.x,l.y-14,moved?'Moved!':'+10');
  hud()
 }
 function spawn(){
- if(foes.length<[2,3,3,4,5][level])addCD((lastSide=1-lastSide)?.18:5.82)
+ if(foes.length<levels[level][6])addCD((lastSide=1-lastSide)?.18:5.82)
 }
 function bop(f){
  if(!live()||!started||!f||f.cool)return;
@@ -717,7 +898,7 @@ function bop(f){
 }
 function ability(id){
  if(!live()||$(id).disabled)return;
- if(id==='adh'&&level>=1){shield=4;adhCD=10;shiftAt+=4;say('Adhesion · bonds steadied');}
+ if(id==='adh'&&level>=1){shield=4;adhCD=12;say('Adhesion · bonds steadied');}
  else if(id==='boost'&&level>=2){boost=4;boostCD=11;say('CD28 · signal boost!')}
  else return;
  beep(325,.24,2);beep(490,.15,2,.12);hud()
@@ -726,6 +907,7 @@ function tick(dt){
  if(!live())return;
  if(!started){advanceSynapse(dt,true);if((pingTime-=dt)<=0)$('message').hidden=true;return}
  t+=dt;left-=dt;
+ drift(dt);musicTick();
  for(let i=0;i<3;i++){
   const a=cards[i];if(a.cd>0){
    a.cd=Math.max(0,a.cd-dt);
@@ -737,18 +919,28 @@ function tick(dt){
   l.visual+=(l.size-l.visual)*Math.min(1,dt*8);
   if(l.hp>0){
    const strain=Math.max(0,Math.abs(gapAt(l.bx/W*6)-ideal(l))-.09);
-   l.hp-=dt*(shield>0?.45:1)*(matched(l)?1:1.35)*(1+strain*3);
-   if(l.hp<=0){release(l,car?1.35:.75);puff(l.x,l.y,blue,5)}
+   const shelter=(shield?.50:1)*(l.clasp?.76:1)*(frenzy?.62:1);
+   const decay=(1+strain*2.4+.3*l.braked)*shelter/(1+.14*links(l));
+   l.hp-=dt*decay;
+   // An unpredictable slip still gives the player a short rescue window.
+   if(level>=2&&l.hp>1.25&&l.age>1.2&&!l.saved&&
+      Math.random()<dt*(.047+.012*level)*decay)l.hp=1.04;
+   if(danger(l)&&!l.rang){
+     l.rang=true;beep(420,.14,.7);puff(l.x,l.y,red,4)
+   }
+   if(l.hp<=0){
+     release(l,car?1.1:.72);puff(l.x,l.y,blue,5);pop(l.x,l.y-12,'Pop!','#b02c44');beep(220,.11,.54)
+   }
   }
-  if(l.warn>0&&(l.warn-=dt)<=0){l.off=4.6;release(l,.45);puff(l.x,l.y,'#919ab9');pop(l.x,l.y-20,'Hidden!')}
+  if(l.warn>0&&(l.warn-=dt)<=0){l.warn=0;l.off=4.6;release(l,.45);puff(l.x,l.y,'#919ab9');pop(l.x,l.y-20,'Hidden!')}
   if(l.off&&l===lanes[pulse.star])moveStar();
   if(l.off>0&&l.off<=dt)change(l,(l.size+1)%3);
   l.off=Math.max(0,l.off-dt)
  }
- if(level>=3&&t>=lossAt){
+ if(level>=7&&t>=lossAt){
   const busy=lanes.map((l,i)=>l.hp?i:-1).filter(i=>i>=0);
-  lossIndex=busy.length?busy[Math.floor(Math.random()*busy.length)]:(lossIndex+1)%6;
-  lanes[lossIndex].warn=1.2;lossAt=t+(level===4?6.1:7.4)
+  lossIndex=busy.length?busy[Math.floor(Math.random()*busy.length)]:(lossIndex+1)%lanes.length;
+  lanes[lossIndex].warn=1.2;lossAt=t+(level===9?4.2:6.2)
  }
  shield=Math.max(0,shield-dt);boost=Math.max(0,boost-dt);adhCD=Math.max(0,adhCD-dt);boostCD=Math.max(0,boostCD-dt);
  layout();
@@ -756,7 +948,7 @@ function tick(dt){
  if((pingTime-=dt)<=0)$('message').hidden=true;
  if(t>=nextEnemy){spawn();nextEnemy=t+levels[level][3]*random(.86,1.08)}
  advanceSynapse(dt);
- pulseTick(dt);
+ frenzyTick(dt);pulseTick(dt);
  if(charge>=100){charge=100;finish(true)}else if(left<=0)finish(false);
  hud()
 }
@@ -782,7 +974,7 @@ function cell(top){
  if(top){
   let r=W<500?14:16;
   for(let i=0;i<3;i++){
-   oval(c,W-28-i*r*1.9,cy,r*.68,r*.68,i<=level/2?'#d9556c':'#ffffff50',null);
+   oval(c,W-28-i*r*1.9,cy,r*.68,r*.68,i<=level/4?'#d9556c':'#ffffff50',null);
    spark(c,W-28-i*r*1.9,cy,r*.43,cream)
   }
  }else{
@@ -792,7 +984,7 @@ function cell(top){
    oval(c,x,cy,8,8,i<f?yellow:'#ffffff60','#306276',1.6);if(i<f)text(c,'Ca',x,cy+1,9)
   }
  }
- const mood=top?(charge>63?2:0):hitFlash?2:charge>52||t-pulse.burstAt<1.25||pulse.stored===2?1:0;
+ const mood=top?(charge>63||frenzy?2:0):frenzy?1:hitFlash?2:charge>52||t-pulse.burstAt<1.25||pulse.stored===2?1:0;
  at(c,W/2,cy,0,clamp(topY/100,.74,1.1));
  smile(c,0,0,1.64,mood);
  if(!top&&(charge>50||pulse.stored===2||t-pulse.burstAt<1.25)){spark(c,42,-7,8,yellow);spark(c,-44,3,6,cream)}
@@ -806,23 +998,22 @@ function bridge(l,i,demo){
  const bright=demo||matched(l)?mint:'#ff955e';
  if(active){
   rect(c,x-36,topY+6,72,m-topY-12,36,boost?'#ffdd5c44':'#ffffff87',null);
-  if(shield){
-   for(let s of [-1,1]){
-    const k=x+W/12*s;
-    cord(c,k,edge(k,true)+3,k,edge(k,false)-3,8,'#699fef');
-    rect(c,k-5,(topY+m)/2-12,10,24,5,'#98deff',ink,2)
-   }
-  }
  }
  rect(c,x-6,topY-5,12,y-topY+3,5,l.off?'#ccc':yellow,ink,2.5);
- const ready=live()&&!active&&!l.off&&cards.some(a=>!a.cd&&a.lane<0)&&(lanes[i+1]?.hp||lanes[i-1]?.hp);
+ const ready=live()&&!active&&!l.off&&cards.some(a=>!a.cd&&a.lane<0)&&links(l);
  if(!active&&!l.off){
-  const radius=30*S+Math.sin(anim*4+i)*2;
+  const radius=25*S+Math.sin(anim*4+i)*2;
   oval(c,x,y,radius,radius,ready?'#aff6d6':'#fff3b988',l.warn?'#f2395f':ready?'#198a70':'#ffa909',ready?4:2.4);
   spark(c,x+26*S,y-11*S,6,'#f78c24')
  }
- antigen(c,x,y,S*(!active?1.10:.91),l.off>0);
- if(l.warn>0)text(c,'!',x+24,y-5,24,'#e21244', 'center',1.2);
+ antigen(c,x,y,S*(!active?1:.91),l.off>0);
+ if(danger(l)){
+   const rr=S*(26+2*Math.sin(anim*18));
+   oval(c,x,y,rr,rr,null,'white',7);oval(c,x,y,rr,rr,null,'#ed2848',4);
+   rect(c,x-19,y-40*S,38,17,6,'#b91a42',ink,1.6);text(c,'SAVE',x,y-40*S+9,11,'white')
+  }else if(l.warn>0){
+   rect(c,x-20,y-38*S,40,17,6,'#fc9acc',ink,2);text(c,'Move!',x,y-38*S+9,11)
+  }
  if(l.off>0)text(c,Math.ceil(l.off)+'s',x,y+32,15,'#636677');
  else if(!active){
   const cy=y+46*S+Math.sin(anim*3+i)*2;
@@ -830,13 +1021,12 @@ function bridge(l,i,demo){
  }else{
   const p=(demo?.73:l.hp/l.life),w=41*S;
   rect(c,x-w/2-2,topY-44*S,w+4,10*S,5,ink,null);
-  rect(c,x-w/2,topY-42*S,w*p,6*S,3,p<.23?red:bright,null);
+  rect(c,x-w/2,topY-42*S,w*p,6*S,3,danger(l)?red:l.clasp?'#95ff54':bright,null);
 
  }
  if(car&&!active){
   rect(c,b-13,m-7,26,14,7,'#fff7d6',ink,2.4);
   path(c,'M'+b+' '+(m-5)+'v10',null,ink,2);
-  if(!l.off){c.save();c.setLineDash([3,7]);c.beginPath();c.moveTo(b,m-19*S);c.lineTo(x,y+68*S);paint(c,null,'#68889977',2.5);c.restore()}
  }else if(car){
   const h=active?m+(up-m)*a:m-61*S+4*Math.sin(anim*3+i);
   const vx=active?b+(x-b)*a:b;
@@ -851,8 +1041,6 @@ function bridge(l,i,demo){
    cord(c,b,down,x,bob,(l.size+1)*12,bright);
    binder(c,b,down,.62*scale,1,'#ffa580',false,1);
    binder(c,x,bob,.69*scale,-1,blue,false,1)
-  }else if(!l.off){
-   c.save();c.setLineDash([3,7]);c.beginPath();c.moveTo(b,m-35*S);c.lineTo(x,y+69*S);paint(c,null,'#68889977',2.5);c.restore()
   }
  }
  if(active){
@@ -927,6 +1115,38 @@ function cdFace(f){
  enemy(c,x,foeY(f),s*.88,.095*Math.sin(anim*5+x),f.hit>0);
  if(f.cool){c.beginPath();c.arc(x,foeY(f),30*s,-Math.PI/2,-Math.PI/2+tau*f.cool/1.45);paint(c,null,'white',3)}
 }
+function accessories(c){
+ for(const a of clasps){
+  const x=a.u*W/6,y=edge(x,true),m=edge(x,false),mid=(y+m)/2,joined=a.hold||shield;
+  const up=joined?mid-4:y+33*S,down=joined?mid+5:m-31*S;
+  c.save();c.globalAlpha=joined?.88:.64;
+  rect(c,x-4,y-4,8,up-y+6,4,'#93e09a','#277b67',1.8);
+  rect(c,x-4,down-3,8,m-down+9,4,'#52df9e','#24766b',2);
+  for(const side of [-1,1]){
+   const t=side<0?up:down;
+   rect(c,x-9,t-8,18,16,6,side<0?'#b3ee8f':'#47e298','#175949',2);
+   if(joined)path(c,'M'+(x-4)+' '+t+'h8',null,'white',2.5)
+  }
+  c.restore()
+ }
+ for(const a of brakes)if(!a.cool){
+  const x=a.u*W/6,hi=edge(x,true),lo=edge(x,false);
+  rect(c,x-W*.077,hi,W*.154,lo-hi+38*S,20,'#e0374928',null);
+  rect(c,x-5,hi,10,lo-hi,5,'#f88698','#8f294a',2)
+ }
+}
+function drawBrakes(c){
+ for(const a of brakes){
+  const x=a.u*W/6,y=H*.477;
+  if(a.cool){
+   oval(c,x,edge(x,false)-9,12,12,'#ffdfdb',ink,1.5);text(c,Math.ceil(a.cool),x,edge(x,false)-8,13);
+   continue
+  }
+  at(c,x,y,0,S);
+  path(c,'M-13 -21H13L24 -10V10L13 21H-13L-24 10V-10Z','#d93358',ink,2.5);
+  rect(c,-12,-13,24,5,2,cream,null);text(c,'PD-1',0,7,13,'white');c.restore()
+ }
+}
 function scene(dt){
  const c=ctx,demo=phase==='lobby';
  anim+=reduced.matches?0:dt;
@@ -938,9 +1158,11 @@ function scene(dt){
   if(i%6===0)spark(c,x,y,6,'#efab6b88');else oval(c,x,y,1+i%4,1+i%4,'#428a9a22',null)
  }
  cell(true);cell(false);
+ accessories(c);
  for(const f of foes)drawCD(f);
  lanes.forEach((l,i)=>bridge(l,i,demo));
  for(const f of foes)cdFace(f);
+ drawBrakes(c);
  if(pulse.star>=0){
   const z=lanes[pulse.star];
   at(c,z.x,edge(z.x,true)-19*S,0,S);
@@ -963,13 +1185,23 @@ function scene(dt){
   }
   for(let i=1;i<lanes.length;i++){
    let a=lanes[i-1],b=lanes[i];
-   if(matched(a)&&matched(b)&&a.z>.28&&b.z>.28){
+   if(matched(a)&&matched(b)&&linked(a,b)&&a.z>.28&&b.z>.28){
     const x=(a.x+b.x)/2,y=(topY+botY)*.5;
     spark(c,x,y,15,'#e98922');spark(c,x,y,9,yellow)
    }
   }
  }
+ if(press?.drag){
+  const l=lanes[press.i];c.save();c.setLineDash([6,6]);
+  c.beginPath();c.moveTo(l.x,l.y);c.lineTo(press.x,press.y);paint(c,null,ink,3);c.restore();
+  oval(c,press.x,press.y,20,20,'#74d8ff',ink,2);smile(c,press.x,press.y,.87)
+ }
  drawPulse(c,demo);
+ if(frenzy){
+  rect(c,4,4,W-8,H-8,10,null,'#ff5594',7);
+  rect(c,W/2-68,8,136,29,12,'#ffdb56',ink,2.5);
+  text(c,'✦ FRENZY '+Math.ceil(frenzy)+'s ✦',W/2,23,16,ink,'center',.5)
+ }
  for(const p of bits){
   p.x+=dt*p.vx;p.y+=dt*p.vy;p.vy+=260*dt;p.life-=dt;
   c.globalAlpha=clamp(p.life*4,0,1);oval(c,p.x,p.y,p.r,p.r,p.color,ink,1.1)
@@ -995,7 +1227,7 @@ function sparkPos(i){
  return {x,y:Math.min(H-39,edge(x,false)+54*S)}
 }
 function beat(){
- const period=[2.22,2.08,1.96,1.88,1.8][level];
+ const period=Math.max(1.65,2.2-level*.075);
  return .5-.46*Math.cos(tau*(t-pulse.readyAt)/period)
 }
 const onBeat=()=>Math.abs(beat()-.5)<=.14;
@@ -1005,9 +1237,9 @@ function updatePulseUI(){
  b.classList.toggle('ready',armed);b.classList.toggle('perfect',sweet);
  $('track').lastElementChild.style.left=(armed?beat()*100:4)+'%';
  lights.forEach((l,i)=>l.classList.toggle('lit',i<pulse.stored));
- put($('chain'),starLit()?'★ +4% ready':pulse.streak?pulse.streak+' perfect streak':pulse.bursts+' burst'+(pulse.bursts===1?'':'s'));
+ put($('chain'),frenzy?'Frenzy · '+Math.ceil(frenzy)+'s':starLit()?'★ +4% ready':pulse.streak?pulse.streak+' perfect streak':pulse.bursts+' burst'+(pulse.bursts===1?'':'s'));
  put($('call'),armed?'Fire Ca²⁺ burst':pulse.stored+' / 2 sparks');
- put($('cue'),armed?'Fire when the marker hits gold!':pulse.spark?'Tap the blue bolt!':!laneCount()?'Tap neighbouring gold targets':pulse.echo>.4?'Wave rolling!':lanes.some(l=>l.hp&&l.z>.28)?'Signal building…':'Bind more or nudge purple!');
+ put($('cue'),armed?'Fire when the marker hits gold!':pulse.spark?'Tap the blue bolt!':lanes.some(danger)?'Tap a red ring to rescue!':!laneCount()?'Tap neighbouring gold targets':pulse.echo>.4?'Wave rolling!':pulse.streak%2?'Perfect again for Frenzy!':lanes.some(l=>l.hp&&l.z>.28)?'Signal building…':'Bind more or nudge purple!');
 }
 function pulseTick(dt){
  pulse.echo=Math.max(0,pulse.echo-dt*.85);
@@ -1029,7 +1261,7 @@ function pulseTick(dt){
    if(v>value){best=i;value=v}
  });
  if(best<0)return;
- const duration=pulse.bursts===0&&level===0?3.6:[2.95,2.7,2.45,2.25,2][level];
+ const duration=pulse.bursts===0&&level===0?3.6:Math.max(1.35,2.9-.18*level);
  pulse.spark={i:best,end:t+duration,duration};pulse.lastLane=best;
  const p=sparkPos(best);
  puff(p.x,p.y,'#83edff',5);beep(pulse.stored?784:659,.16,1.1);
@@ -1039,7 +1271,7 @@ function catchSpark(){
  if(!live()||paused||!bolt)return;
  const p=sparkPos(bolt.i);
  pulse.spark=null;pulse.from=bolt.i;pulse.stored++;earn(45);
- pulse.delay=clamp(1.2-calcium*.52-adjacent()*.12,.45,1.12);
+ pulse.delay=frenzy?.28:clamp(1.45-calcium*.55-adjacent()*.21,.46,1.38);
  puff(p.x,p.y,'#f9ffff',14);puff(p.x,p.y,blue,7);
  const second=pulse.stored===2;
  pop(p.x,p.y-26,second?'Ready!':'One more!','#085998');
@@ -1056,10 +1288,12 @@ function fire(){
  if(sweet)pulse.perfects++;
  pulse.peak=Math.max(pulse.peak,pulse.streak);
  pulse.stored=0;pulse.echo=1;pulse.burstAt=t;
- pulse.delay=sweet?1.6:2.05;
+ const entering=sweet&&pulse.streak%2===0&&!frenzy;
+ if(entering){frenzy=5;surgeIn=.72;frenzies++}
+ pulse.delay=frenzy?.8:sweet?1.64:2.12;
  const star=starLit();
- const strength=(1+Math.min(pulse.streak,4)*.055)*(boost?1.26:1);
- const gain=Math.round(([13,10,8,7,6][level]+(sweet?5:0)+(star?4:0)+5*calcium)*strength);
+ const strength=(boost?1.32:level>=5?.86:1)*(1+Math.min(pulse.streak,3)*.035);
+ const gain=Math.round(([12,8,7,6,5,5,5,4,4,3][level]+(sweet?4:0)+(star?4:0)+4*calcium+Math.min(2,adjacent()))*strength);
  charge=Math.min(100,charge+gain);
  earn(Math.round((sweet?280:140)*strength));
  pulse.waves.push({time:t,i,sweet});
@@ -1071,11 +1305,11 @@ function fire(){
   f.v=(f.x<origin.x?-1:1)*(sweet?6:3.2);f.hit=0
  }
  for(const l of lanes)if(l.hp){
-   l.hp=Math.min(l.life,l.hp+(sweet?2.25:.6));
+   l.hp=Math.min(l.life,l.hp+(sweet?.75:.16));
    puff(l.bx,edge(l.bx,false)+25*S,sweet?yellow:blue,10)
  }
- if(sweet&&level>=1)shield=Math.max(shield,1.5);
- say((sweet?'Perfect!':'Ca²⁺ burst!')+(star?' ★':'')+'  +'+gain+'%',1.08);$('message').classList.add('win');
+ if(sweet&&level>=1)shield=Math.max(shield,.65);
+ say((entering?'Synapse Frenzy!':sweet?'Perfect!':'Ca²⁺ burst!')+(star?' ★':'')+'  +'+gain+'%',1.08);$('message').classList.add('win');
  beep(130,.43,2.1,0,'triangle');
  (sweet?[392,494,587,784,988,1175]:[330,415,494,659]).forEach((f,n)=>beep(f,.3,1.03,n*.063));
  if(!reduced.matches&&navigator.vibrate)try{navigator.vibrate(sweet?[22,35,42]:25)}catch{}
@@ -1122,7 +1356,7 @@ function drawPulse(c,demo){
 }
 
 function finish(won){
- phase='result';$('message').hidden=true;
+ phase='result';press=null;hover=-1;stopMusic();$('message').hidden=true;
  const stars=won?1+Number(left>=4)+Number(pulse.perfects>=2):0;
  if(won){
   earn(Math.ceil(left)*10);save.stars[level]=Math.max(stars,save.stars[level]||0);
@@ -1130,81 +1364,127 @@ function finish(won){
   [392,494,587,784].forEach((f,i)=>beep(f,.27,1.02,i*.09));
   for(let i=0;i<10;i++)puff(Math.random()*W,H*.51,[mint,yellow,red,blue][i%4])
  }else beep(300,.48,.37);
- let prompt=won?(level===4?'All five levels cleared!':'Level '+(level+2)+' unlocked · '+levels[level+1][0]):'Link neighbouring targets, tap two blue sparks, then fire your burst. Aim for gold!';
- let buttons=won&&level<4?[['Next level',()=>lobby(level+1)],['Replay',begin],['Change build',()=>lobby()]]:[['Play again',begin],['Choose level & build',()=>lobby()]];
- dialog(won?(level===4?'Campaign clear!':'T cell activated!'):'Time’s up!',(won?'<div id="prize">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>':'')+'<p>'+Math.floor(charge)+'% activation · '+score+' points<br>'+pulse.bursts+' bursts · '+pulse.perfects+' perfect · '+pulse.peak+' best streak</p><p>'+prompt+'</p><p class="muted">Earn a star for activation, one for ≥4 seconds left and one for two perfect bursts.</p>',buttons,'Level '+(level+1)+' / '+levels[level][0])
+ let prompt=won?(level===finalLevel?'All ten levels cleared!':'Level '+(level+2)+' unlocked · '+levels[level+1][0]):'Link neighbouring targets, tap two blue sparks, then fire your burst. Aim for gold!';
+ let buttons=won&&level<finalLevel?[['Next level',()=>lobby(level+1)],['Replay',begin],['Change build',()=>lobby()]]:[['Play again',begin],['Choose level & build',()=>lobby()]];
+ const showResult=()=>dialog(won?(level===finalLevel?'Campaign clear!':'T cell activated!'):'Time’s up!',(won?'<div id="prize">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>':'')+'<p>'+Math.floor(charge)+'% activation · '+score+' points<br>'+pulse.bursts+' bursts · '+pulse.perfects+' perfect · '+pulse.peak+' best streak<br>'+saves+' rescues · '+frenzies+' Frenzies</p><p>'+prompt+'</p><p class="muted">Earn a star for activation, one for ≥4 seconds left and one for two perfect bursts.</p>',buttons,'Level '+(level+1)+' / '+levels[level][0]);
+ if(won&&!reduced.matches){
+  finishAt=1.08;
+  const current=lanes;
+  setTimeout(()=>{if(phase==='result'&&lanes===current){finishAt=0;showResult()}},1090)
+ }else showResult()
 }
 function pause(help=false){
  press=null;hover=-1;
  if(modal.open||phase==='result')return;
- paused=live();
- let info=help?`<div class="guide"><b>1 · Build a cluster.</b> Tap up to three gold targets. Neighbours speed up signalling. Tap a bound target to recall it. Expired pieces return after a short rest.</div>
+ paused=live();stopMusic();
+ let info=help?`<div class="guide"><b>1 · Build a cluster.</b> Tap up to three gold targets. Neighbours speed up signalling. Tap a bound target to recall it or drag it onto a free one. A red SAVE ring means the bond is slipping. Tap the target once to rescue it. Expired pieces return after a short rest.</div>
  <div class="guide"><b>2 · Catch two sparks.</b> A blue lightning bolt appears below a signalling bridge. Tap it before the ring runs out. If you miss, you keep your first spark. Nudge purple CD45 away to get the signal flowing again.</div>
- <div class="guide"><b>3 · Fire!</b> Tap Calcium burst when the moving marker reaches gold. Any burst adds activation. Perfect timing gives a bigger wave, refreshes active bonds and shoves CD45 aside. Chain perfect bursts to increase your bonus.</div>
- <div class="guide"><b>4 · Power up.</b> From level 2, signal at the star for +4% on your burst. It moves after each wave. Adhesion steadies your bonds. Level 3 adds CD28 to boost your next burst while active. Later, watch for vanishing targets.</div>
- <p class="muted">1–6 bind or recall · F catch · B burst<br>Space nudge · A adhesion · S boost · P pause</p>
+ <div class="guide"><b>3 · Fire!</b> Tap Calcium burst when the moving marker reaches gold. Any burst adds activation. Perfect timing gives a bigger wave, refreshes active bonds and shoves CD45 aside. Two perfect bursts in a row trigger five seconds of Synapse Frenzy. Keep at least two nearby sites signalling for free activation pulses.</div>
+ <div class="guide"><b>4 · Power up.</b> From level 2, signal at the star for +4% on your burst. It moves after each wave. Green LFA-1 clasps steady nearby bonds. Adhesion protects all of them. Level 3 adds CD28 to boost your next burst while active. From level 7, tap red PD-1 brakes to release them. Pink Move! warnings mean a target will disappear.</div>
+ <p class="muted">1–8 bind or recall · F catch · B burst<br>Space nudge · D brake · A adhesion · S boost · P pause</p>
  <div class="guide muted">${$('notes').innerHTML}</div>`:
  '<p>'+levels[level][0]+' · '+Math.ceil(left)+'s left<br>'+Math.floor(charge)+'% activation</p>';
- dialog(help?'How to play':'Time out',info,paused?[['Resume',resume],['Restart level',()=>{paused=false;begin()}],['Change build',()=>{paused=false;lobby()}]]:[['Got it',resume]])
+ if(paused)info+='<div class="actions"><button id="pauseMusic"></button><button id="pauseFX"></button></div>';
+ dialog(help?'How to play':'Time out',info,paused?[['Resume',resume],['Restart level',()=>{paused=false;begin()}],['Change build',()=>{paused=false;lobby()}]]:[['Got it',resume]]);
+ if(paused){
+  const sync=()=>{
+   $('pauseMusic').textContent='♫ Music '+(save.music?'on':'off');
+   $('pauseFX').textContent='Effects '+(save.sound?'on':'off')
+  };
+  for(const [button,option] of [['pauseMusic','music'],['pauseFX','sound']])
+    $(button).onclick=()=>{$(option).click();sync()};
+  sync()
+ }
 }
-function resume(){paused=false;last=performance.now();if(live())board.focus({preventScroll:true})}
+function resume(){unlock();paused=false;last=performance.now();if(live())board.focus({preventScroll:true})}
 modal.oncancel=e=>{e.preventDefault();modal.close();if(phase==='result')lobby();resume()};
 $('help').onclick=()=>pause(true);$('pause').onclick=()=>pause();$('redo').onclick=begin;$('launch').onclick=begin;
 for(let id of ['adh','boost'])$(id).onclick=()=>ability(id);
 for(let id of ['eng','car'])$(id).onclick=()=>{car=id==='car';unlock();beep(car?540:410);updateUI()};
 $('burst').onclick=fire;
+// Follow particle identity between down and up even if a target moves.
+function point(e){
+ const r=board.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,pixel:W/r.width}
+}
+function closestTarget(p){
+ let id=-1,distance=Infinity;
+ lanes.forEach((l,i)=>{
+  const d=Math.hypot(p.x-l.x,p.y-l.y);
+  if(d<distance){id=i;distance=d}
+ });
+ return distance<=Math.max(43*S,25*p.pixel)?id:-1
+}
 board.addEventListener('pointermove',e=>{
  if(!live())return;
+ const p=point(e);
  if(press){
-   const r=board.getBoundingClientRect();
-   hover=e.clientY>=r.top&&e.clientY<=r.bottom&&Math.floor((e.clientX-r.left)/r.width*6)===press.i?press.i:-1;
-   return
- }
- if(e.pointerType==='touch')return;
- const r=board.getBoundingClientRect();
- hover=e.clientY-r.top<r.height*.62?clamp(Math.floor((e.clientX-r.left)*6/r.width),0,5):-1
+  if(press.id!==e.pointerId)return;
+  press.x=p.x;press.y=p.y;
+  if(Math.hypot(p.x-press.ox,p.y-press.oy)>14*p.pixel)press.drag=true;
+  hover=press.drag?closestTarget(p):press.i
+ }else if(e.pointerType!=='touch')hover=closestTarget(p)
 });
 board.addEventListener('pointerleave',()=>hover=-1);
 board.addEventListener('pointerdown',e=>{
- if(modal.open||phase==='result'||e.button>0)return;
+ if(modal.open||phase==='result'||e.button>0||press)return;
  e.preventDefault();
- const r=board.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
- const lane={i:clamp(Math.floor(x/W*6),0,5)};
+ const p=point(e),{x,y,pixel}=p;
+ const i=closestTarget(p);
  hover=-1;
- if(!live()){const onTarget=y<botY-60;begin();if(onTarget)bind(lane.i);return}
+ if(!live()){begin();if(i>=0)bind(i);return}
  if(pulse.spark){
-   const p=sparkPos(pulse.spark.i);
-   if(Math.hypot(x-p.x,y-p.y)<Math.max(36*S,26*W/r.width)){catchSpark();return}
+  const z=sparkPos(pulse.spark.i);
+  if(Math.hypot(x-z.x,y-z.y)<Math.max(36*S,26*pixel)){catchSpark();return}
  }
- const f=foes.slice().sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];
- if(started&&f&&Math.abs(x-f.x)<Math.max(32*S,W/r.width*23)&&Math.abs(foeY(f)-y)<Math.max(31*S,H/r.height*22)){bop(f);return}
- if(y>topY-40&&y<botY+25&&!press){
-   press={id:e.pointerId,i:lane.i};
-   board.setPointerCapture(e.pointerId);
-   hover=lane.i
+ if(started){
+  const brake=brakes.find(b=>!b.cool&&Math.hypot(x-b.u*W/6,y-H*.477)<Math.max(24*S,19*pixel));
+  if(brake&&(i<0||y>lanes[i].y+16*S)){block(brake);return}
+  const f=foes.slice().sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];
+  if(f&&Math.abs(x-f.x)<Math.max(32*S,23*pixel)&&Math.abs(foeY(f)-y)<Math.max(30*S,21*pixel)
+    &&(i<0||y>lanes[i].y+24*S)){bop(f);return}
+ }
+ const hit=i>=0?i:lanes.findIndex(l=>Math.abs(l.x-x)<20*pixel&&
+  (Math.abs(l.y+46*S-y)<15*S||((l.warn||danger(l))&&Math.abs(l.y-33*S-y)<16*S)));
+ if(hit>=0){
+  press={id:e.pointerId,i:hit,ox:x,oy:y,x,y,bound:lanes[hit].piece,age:lanes[hit].age};
+  board.setPointerCapture(e.pointerId);hover=hit
  }
 });
 function endPress(e){
  if(!press||press.id!==e.pointerId)return;
- const {i}=press;press=null;hover=-1;
- const r=board.getBoundingClientRect();
- if(e.type==='pointerup'&&live()&&!paused&&!modal.open&&e.clientY>=r.top&&e.clientY<=r.bottom&&Math.floor((e.clientX-r.left)/r.width*6)===i){
-  bind(i)
- }
+ const prev=press,{i}=prev;press=null;hover=-1;
+ if(e.type!=='pointerup'||!live()||paused||modal.open)return;
+ const p=point(e);
+ if(p.x<0||p.x>W||p.y<0||p.y>H)return;
+ const l=lanes[i];
+ if(prev.drag){
+  const to=closestTarget(p);
+  if(to<0||to===i||prev.bound<0||l.piece!==prev.bound||lanes[to].hp||lanes[to].off)return;
+  // Switching costs signalling time and cannot reset a failing bond.
+  const {hp,life,saved,rang,piece}=l;const previous=score;
+  release(l,0);bind(to,true);
+  Object.assign(lanes[to],{hp,life,saved,rang});score=previous;
+  // Preserve the binder's identity when the deck has other free pieces.
+  const used=lanes[to].piece;
+  if(used!==piece){cards[used].lane=-1;cards[piece].lane=to;lanes[to].piece=piece}
+  hud()
+ }else if(l.piece===prev.bound)bind(i)
 }
 board.addEventListener('pointerup',endPress);
 board.addEventListener('pointercancel',endPress);
 board.addEventListener('lostpointercapture',endPress);
 board.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{
- if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(finishAt||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
  const k=e.key.toLowerCase();
  if(modal.open){if(paused&&k==='p'){modal.close();resume()}return}
  if(k==='p'||k==='escape'){if(live())pause();return}
  if(k===' '&&live()){
    e.preventDefault();let threat=foes.filter(f=>!f.cool).sort((a,b)=>b.contact-a.contact)[0];bop(threat);return
  }
- if('123456'.includes(k)&&k.length===1){if(!live())begin();bind(Number(k)-1)}
+ if(k==='d'&&live())block(brakes.find(b=>!b.cool));
+ if('12345678'.includes(k)&&Number(k)<=lanes.length&&k.length===1){if(!live())begin();bind(Number(k)-1)}
  if(live()&&k==='f')catchSpark();
  if(live()&&k==='b')fire();
  if(live()&&['a','s'].includes(k))ability(k==='a'?'adh':'boost')
@@ -1214,13 +1494,28 @@ window.addEventListener('resize',resize);
 let last=performance.now();
 function frame(now){
  let dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
- if(!paused){tick(dt);scene(dt)}
+ if(!paused){
+  tick(dt);scene(dt);
+  if(finishAt>0){
+   finishAt=Math.max(.001,finishAt-dt);
+   const f=1-finishAt/1.08;
+   for(let j=0;j<14;j++){
+    const x=W*(j+.5)/14,mid=W*.5+(x-W*.5)*.36;
+    const y=H*(.92-.79*Math.min(1,f*1.42));
+    if(f<.72)oval(ctx,x+(mid-x)*f,y,7*S,10*S,j%2?'#fff48d':'#71edff',ink,2);
+    else spark(ctx,x,H*(.21+.14*Math.cos(j)),16,cream)
+   }
+   at(ctx,W/2,H*.5,-.04,Math.min(1.2,.48+f*2.9));
+   rect(ctx,-117,-26,234,52,15,'#ffdc56',ink,3);
+   text(ctx,'T cell activated!',0,2,24,ink,'center',.8);ctx.restore()
+  }
+ }
  requestAnimationFrame(frame)
 }
 $('notes').innerHTML=`<p>Engagers connect tumour antigen to CD3. CARs have their own signalling tail. Both routes use a simplified CD3ζ pathway here.</p>
 <p>CD45 is bulky. Crowding resists membrane closure, while narrow contacts favour lateral exclusion. Its intracellular phosphatase can remove ITAM phosphates locally. Away from the contact, CD45 helps prime Lck.</p>
 <p>Lck phosphorylates ITAMs (yellow P). Paired phosphates recruit ZAP-70, which activates LAT signalling. LAT helps recruit PLCγ1, leading to IP₃ and calcium release. The game combines those steps into a delayed calcium response. Blue sparks show calcium activity.</p>
-<p>Bars show relative game activity. One tail represents a cluster. The first two bars sum local activity across three pieces. LAT and calcium are pooled. CD28 is a temporary co-stimulation bonus. Blue sparks, the timing bonus and the wave pushing CD45 are arcade rewards. Gap sizes, diffusion, timing and scores are illustrative. No construct or potency predictions.</p>
+<p>Bars show relative game activity. One tail represents a cluster. The first two bars sum local activity across three pieces. LAT and calcium are pooled. CD28 is a temporary co-stimulation bonus. Blue sparks, the timing bonus and the wave pushing CD45 are arcade rewards. Lower affinity is represented by more frequent detachment. Green adhesion clasps, red PD-1 brakes, rescues and Frenzy have simplified game rules. Gap sizes, diffusion, timing and scores are illustrative. No construct or potency predictions.</p>
 <p>Read more · <a href="https://www.nature.com/articles/ni.3392" target="_blank" rel="noopener">Close contacts</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6948007/" target="_blank" rel="noopener">CD45</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3870024/" target="_blank" rel="noopener">Microclusters</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35930653/" target="_blank" rel="noopener">CARs</a></p>`;
 soundIcon();preview();lobby();requestAnimationFrame(frame);
 </script></body><!-- Nunito font license
