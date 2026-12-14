@@ -878,7 +878,7 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 <button id="jump" hidden>Skip intro ›</button></dialog>
 <main>
 <header>
-<div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Immune Isles &nbsp; / &nbsp; v0.99.5</div><h1>Synapse <em>Scramble</em></h1></div></div>
+<div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Immune Isles &nbsp; / &nbsp; v0.99.6</div><h1>Synapse <em>Scramble</em></h1></div></div>
 <div class="tools"><button id="music" class="icon" aria-label="Music volume and test" title="Music volume and test">♫</button><button id="sound" title="Sound effects" aria-label="Toggle sound effects" class="icon"></button><button id="help" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3"/></svg><span>How to play</span></button></div>
 </header>
 <section id="atlas" aria-label="Immune Isles world map">
@@ -926,7 +926,7 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 <div id="tactic" hidden></div>
 <details id="science"><summary>Inside the synapse</summary><div id="notes"></div></details>
 </aside></div>
-<div class="under"><span id="best"></span><span>v0.99.5 · Playtest</span></div>
+<div class="under"><span id="best"></span><span>v0.99.6 · Playtest</span></div>
 </main>
 <dialog id="stage" aria-labelledby="filmName"><div id="filmName"></div>
 <canvas id="film" width="960" height="880" aria-label="Immune cell celebration"></canvas>
@@ -2275,7 +2275,7 @@ const trips=[
  ['Purple horde','ENG',3,'Slide a TCR under gold before you pull. Nudge purple CD45 aside and chain two excellent bursts for Frenzy.'],
  ['Clear the clutter','CAR',4,'Swipe grey proteins sideways to uncover gold. Pull a CAR to a target and keep your bridges signalling.'],
  ['Gene lagoon','ENG',5,'Shorter springs need closer TCRs. Light the DNA. Tap the heart, then the ribosome, to unlock an extra binding slot.'],
- ['Close quarters','NK',1,'Shields switch and both brakes start on. Pull KIR and NKG2A down while keeping two activating contacts.'],
+ ['Close quarters','NK',1,'Receptors drift faster and change places with each target. Pull both red brakes down and build two activating contacts.'],
  ['Tight squeeze','MAC',1,'Fast bacteria pull harder. Make four IgG–FcγR bonds, then seal both sides of the cup before it slips.'],
  ['Checkpoint pass','CAR',6,'Tap red PD-1 brakes to restore signalling. Use CD28 to power up the next calcium burst.'],
  ['Close cousins','B',1,'Nine golden lookalikes. Compare all three edges, pull the match inside and tap the glowing DNA regions.'],
@@ -3014,7 +3014,10 @@ function drawIgContacts(c,m,g,rec){
   }
   if(!m.nks)tag6(c,rx,floor+22*z,(i+1)+' '+(state===2?'✓':rec),state===2?'#aeffc4':cream,ink,z)
  }
- for(const p of g.floats)if(h?.action!=='coat'||h.i!==p.i)fcIg(c,p.x,p.y,35*z);
+ for(const p of g.floats)if(h?.action!=='coat'||h.i!==p.i){
+  const tilt=m.nks&&!reduced.matches?.25*Math.sin(m.nks.swim*2.1+p.i*2):0;
+  at(c,p.x,p.y,tilt);fcIg(c,0,0,35*z);c.restore()
+ }
  if(h?.action==='coat')fcIg(c,h.x,h.y,34*z);
 }
 function contactPaint99(c,dt){
@@ -3062,7 +3065,6 @@ function contactPaint99(c,dt){
 
 // One NK contact. The four receptor pairs and two IgG sites stay interactive
 // together. Timing, weights and the two-input threshold are arcade rules.
-const nkX=i=>W*[.080,.229,.771,.920,.374,.626][i];
 function nkView(active){
  if(training)return;
  document.body.classList.toggle('special',!active);
@@ -3082,34 +3084,94 @@ function nkView(active){
  }
  resize()
 }
-function startNK(m,fc){
- m.mode='nk';m.clock=0;m.held=null;m.toastTime=0;m.strain=0;
- m.sites=[0,fc?2:0];m.fabs=[[0,0],[fc?11:0,0]];m.paired=[false,false];
- m.nks={bonds:[false,false,!!m.hard||m.got%2===0,!!m.hard||m.got%2===1],off:[0,0,0,0],away:0,charge:0,shift:0};
- charge=0;lat=0;sheet.fill(1);bits=[];words=[];
- // Keep streaks and grades across targets. Never carry a spark to a new one.
+// Reuse the T-cell glide in six membrane units. IDs stay stable for timers,
+// keys and sparks, while the encounter order changes with each new target.
+function nkMotion(m){
+ const orders=m.hard?[[0,1,4,6,5,2,3],[2,1,4,6,5,0,3],[1,3,4,6,5,2,0]]:[[0,1,4,6,5,2,3],[1,0,4,6,5,3,2]];
+ const order=orders[m.got%orders.length],home=[];
+ order.forEach((i,j)=>home[i]=[.48,1.35,2.2,3,3.8,4.65,5.52][j]);
+ const row=()=>home.map((u,i)=>({u,v:random(-.43,.43),phase:random(0,tau)}));
+ return {order,home,upper:row(),lower:row(),swim:0}
+}
+function nkX(i,upper=false){
+ const s=mini.nks;
+ return (upper?s.upper:s.lower)[i].u*W/6
+}
+function nkGlide(m,dt){
+ const s=m.nks;
+ if(reduced.matches||dt<=0)return;
+ const {upper,lower,home,order}=s;
+ s.swim+=dt*(m.hard?1.36:1);
+ const held=m.held,focus=held?(held.action==='rec'?held.i:held.i+4):-1;
+ const engaged=i=>i<4?s.bonds[i]:i===6?!!s.away:m.sites[i-4]===2;
+ // Coupled partners track each other. A held handle slows both sides so
+ // a touch target cannot dart away during a short drag.
+ for(const row of [upper,lower]){
+  const top=row===upper;
+  for(const i of order){
+   const p=row[i],paired=engaged(i),other=top?lower[i]:upper[i];
+   const slow=focus===i||(!top&&pulse.spark?.i===i);
+   const speed=(m.hard?.98:.74)*(paired?.46:1);
+   const flow=.19*Math.sin(s.swim*1.86+(top?0:1.65))+.19*Math.sin(p.phase+s.swim*2.24);
+   const pull=(home[i]+flow-p.u)*6+(paired?(other.u-p.u)*12:0);
+   if(slow){p.v*=.67;continue}
+   glide(p,dt,speed,pull);
+   const limit=i===6?.34:.56;
+   p.u=clamp(p.u,home[i]-limit,home[i]+limit)
+  }
+ }
+ // CD45 (or the temporary adhesion contact) spans the gap. Reserve a
+ // single moving corridor on both membranes and keep controls in bounds.
+ const scale=Math.min(1,500*S/W),span=[0,.72*scale,.77*scale,.71*scale];
+ const centre=(lower[6].u+upper[6].u)*.5;
+ for(const row of [upper,lower]){
+  row[6].u=centre;
+  for(const sign of [-1,1]){
+   let prev=centre;
+   for(let j=1;j<=3;j++){
+    const p=row[order[3+sign*j]];
+    const margin=.408+span.slice(j+1).reduce((a,b)=>a+b,0);
+    const next=sign<0?clamp(p.u,margin,prev-span[j]):clamp(p.u,prev+span[j],6-margin);
+    if(Math.abs(next-p.u)>.0001)p.v*=-.46;
+    prev=p.u=next
+   }
+  }
+ }
+}
+function startNK(m){
+ const first=!m.nks;
+ Object.assign(m,{mode:'nk',clock:0,held:null,toastTime:0,strain:0,burst:false,dock:.5,sites:[0,0],fabs:[[0,0],[0,0]],paired:[false,false]});
+ m.nks={...nkMotion(m),bonds:[false,false,!!m.hard||m.got%2===0,!!m.hard||m.got%2===1],off:[0,0,0,0],away:0,charge:0,shift:0};
+ charge=lat=0;sheet.fill(1);bits=[];words=[];
  Object.assign(pulse,{spark:null,stored:0,star:-1,delay:.2,lastLane:-1,signals:[],waves:[],echo:0,burstAt:-10});
- nkView(true);layout();nkHUD(m);
+ if(first)nkView(true);
+ layout();nkHUD(m);
  beep(370,.2,1.36);beep(522,.19,1.17,.1)
 }
 function nkIgGeo(m){
- const z=Math.min(W/530,H/535,1.16),nodes=m.sites.map((state,i)=>{
-  const x=nkX(i+4),roof=edge(x,true),floor=edge(x,false);
-  const y=roof+23*z,hinge=y+35*z,rx=x,ry=floor-34*z;
+ const s=m.nks,z=Math.min(W/530,H/535,1.16),nodes=m.sites.map((state,i)=>{
+  const x=nkX(i+4,true),rx=nkX(i+4),roof=edge(x,true),floor=edge(rx,false);
+  const y=roof+23*z,hinge=y+35*z,ry=floor-34*z;
   const pads=[-1,1].map(d=>({x:x+d*22*z,y})),arms=[-1,1].map(d=>({x:x+d*27*z,y:hinge+5*z}));
   return {i,state,x,y,roof,floor,pads,arms,hinge,rx,ry,receptor:{x:rx,y:ry},tip:{x,y:hinge+33*z}}
  });
- const floats=nodes.filter(a=>!a.state).map(a=>({i:a.i,x:a.x+z*4*Math.sin(anim*1.8+a.i),y:(a.floor+a.roof)*.5+5*z*Math.cos(anim*2+a.i)}));
+ const floats=nodes.filter(a=>!a.state).map(a=>{
+  const u=s.swim*2.36+a.i*3.5,mid=(a.floor+a.roof)*.5;
+  const dx=reduced.matches?0:Math.sin(u)*Math.min(18*z,.032*W);
+  const side=a.i?1:-1,adj=s.order[a.i?5:1],limit=(nkX(adj)+nkX(adj,true))*.5;
+  const x=side*clamp(side*((a.x+a.rx)*.5+dx),side*nkX(6)+47*z,side*limit-37*z);
+  return {i:a.i,x,y:mid+(reduced.matches?0:Math.sin(u*1.24)*(a.floor-a.roof)*.123)}
+ });
  return {z,nodes,floats}
 }
 function nkGeo(m){
  const s=m.nks,z=S;
  const lanes=s.bonds.map((on,i)=>{
-  const x=nkX(i),roof=edge(x,true),floor=edge(x,false);
-  return {i,x,roof,floor,y:roof+26*z,base:floor-35*z,up:i<2,on,
+  const x=nkX(i,true),rx=nkX(i),roof=edge(x,true),floor=edge(rx,false);
+  return {i,x,rx,roof,floor,y:roof+26*z,base:floor-35*z,up:i<2,on,
    ligand:['MICA','CD48','HLA-C','HLA-E'][i],rec:['NKG2D','2B4','KIR','NKG2A'][i]}
  });
- const x=W*(.5-.5*s.shift);
+ const x=nkX(6);
  const phosph={x,y:edge(x,false)-49*z,v:s.away?-1:1,cool:0,hit:0};
  return {z,lanes,phosph,roof:topY,floor:botY}
 }
@@ -3140,6 +3202,7 @@ function nkCue(m){
  if(m.mode!=='nk')return m.burst?'Target cleared!':m.mode==='wave'?'Calcium wave!':'Granules away!';
  if(pulse.stored===2)return 'Green = Good · Gold = Excellent';
  if(pulse.spark)return 'Tap the blue bolt!';
+ if(m.held?.action==='rec')return m.held.i<2?'Release on the green ligand':'Pull down to release the brake';
  if(m.held?.action==='coat')return 'Drag IgG to gold';
  if(m.held?.action==='arm')return 'Bind the other gold site';
  if(['bridge','reverse'].includes(m.held?.action))return 'Join Fc and CD16';
@@ -3171,6 +3234,7 @@ function nkTick(m,dt){
  frenzy=Math.max(0,frenzy-dt);
  if(m.mode==='nk'){
   contest99(m,dt);
+  nkGlide(m,dt);
   s.away=Math.max(0,s.away-dt);
   s.shift=reduced.matches?Number(s.away>0):clamp(s.shift+dt*(s.away?4:-4),0,1);
   s.off.forEach((v,i)=>{
@@ -3186,11 +3250,12 @@ function nkTick(m,dt){
   pulseTick(dt,go&&s.charge>=(pulse.stored?.90:.38)?sources:[]);
   lat+=dt*2*((go?s.charge:.06)-lat);
   // Draw the sheets together locally at each bound pair.
-  const contacts=[...sources,...[2,3].filter(i=>s.bonds[i])].map(i=>nkX(i)/W);
+  const contacts=[...sources,...[2,3].filter(i=>s.bonds[i])].map(i=>(nkX(i)+nkX(i,true))/(2*W));
   for(let j=0;j<=N;j++){
    const u=j/N,depth=contacts.reduce((d,x)=>Math.max(d,gauss(x-u,.078)),0);
-   const push=s.away?0:gauss(.5-u,.064);
-   sheet[j]+=Math.min(1,dt*5.4)*(1-.14*depth+.073*push-sheet[j])
+   const push=s.away?0:gauss(nkX(6)/W-u,.064);
+   const ripple=reduced.matches?0:.024*Math.sin(s.swim*2+u*14)+.018*Math.sin(u*23-s.swim*2.7);
+   sheet[j]+=Math.min(1,dt*5.4)*(1-.16*depth+.076*push+ripple-sheet[j])
   }
  }else{
   pulse.echo=Math.max(0,pulse.echo-.85*dt);
@@ -3201,15 +3266,30 @@ function nkTick(m,dt){
 function nkDown(e,p,h){
  const m=mini,s=m.nks,g=nkGeo(m),rad=Math.max(25*p.pixel,27*S);
  if(pulse.spark&&fcDist(sparkPos(pulse.spark.i),p)<rad*1.25)return catchSpark();
- if(!s.away&&Math.abs(p.x-g.phosph.x)<Math.min(.06*W,rad)&&p.y>g.roof&&p.y<g.floor+27*S)return nkAct(m,4);
- const a=g.lanes.find(a=>Math.abs(p.x-a.x)<W*.073&&p.y>a.roof-23*S&&p.y<a.floor+34*S);
- if(a){
-  if(a.on!==a.up){
-   h.action='rec';h.i=a.i;m.held=h;board.setPointerCapture(e.pointerId)
+ if(p.y<g.roof-42*S||p.y>g.floor+48*S)return;
+ // Resolve overlapping touch areas by distance to the visible handles.
+ const ig=nkIgGeo(m),handles=ig.floats.slice();
+ for(const a of ig.nodes){
+  if(a.state===1)handles.push(a.tip,a.receptor);
+  if(a.state)a.arms.forEach((pt,j)=>{if(!m.fabs[a.i][j])handles.push(pt)})
+ }
+ const igDist=Math.min(...handles.map(q=>fcDist(q,p)));
+ const cdDist=s.away||s.shift>.05?Infinity:Math.abs(p.x-g.phosph.x);
+ let best=null,dist=Infinity;
+ for(const a of g.lanes){
+  const f=clamp((p.y-a.y)/(a.base-a.y),0,1);
+  const d=Math.abs(p.x-(a.x+(a.rx-a.x)*f));
+  if(d<dist){best=a;dist=d}
+ }
+ if(igDist<Math.min(dist,cdDist,Math.max(31*ig.z,23*p.pixel)))return hold99(e,p,h);
+ if(cdDist<Math.min(dist,rad)&&p.y>=g.roof-6*S&&p.y<=g.floor+29*S)return nkAct(m,4);
+ if(best&&dist<rad&&p.y>best.roof-25*S&&p.y<best.floor+34*S){
+  if(best.on!==best.up){
+   h.action='rec';h.i=best.i;m.held=h;board.setPointerCapture(e.pointerId)
   }
   return
  }
- if(Math.abs(p.x-W*.5)<W*.20&&p.y<botY+34*S)return hold99(e,p,h)
+ if(igDist<rad*1.6)return hold99(e,p,h)
 }
 function dropNK(m,h,p){
  const a=nkGeo(m).lanes[h.i],dy=(p.y-h.oy)*(a.up?-1:1);
@@ -3224,15 +3304,17 @@ function nkKey(m,k){
 }
 function nkPaint(c,m,dt){
  const s=m.nks,{z,lanes,phosph}=nkGeo(m),fire=m.mode==='fire',wave=m.mode==='wave',v=m.clock;
- const L=Math.min(W/470,Math.max(S,.98),1.16);
+ const L=Math.min(W/492,Math.max(S,.98),1.16);
  const line=(x,y,X,Y,col,w)=>stick102(c,x,y,X,Y,col,w*z);
  synapseBG(c,false,dt);
  if(!wave&&!fire){
-  c.save();c.globalAlpha=1-s.shift;drawCD(phosph);cdFace(phosph);c.restore();
+  c.save();c.globalAlpha=1-s.shift;
+  if(s.shift>0&&!reduced.matches)c.translate(-W*.5*s.shift,0);
+  drawCD(phosph);cdFace(phosph);c.restore();
   
  }
  if(s.shift>.4&&!fire&&!wave){
-  const x=W*.5,y=edge(x,true),b=edge(x,false),mid=(y+b)*.5;
+  const x=nkX(6),y=edge(x,true),b=edge(x,false),mid=(y+b)*.5;
   c.save();c.globalAlpha=(s.shift-.4)/.6;
   line(x,y,x,mid,'#65bffb',7);line(x,mid,x,b,'#64daae',7);
   oval(c,x,mid,9*z,11*z,'#a4fff0',ink,2*z);
@@ -3241,39 +3323,41 @@ function nkPaint(c,m,dt){
   tag6(c,x,b+20*L,'LFA-1','#bcffdc',ink,.91*L);c.restore()
  }
  for(const a of lanes){
-  const {i,x,y,base,on,up,roof,floor}=a,col=up?'#80f6ae':'#ff9098',h=m.held;
+  const {i,x,rx,y,base,on,up,roof,floor}=a,col=up?'#80f6ae':'#ff9098',h=m.held;
   const drag=h?.action==='rec'&&h.i===i,tip=drag?clamp(h.y,y+10*z,base):on?y+12*z:base;
+  const tx=drag?clamp(h.x,Math.min(rx,x)-12*z,Math.max(rx,x)+12*z):on?x:rx;
+  const centre=(x+rx)*.5;
   line(x,roof,x,y,col,8);
   if(up)oval(c,x,y,13*z,11*z,col,ink,2*z);else rect(c,x-14*z,y-9*z,28*z,18*z,4*z,col,ink,2*z);
-  line(x,floor+9*z,x,tip,col,11);
-  for(const d of [-1,1])line(x,tip,x+d*13*z,tip-9*z,col,8);
-  if(on){
+  line(rx,floor+9*z,tx,tip,col,11);
+  for(const d of [-1,1])line(tx,tip,tx+d*13*z,tip-9*z,col,8);
+  if(on&&!drag){
    oval(c,x,tip+14*z,10*z,10*z,col,ink,2*z);text(c,up?'+':'−',x,tip+14*z,18*z,ink);
    if(s.off[i]>0){
     c.beginPath();c.arc(x,tip+14*z,14*z,-tau/4,tau*(s.off[i]/(m.hard?7:12)-.25));paint(c,null,ink,2*z)
    }
    if(!reduced.matches&&!wave&&!fire){
     const u=(anim*1.18+i*.26)%1;
-    oval(c,x,floor+42*z*u,5*z,5*z,up?yellow:'#ff7292',ink,1.4*z)
+    oval(c,rx,floor+42*z*u,5*z,5*z,up?yellow:'#ff7292',ink,1.4*z)
    }
   }
   const yy=(base+y)/2;
   if(!wave&&!fire&&on!==up&&!drag){
    const Y=yy+5*z*Math.sin(anim*4);
-   oval(c,x,Y,z*15,z*15,col,ink,z*2);text(c,up?'↑':'↓',x,Y,22*z,ink)
+   oval(c,centre,Y,z*15,z*15,col,ink,z*2);text(c,up?'↑':'↓',centre,Y,22*z,ink)
   }
   if(!on&&!up&&!wave&&!fire){
-   const sec=s.off[i];text(c,sec?Math.ceil(sec)+'s':'off',x,yy,15*L,sec&&sec<2?'#cc1e47':ink)
+   const sec=s.off[i];text(c,sec?Math.ceil(sec)+'s':'off',centre,yy,15*L,sec&&sec<2?'#cc1e47':ink)
   }
-  if(!up&&on)tag6(c,x,floor+46*z,'SHP-1','#ffbac4',ink,.78*L);
+  if(!up&&on)tag6(c,rx,floor+46*z,'SHP-1','#ffbac4',ink,.78*L);
   tag6(c,x,roof-21*L,a.ligand,cream,ink,L*.92);
-  tag6(c,x,floor+20*L,a.rec,on?col:cream,ink,L*.94)
+  tag6(c,rx,floor+20*L,a.rec,on?col:cream,ink,L*.94)
  }
  const ig=nkIgGeo(m);
  drawIgContacts(c,m,ig,'CD16');
  for(const a of ig.nodes){
   tag6(c,a.x,a.roof-21*L,'Ag ×2','#ffe484',ink,L*.94);
-  tag6(c,a.x,a.floor+20*L,'CD16',a.state===2?'#a5ffcd':cream,ink,L*.94);
+  tag6(c,a.rx,a.floor+20*L,'CD16',a.state===2?'#a5ffcd':cream,ink,L*.94);
   if(a.state===1&&!m.held)guideArrow(c,a.tip.x,a.tip.y+10*ig.z,a.rx,a.ry-9*ig.z,.54+.13*Math.cos(anim*3),'#098173')
  }
  if(fire||wave){
@@ -3289,7 +3373,7 @@ function nkPaint(c,m,dt){
 
 function fcRound(){
  const m=mini;
- if(m.nks){nkView(false);m.nks=null;charge=0;bits=[];words=[];sheet.fill(1)}
+ if(m.nk)return startNK(m);
  Object.assign(m,{mode:'tag',nks:null,paired:[],sites:[],burst:false,anchor:null,held:null,wrap:[0,0],clock:0,swap:3.1,drift:0});
  m.items=m.items.slice(0,3);
  for(const a of m.items)a.good=a.i!==((1+2*m.got)%3);
@@ -3339,7 +3423,7 @@ function fcPull(h,g){
 function fcBind(g,q){
  const m=mini;
  m.dock=g.x/W;m.clock=0;m.gripAt=0;m.toastTime=0;m.start={x:q.x/W,y:q.y/H};
- if(m.nk)startNK(m,true);else startContact99(m);
+ startContact99(m);
  puff(g.x,q.ry,'#4ddfb2',12);beep(620,.14,1.32);beep(925,.16,1.11,.08);
  
 }
@@ -3374,8 +3458,8 @@ function fcDown(e,p){
  if(m.mode==='nk')return nkDown(e,p,h);
  if(m.mode==='links')return hold99(e,p,h);
  if(m.mode==='tag'){
-  if(m.nk&&fcDist(p,{x:W/2,y:H*.89})<rad*1.32)h.direct=true;
-  else {h.pick=pool102(g).findIndex(a=>fcDist(p,a)<rad);if(h.pick<0){fcHint(m.nk?'Grab an IgG or the NK cell':'Start on the yellow Y');return}}
+  h.pick=pool102(g).findIndex(a=>fcDist(p,a)<rad);
+  if(h.pick<0){fcHint('Start on the yellow Y');return}
  }else if(m.mode==='pull'){
   const a=fcLoc(m.anchor,g);
   h.reverse=fcDist(p,g)<rad*1.29;
@@ -3407,8 +3491,7 @@ function fcEnd(e){
  if(m.mode==='nk')return h.action==='rec'?dropNK(m,h,p):drop99(h,p);
  if(m.mode==='tag'){
   const a=fcFind(p,g);
-  if(h.direct&&a?.good){m.anchor=a;startNK(m,false)}
-  else fcCoat(a);
+  fcCoat(a);
   return
  }
  if(m.mode==='pull'){
@@ -3421,7 +3504,6 @@ function fcKey(k){
  const m=mini,g=fcGeo();
  if(m.held||m.won)return;
  if(m.mode==='nk')return nkKey(m,k);
- if(m.mode==='tag'&&m.nk&&k==='n'){m.anchor=m.items.find(a=>a.good);startNK(m,false);return}
  if(m.mode==='links'){
   const i=k===' '?m.sites.findIndex((v,i)=>v!==2||!m.paired[i]||m.slippery&&!avid102(m,i)):Number(k)-1;
   if(m.sites[i]!=null)linkAction99(m,i);
@@ -3448,11 +3530,6 @@ function fcTick(dt){
    m.keyPull=0;fcRound();fcHint('Too far away! Tag again');beep(240,.2,.6);return
   }
  }
- if(m.hard&&m.nk&&m.mode==='tag'&&(m.swap-=dt)<=0){
-  m.swap=3.1;
-  const ix=m.items.findIndex(a=>!a.good);
-  m.items[ix].good=true;m.items[(ix+1)%3].good=false
- }
  if(m.mode==='wrap'&&stopID>=8&&fcGeo().slip>fcGeo().cap){
   m.held=null;m.wrap=[0,0];m.mode='pull';m.clock=0;
   miniFeedback('Too far! Pull it close again.',false);return
@@ -3460,7 +3537,7 @@ function fcTick(dt){
  if(!['gulp','fire'].includes(m.mode)||m.won)return;
  if(m.clock>=.59&&!m.burst){
   m.burst=true;
-  const g=fcGeo();puff(g.x,m.mac?g.base:topY*.58,m.mac?yellow:'#ac61ec',22);
+  const g=fcGeo();puff(m.nks?W*.5:g.x,m.mac?g.base:topY*.58,m.mac?yellow:'#ac61ec',22);
   m.got++;score+=150+Math.max(0,5-m.miss)*10;
   miniFeedback(m.mac?'Gulp!':'Target cleared!',true);
   if(m.got===m.goal){
@@ -3544,15 +3621,14 @@ function fcPaint(c,dt){
   const a=m.items.find(a=>a.good),p=fcLoc(a,g);
   if(!h)guideArrow(c,g.ig.x,g.ig.y-.4*r,p.x,p.y,.47+.17*Math.sin(anim*4),'#188473');
   pool102(g).forEach((pt,i)=>{
-   if(h&&!h.direct&&(h.pick??0)===i)return;
+   if(h&&(h.pick??0)===i)return;
    at(c,pt.x,pt.y,.17*Math.sin(anim*2+i*2),1);
    fcIg(c,0,0,r*.93);c.restore()
   });
-  if(h?.direct)champ(c,h.x,h.y,.78*r,m.kind,1,0);
-  else if(h)fcIg(c,h.x,h.y,r);
-  if(m.nk&&!h)tag6(c,W*.24,H*.89,'Drag NK ↑','#dcd1ff',ink,s*.93);
+  if(h)fcIg(c,h.x,h.y,r);
+
   if(!h)tag6(c,g.ig.x,g.ig.y+r*1.04,'IgG','#ffe36d',ink,s*.87);
-  msg=m.mac?'Drag IgG to a striped bacterium':'Drag IgG or NK onto an exposed cell'
+  msg='Drag IgG to a striped bacterium'
  }else if(pull){
   if(!h)guideArrow(c,q.x,q.neck+.52*r,g.x,ry,.52+.18*Math.sin(anim*3),'#067f69');
   if(m.hard&&!q.ready){
@@ -3649,7 +3725,7 @@ function miniSpec(){
  if(kind==='DC')return {kind,hard,dc:true,goal:4,seconds:[35,30,25,20][hard],action:'Presentation',hint:'Catch, digest, display, then match the T cell.',win:'T cell primed!'};
  if((mac||nk)&&(!bonus95||neutro()))return {kind:neutro()?'NEU':kind,hard,mac,nk,neu:neutro(),fc:true,slippery,goal:slippery||neutro()?3:mac?(hard?4:3):(hard?3:2),
  seconds:slippery?82:neutro()?48:mac?(hard?74:59):(hard?88:62),action:mac?'Microbes eaten':'NK kills',
- hint:slippery?'Low-affinity IgG · Rebind ↑ before the last ring runs out.':mac?'Bind both yellow tips, pull the teal Fc down, then wrap.':'Drag your NK cell or a floating IgG onto an unshielded target.',
+ hint:slippery?'Low-affinity IgG · Rebind ↑ before the last ring runs out.':mac?'Bind both yellow tips, pull the teal Fc down, then wrap.':'Pull green receptors up or drag floating IgG to gold. Pull red brakes down.',
  win:mac?'Cleanup complete!':'Threats cleared!'};
  if(kind==='B')return {kind,hard,goal:hard?5:4,seconds:hard?55:49,action:'Affinity',
  hint:'Match all three edges. Pull down, then tap the glowing DNA.',win:'Affinity mastered!'};
@@ -3662,6 +3738,7 @@ function resetMini(){
  mini={...miniSpec(),got:0,miss:0,swap:2.8,items:[],held:null,shot:null,flash:0,toast:'',toastTime:0,meal:0,key:-1,won:0};
  left=mini.seconds;
  if(mini.kind==='B'){bField(mini);specialUI();return}
+ if(mini.fc&&mini.nk){startNK(mini);specialUI();return}
  for(let i=0;i<6;i++)mini.items.push({i,phase:random(0,6),wait:0});
  mini.items[0].good=mini.items[2].good=true;
  if(mini.mac){mini.items[4].good=true;if(!mini.hard)mini.items[3].good=true}
@@ -3673,7 +3750,8 @@ function specialUI(){
  $('specialTip').innerHTML='<strong>'+species[mini.kind][0]+'</strong> · '+mini.hint;
  $('board').setAttribute('aria-label',mini.hint+(mini.kind==='B'?' Use number keys to bind, Space to pull, then 1, 2 or 3 to tap the lit DNA.':'. Use the numbered keys 1 to 6 to choose an object.'));
  if(mini.dc)$('board').setAttribute('aria-label','Keys 1–3 or 1–4 select a numbered item. Space digests the microbe.');
- if(mini.fc)$('board').setAttribute('aria-label',mini.hint+' Use 1 to 3 to tag, then Space twice to engage. At the synapse, repeat each site number to bind both tips and the Fc.'+(mini.mac?' Press A and D four times each to wrap.':' N for direct contact. 1 and 2 activate, 3 and 4 release brakes, 5 and 6 build CD16 bridges, Space moves CD45, F catches sparks, B fires calcium.'));
+ if(mini.nks)$('board').setAttribute('aria-label',mini.hint+' 1 and 2 activate, 3 and 4 release brakes, 5 and 6 build CD16 bridges, Space moves CD45, F catches sparks, B fires calcium.');
+ else if(mini.fc)$('board').setAttribute('aria-label',mini.hint+' Use 1 to 3 to tag, then Space twice to engage. At the synapse, repeat each site number to bind both tips and the Fc. Press A and D four times each to wrap.');
  if(bonus95&&!neutro())$('specialTip').innerHTML='<strong>Bonus · '+classic95[stopID]+'</strong> · '+mini.hint;
  $('actName').textContent=mini.action;
  miniHUD()
@@ -4554,7 +4632,7 @@ function cell(top){
  }
  if(!top)return;
  let cy=top?topY*.32:H-21*S;
- let title=synDC?'Dendritic cell':top?'Tumour':'T cell';
+ let title=synDC?'Dendritic cell':mini?.nks?'Tumour '+Math.min(mini.got+(mini.burst?0:1),mini.goal)+' / '+mini.goal:top?'Tumour':'T cell';
  let fs=W<500?16:17;
  const left=16;
  text(c,title,left,cy,fs,ink,'left',.45);
@@ -5791,10 +5869,11 @@ function pause(help=false){
  <p class="muted">Engager · press 1–8 to attach first<br>Hold 1–8 to pull, release on green<br>Tap a bound number to recall · F catch · B burst<br>R keep receptor · X sweep a blocker<br>G activate DNA · T translate<br>Space nudge · D brake · A adhesion · S boost · P pause</p>
  <div class="guide muted">${$('notes').innerHTML}</div>`:
  '<p>'+(bonus95?'Bonus · '+bonusName():'Stage '+(stopID+1)+' · '+trip()[0])+' · '+Math.ceil(left)+'s left<br>'+(bonus95?mini.hint:trip()[3])+'</p>';
- if(help)info='<div class="guide"><b>Immune Isles</b><br>Tap a character to read its mission. Clear one path at each fork to reach the next island. Free Play opens every stage for practice.</div><div class="guide"><b>Cell challenges</b><br>Drag a yellow IgG onto a striped microbe or an unshielded target. Pull it toward the receptor until the Fc reaches the dashed ring. Release on green. Use both yellow tips on each IgG and pull its teal Fc to the receptor. If one arm slips, rebind it while the other holds. Stage 14 models lower affinity with faster release. Keep at least two double grips while you complete the four bridges. At the macrophage or neutrophil, drag both rims around your catch. Use 1–3 to tag, Space twice to bind, each site number repeatedly for extra contacts, and A and D to wrap.</div><div class="guide"><b>NK activation</b><br>Drag your NK cell or IgG onto a target. Make any two contacts from green receptors and IgG–CD16 bridges. Pull red contacts down. Tap CD45, catch two blue sparks, then press Fire Ca²⁺ burst on gold. Use N for direct contact, 1 and 2 to activate, 3 and 4 to release brakes, 5 and 6 for IgG, Space for CD45, F for sparks and B for calcium.</div><div class="guide"><b>Other challenges</b><br>Try the original feeding and aiming games with the Bonus buttons. On B cell stages compare the three edges, drag the match to one arm, then pull it inside. Tap the lit DNA regions in order. Keys 1–9 bind, Space pulls and 1–3 tap the DNA. From stage 9, disconnected synapse links detach after 2.2 seconds. On Dendrite Delta digest a pathogen, display a peptide on MHC, then match and activate a T cell. The game compresses antigen processing and priming into a few gestures. These are simplified arcade rules.</div>'+info;
+ if(help)info='<div class="guide"><b>Immune Isles</b><br>Tap a character to read its mission. Clear one path at each fork to reach the next island. Free Play opens every stage for practice.</div><div class="guide"><b>Cell challenges</b><br>Drag a yellow IgG onto a striped microbe. Pull it toward the receptor until the Fc reaches the dashed ring. Release on green. Use both yellow tips on each IgG and pull its teal Fc to the receptor. If one arm slips, rebind it while the other holds. Stage 14 models lower affinity with faster release. Keep at least two double grips while you complete the four bridges. At the macrophage or neutrophil, drag both rims around your catch. Use 1–3 to tag, Space twice to bind, each site number repeatedly for extra contacts, and A and D to wrap.</div><div class="guide"><b>NK activation</b><br>The next target appears automatically. Make any two contacts from green receptors and IgG–CD16 bridges. Pull red contacts down. Tap CD45, catch two blue sparks, then press Fire Ca²⁺ burst on gold. Use 1 and 2 to activate, 3 and 4 to release brakes, 5 and 6 for IgG, Space for CD45, F for sparks and B for calcium.</div><div class="guide"><b>Other challenges</b><br>Try the original feeding and aiming games with the Bonus buttons. On B cell stages compare the three edges, drag the match to one arm, then pull it inside. Tap the lit DNA regions in order. Keys 1–9 bind, Space pulls and 1–3 tap the DNA. From stage 9, disconnected synapse links detach after 2.2 seconds. On Dendrite Delta digest a pathogen, display a peptide on MHC, then match and activate a T cell. The game compresses antigen processing and priming into a few gestures. These are simplified arcade rules.</div>'+info;
  if(synDC&&!help)info+='<p>Pull blue TCRs to peptide–MHC, connect neighbouring sites, catch two sparks and time your burst. Tap B7 + CD28 to boost.</p>';
  if(mini?.dc&&!help)info+='<p>Use number keys to choose a microbe, peptide or T cell. Space digests.</p>';
- else if(mini?.fc&&!help)info+='<p>Keys 1–3 tag a target. Press Space twice to engage. Repeat each site number to attach both tips and the Fc.'+(mini.mac?' Press A and D four times each to wrap.':' N for direct contact. 1 and 2 activate, 3 and 4 release brakes, 5 and 6 build CD16 bridges, Space moves CD45, F catches sparks, B fires calcium.')+'</p>';
+ else if(mini?.nks&&!help)info+='<p>1 and 2 activate, 3 and 4 release brakes, 5 and 6 build CD16 bridges. Space moves CD45, F catches sparks and B fires calcium.</p>';
+ else if(mini?.fc&&!help)info+='<p>Keys 1–3 tag a target. Press Space twice to engage. Repeat each site number to attach both tips and the Fc. Press A and D four times each to wrap.</p>';
  else if(mini?.kind==='B'&&!help)info+='<p>Use the antigen number to bind, then Space to pull down. On the DNA, press the highlighted CDR number (1–3). Each successful round removes a lookalike.</p>';
  else if(mini&&!help)info+='<p>Use keys 1–6 to pick a numbered object.' + ' Mistakes cost two seconds.</p>';
  if(hasBench()&&!sideTrip()&&live())info='<div class="payline">'+rigName(fitted)+(fitted[2]===2?' · '+lifelines+' saves left':'')+'</div>'+info;
@@ -6537,16 +6616,15 @@ function lessons96(){
   add(mac?'food':'aim',mac?'Feed the macrophage':'Aim the volley',miniSpec().hint+'.'+(mac?' Leave red cells alone.':' Avoid the shields.'));
  }else if(mac||nk){
   if(nk){
-   add('natural','One target, one synapse','Drag the NK cell onto an unshielded target. Both IgG and the green receptors can help on this same board.'+(hard?' Shields move!':''));
-   add('activate','Connect two signals','Pull NKG2D up to MICA and 2B4 to CD48. Each green contact counts as one signal. A CD16 bridge can replace either one.');
-   add('opsonise','Add an antibody','Drag a floating yellow IgG to the gold sites in the middle. You can also start by tagging a target with IgG and pulling it to CD16.');
+   add('activate','Connect two signals','Follow the moving green receptors. Pull NKG2D up to MICA and 2B4 to CD48. Bound pairs drift together. A CD16 bridge can replace either signal.');
+   add('opsonise','Add an antibody','Drag either floating yellow IgG to a gold antigen. Aim for one tip first. The sites slow down while you drag.');
    add('fab','Double the grip','Drag the free yellow tip ↑ to the other gold site. If either tip slips, the other holds while you reconnect it.');
    add('connect','Pair CD16 with green','Drag the teal Fc down to CD16. This bridge and one green receptor give you two activating contacts. Two CD16 bridges work too.');
    add('inhibit','Release the brakes','Pull red KIR down from HLA-C and NKG2A down from HLA-E. Watch their timers. They can reconnect.');
    add('nudgeNK','Clear CD45','Tap purple CD45 to move it away. Keep two contacts active as you catch the sparks.');
    add('sparkNK','Catch two sparks','Tap the blue bolts below active receptors before their rings run out. Each catch lights one slot on the calcium button.');
    add('caNK','Fire on gold','Press Fire Ca²⁺ burst as the marker crosses gold. Green is Good. Gold is Excellent. A red pulse reminds you to fire.');
-   add('kill','Watch the volley','Watch calcium spread from the ER and granules gather at the synapse. Clear the target and choose your next one.')
+   add('kill','Watch the volley','Watch calcium spread from the ER and granules gather at the synapse. The next target arrives automatically. Watch for the new receptor positions.')
   }else{
    add('coat','Start with floating IgG','Drag any yellow Y onto a striped microbe. Avoid red blood cells.');
    add('pull','Reach the Fc receptor','Pull the tagged target down. Line up the spring and release on green.'+(hard?' Get close within 5 seconds.':''));
@@ -6823,8 +6901,7 @@ function stage97(id,bonus,art,code,kit=[0,0,0]){
    if(art==='match')dcAct(m,1);
    m.clock=.9
   }else if(m.fc){
-   if(m.nk&&art!=='natural'){
-    m.anchor=m.items[0];startNK(m,false);
+   if(m.nk){
     const s=m.nks;
     if(art!=='activate')s.bonds[0]=true;
     if(art==='inhibit')s.bonds[2]=s.bonds[3]=true;
@@ -6954,9 +7031,10 @@ function mini97(d,v,dt){
   dcDraw(0);return
  }
  if(m.fc){
-  const g=fcGeo(),a=m.items[0],loc=fcLoc(a,g);
+  const g=m.nks?null:fcGeo(),a=m.items[0],loc=m.nks?null:fcLoc(a,g);
+  if(m.nks&&!['activate','inhibit'].includes(art))nkGlide(m,dt);
   if(art==='coat'){
-   if(m.nk&&m.hard&&v>=.15)once97('swap',()=>{m.swap=0;fcTick(0)});
+
    if(v<.70){
     const p=drag97(g.ig,loc,v,.19,.665);
     if(v>.16)m.held=p
@@ -6975,14 +7053,9 @@ function mini97(d,v,dt){
     const p=drag97(ig?G.floats[0]:fab?site.arms[1]:site.tip,ig?{x:site.x,y:site.y+15*G.z}:fab?site.pads[1]:site.receptor,v,.18,.63);
     if(v>.15)m.held={...p,action:ig?'coat':fab?'arm':'bridge',i,j:1}
    }else once97('drop',()=>{m.held=null;linkAction99(m,i,ig?0:fab?1:-1)})
-  }else if(art==='natural'){
-   if(v<.72){
-    const p=drag97({x:W/2,y:H*.89},loc,v,.18,.66);
-    if(v>.15)m.held={...p,direct:true}
-   }else once97('direct',()=>{m.anchor=a;startNK(m,false)})
   }else if(art==='activate'||art==='inhibit'){
    for(let j=0;j<2;j++){
-    const i=(art==='activate'?0:2)+j,a=nkGeo(m).lanes[i],from={x:a.x,y:a.base},to={x:a.x,y:a.y};
+    const i=(art==='activate'?0:2)+j,a=nkGeo(m).lanes[i],from={x:a.rx,y:a.base},to={x:a.x,y:a.y};
     const u=v-j*.435;
     if(u>=.04&&u<.43)m.held={...drag97(a.up?from:to,a.up?to:from,u,.09,.38),i,action:'rec'};
     if(u>=.43)once97(i,()=>nkAct(m,i))
