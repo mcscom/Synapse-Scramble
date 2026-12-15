@@ -856,12 +856,98 @@ html:has(body.live),body.live{overscroll-behavior:none}
  .live #playing button{width:32px}
  .live .score{font-size:13px}
 }
+/* Keep action and explanation visible together on a phone. */
+#coach96 #screen97{width:min(100%,max(155px,(96dvh - 401px)*1.09));margin:auto}
+#coach96 #words96{font-size:14px;margin:6px 2px;line-height:1.24;min-height:3.72em}
+#coach96 #molecule{display:flex;align-items:center;gap:9px;padding:7px 9px;background:#daf7ef;border:2px solid var(--ink);border-radius:15px;text-align:left;font-size:14px;line-height:1.22;margin:0 0 9px;min-height:6.2em}
+#coach96 #moleculeIcon{background:#fffdf0;border:2px solid var(--ink);border-radius:50%;width:47px;height:47px;flex:none}
+#moleculeName{display:block;color:#085d59;font-size:1.07em;margin-bottom:2px;-webkit-text-stroke:.35px}
+#coach96 .row96{margin-top:7px}
+#coach96 #dots96{margin-bottom:6px}
+@media(max-width:367px),(max-height:730px){
+ #coach96 #words96,#coach96 #molecule{font-size:13px}
+ #coach96 #moleculeIcon{width:40px;height:40px}
+ #coach96 #molecule{gap:6px;padding:5px 7px;margin-bottom:7px}
+ #coach96 #screen97{width:min(100%,max(160px,(96dvh - 378px)*1.09))}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #coach96[open]{grid-template-columns:45% 1fr;padding:8px;gap:10px}
+ #coach96 #screen97{width:min(100%,max(145px,(96dvh - 88px)*1.08))}
+ #coach96 h2{font-size:17px}
+ #coach96 #words96{margin:5px 0;min-height:0}
+ #coach96 #molecule{min-height:0}
+ #coach96 .steps96 button{min-height:31px;padding:2px}
+ #coach96 #launch96{min-height:37px;font-size:16px}
+}
+#stage{width:min(94vw,490px);overflow:auto}
+#stage #filmName{font-size:clamp(11px,3vw,13px);letter-spacing:1px}
+#stage #film{width:100%;height:auto}
+#filmLesson{border-top:var(--rim);padding:10px 12px;background:var(--paper);align-self:center}
+#winSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;gap:19px}
+#winSteps li{position:relative;border-radius:13px;background:#eee9df;border:2px solid #dcd6cb;padding:4px 0 6px;font-size:clamp(11px,3.2vw,14px);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.08}
+#winSteps li.lit{background:#abf3db;border-color:#1a605f}
+#winSteps li.lit:last-child,#winSteps.fork li.lit:nth-child(2){background:#ffdf82;border-color:var(--ink)}
+#winSteps li+li:before{content:'➜';position:absolute;left:-22px;top:calc(50% - 9px);font:900 17px/1 sans-serif;width:21px;color:var(--ink)}
+#winSteps.fork li:last-child:before{content:'or';font:14px Round}
+#winSteps canvas{height:clamp(32px,6dvh,48px);width:auto;margin:0 auto 2px}
+#stage #winWhy{font-size:clamp(14px,3.6vw,16px);line-height:1.3;text-align:left;margin:10px 2px 1px;text-wrap:pretty}
+#stage nav{background:#fff4da}
+#stage #holdFilm{background:#e4d7ff}
+@media(max-height:725px) and (orientation:portrait){
+ #stage{width:min(96vw,max(270px,(97dvh - 268px)*1.075))}
+ #stage #filmName{padding:5px}
+ #stage #winWhy{font-size:13px}
+ #filmLesson{padding:7px 8px}
+ #stage nav{padding:5px}
+}
+@media(max-width:369px){
+ #filmLesson{padding:8px}
+ #stage nav{gap:4px;padding:6px 5px}
+ #stage nav button{font-size:12px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #stage[open]{width:min(95vw,840px);display:grid;grid-template-columns:min(44%,calc((95dvh - 44px)*1.05)) auto;grid-template-rows:auto 1fr auto;align-items:center}
+ #stage #filmName{grid-column:1/-1}
+ #stage #film{grid-row:2/4;align-self:center}
+ #filmLesson{border:0;padding:7px}
+ #stage #winWhy{font-size:13px}
+ #stage nav{gap:4px;padding:5px}
+ #stage nav button{font-size:12px;min-height:34px}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #coach96[open]{padding:6px 9px 10px}
+ #coach96 .row96{margin-top:5px}
+ #coach96 #launch96{min-height:38px;font-size:16px}
+ #coach96 #words96{margin:4px 0}
+ #coach96 .steps96 button{min-height:32px;padding:2px}
+ #coach96 h2{font-size:17px;margin:2px 0 4px}
+ #coach96 #molecule{margin-bottom:5px}
+}
+@media(min-width:700px) and (max-height:800px) and (min-height:526px){
+ #coach96[open],#stage[open]{display:grid;width:min(96vw,900px);grid-template-columns:46% 1fr;align-items:center}
+ #coach96[open]{gap:16px}
+ #coach96 #screen97{width:100%}
+ #stage[open]{grid-template-rows:auto 1fr auto}
+ #stage #filmName{grid-column:1/-1}
+ #stage #film{grid-row:2/4}
+ #filmLesson{border:0}
+ #stage nav{gap:5px}
+}
+@media(min-width:368px) and (max-width:699px) and (min-height:731px) and (max-height:805px){
+ #coach96 #screen97{width:min(100%,(96dvh - 420px)*1.08)}
+}
+@media(min-height:726px) and (max-height:800px) and (max-width:699px){
+ #stage{width:min(94vw,(97dvh - 311px)*1.07)}
+}
+
 </style></head><body>
 <dialog id="coach96" aria-labelledby="name96">
 <div><div class="top96" id="stage96"></div><h2 id="name96"></h2>
 <div id="screen97"><canvas width="940" height="620" id="example96" aria-label="Move demonstration"></canvas><div id="controls97" aria-hidden="true" inert></div></div></div>
 <div><div class="row96 steps96"><button id="prev96" aria-label="Previous move">‹</button><b id="move96"></b><button id="next96" aria-label="Next move">›</button></div>
 <p id="words96"></p>
+<div id="molecule"><canvas id="moleculeIcon" width="128" height="128" aria-hidden="true"></canvas>
+<div><b id="moleculeName"></b><span id="moleculeText"></span></div></div>
 <div id="dots96"></div><button id="replay96">Replay</button> <button id="freeze96">Pause</button> <button id="learn98" hidden>Cell guide</button>
 <div class="row96"><button id="back96">Map</button><button class="big" id="launch96" autofocus>Play</button></div></div>
 </dialog>
@@ -904,7 +990,7 @@ html:has(body.live),body.live{overscroll-behavior:none}
 <button id="jump" hidden>Skip intro ›</button></dialog>
 <main>
 <header>
-<div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Immune Isles &nbsp; / &nbsp; v0.99.8</div><h1>Synapse <em>Scramble</em></h1></div></div>
+<div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Immune Isles &nbsp; / &nbsp; v0.99.10</div><h1>Synapse <em>Scramble</em></h1></div></div>
 <div class="tools"><button id="music" class="icon" aria-label="Music volume and test" title="Music volume and test">♫</button><button id="sound" title="Sound effects" aria-label="Toggle sound effects" class="icon"></button><button id="help" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3"/></svg><span>How to play</span></button></div>
 </header>
 <section id="atlas" aria-label="Immune Isles world map">
@@ -952,11 +1038,12 @@ html:has(body.live),body.live{overscroll-behavior:none}
 <div id="tactic" hidden></div>
 <details id="science"><summary>Inside the synapse</summary><div id="notes"></div></details>
 </aside></div>
-<div class="under"><span id="best"></span><span>v0.99.8 · Playtest</span></div>
+<div class="under"><span id="best"></span><span>v0.99.10 · Playtest</span></div>
 </main>
 <dialog id="stage" aria-labelledby="filmName"><div id="filmName"></div>
 <canvas id="film" width="960" height="880" aria-label="Immune cell celebration"></canvas>
-<nav><button id="replayFilm">Replay</button><button id="nextFilm">Next win</button><button id="leaveFilm">Back to game</button></nav></dialog><dialog id="modal" aria-labelledby="heading"><div class="eyebrow" id="over"></div><h2 id="heading"></h2><div id="info"></div><div id="buttons"></div></dialog>
+<div id="filmLesson"><ol id="winSteps" aria-label="What happened"></ol><p id="winWhy"></p></div>
+<nav><button id="holdFilm">Pause</button><button id="replayFilm">Replay</button><button id="nextFilm">Next win</button><button id="leaveFilm">Back to game</button></nav></dialog><dialog id="modal" aria-labelledby="heading"><div class="eyebrow" id="over"></div><h2 id="heading"></h2><div id="info"></div><div id="buttons"></div></dialog>
 <script>
 'use strict';
 // Each demonstration uses a second, silent instance of this same game.
@@ -1307,7 +1394,7 @@ function fasten(a,node){
  const l=armOwner(a),rebound=a.popped;
  a.site=node;a.flash=t;a.popped=false;a.stretch=0;selectedArm=null;
  const base=levels[level][5]*(car?1.24:1);
- a.hp=a.life=a.cd?clamp(base*.87,4.7,6.8):clamp(base*.57,3.5,5.2)*random(.88,1.12);
+ a.hp=a.life=a.cd?clamp(base*.87,4.7,6.8):base*random(.85,1.15);
  if(!training){
   const z=destination101(a,node);puff(z.x,z.y,mint,13);
   if(rebound)rebounds++;else locks101++;
@@ -1319,7 +1406,7 @@ function fasten(a,node){
 }
 function dropArm(a){
  const old=a.site;if(!old)return;
- a.site=null;a.popped=true;a.flash=t;a.root=false;
+ a.site=null;a.popped=true;a.flash=t;a.root=false;a.hp=0;a.stretch=0;
  // A short reaction window when the last contact is also about to go.
  const owner=armOwner(a);
  if(!a.cd&&owner&&owner.hp>0&&owner.hp<1.65)owner.hp=1.65;
@@ -1338,6 +1425,7 @@ function moveAnchor(l,to){
  q.lane=j;to.separation=0;to.snap=.3;to.bright=.32;
  if(pulse.spark?.i===i)pulse.spark.i=j;
  if(pulse.from===i)pulse.from=j;
+ if(pulse.lastLane===i)pulse.lastLane=j;
  if(uptake?.l===l)uptake.l=to;
  layout()
 }
@@ -1346,8 +1434,13 @@ function losePrimary(l){
  const next=list.filter(a=>!a.root&&!a.site.off&&!covered(a.site)&&a.hp>0).sort((a,b)=>b.hp-a.hp)[0];
  if(!next||!old)return false;
  const to=next.site;moveAnchor(l,to);
- to.life=next.life;to.hp=next.hp;to.saved=false;to.rang=false;to.age=.36;
- next.root=true;dropArm(old);
+ to.life=next.life;to.hp=next.hp;to.saved=false;to.rang=false;to.alone=0;
+ // The same receptor, signal, sparks and card follow the surviving head.
+ next.root=true;next.stretch=0;next.flash=t;
+ dropArm(old);next.hp=to.hp;
+ if(!directBinding())keepWithinSpan();
+ layout();
+ if(!training)hud()
  return true
 }
 function replaceCD(l){
@@ -1960,7 +2053,7 @@ function fieldTick(dt){
   if(uptake.remaining<=0){
    const slot=cards[l.piece],duration=level>6?4.8:3.8;
    a.inside=a.total=duration;a.load=0;lost++;
-   if(!replaceCD(l)){release(l,duration);slot.recovering=true;l.p=l.z=0;}uptake=null;nextUptake=t+duration+.55;
+   if(!replaceCD(l)){release(l,duration,true);slot.recovering=true;l.p=l.z=0;}uptake=null;nextUptake=t+duration+.55;
    pop(l.bx,edge(l.bx,false)-8,recName()+' in!','#782980');beep(480,.36,.35,0,'triangle');
    say(recName()+' recycling · '+Math.ceil(duration)+'s',.85)
   }
@@ -2299,13 +2392,13 @@ const trips=[
  ['First contact','CAR',0,'Stretch a blue CAR to gold. Release on green, catch two bolts and fire the calcium burst on gold.'],
  ['Double act','ENG',1,'Attach a pair to gold or CD3. Slide the TCR under the target, then pull across the dashed arc. Release on green.'],
  ['Wrap it up','MAC',0,'Grab a bacterium with IgG. Build three FcγR contacts before it escapes. Wrap the cup to swallow it.'],
- ['Granule rush','NK',0,'Mix CD16 and green contacts on one target. Break red contacts, catch two bolts and fire on gold.'],
+ ['Granule rush','NK',0,'Try NKp30 and NKp46. Mix green contacts with CD16 bridges, release red brakes and catch two bolts.'],
  ['Slippery business','CAR',2,'Keep your CARs on the surface. Rescue red rings and tap the pink return arrow before receptors disappear.'],
  ['Perfect fit','B',0,'Match the outline, pull a soluble antigen into the B cell and race along the DNA to improve affinity.'],
  ['Purple horde','ENG',3,'Slide a TCR under gold before you pull. Nudge purple CD45 aside and chain two excellent bursts for Frenzy.'],
  ['Clear the clutter','CAR',4,'Swipe grey proteins sideways to uncover gold. Pull a CAR to a target and keep your bridges signalling.'],
  ['Gene lagoon','ENG',5,'Shorter springs need closer TCRs. Light the DNA. Tap the heart, then the ribosome, to unlock an extra binding slot.'],
- ['Close quarters','NK',1,'Receptors drift faster and change places with each target. Pull both red brakes down and build two activating contacts.'],
+ ['Close quarters','NK',1,'Find NKp44, NKp46 and NKp30 across three targets. Release both brakes and build two activating contacts.'],
  ['Tight squeeze','MAC',1,'Fast bacteria pull harder. Make four IgG–FcγR bonds, then seal both sides of the cup before it slips.'],
  ['Checkpoint pass','CAR',6,'Tap red PD-1 brakes to restore signalling. Use CD28 to power up the next calcium burst.'],
  ['Close cousins','B',1,'Nine golden lookalikes. Compare all three edges, pull the match inside and tap the glowing DNA regions.'],
@@ -2852,6 +2945,8 @@ function dcWin(c,v){
  const f=out(ramp(v,.15,1.27)),happy=v>1.5;
  at(c,95+77*f,171);dendriticCameo(c,75);c.restore();
  dcT(c,390-84*f,178,58,happy?-1:(synDC?.code??2),happy);
+ tag6(c,95+67*f,277,'Dendritic cell',cream,ink,1.22);
+ tag6(c,390-64*f,277,happy?'Primed T cell':'T cell',cream,ink,1.22);
  if(happy)for(let i=0;i<15;i++){
   const a=i*tau/15+v*.5; spark(c,240+Math.cos(a)*176,172+Math.sin(a)*101,7+4*Math.cos(v*6+i),yellow)
  }
@@ -2860,9 +2955,16 @@ function dcWin(c,v){
 function checkGroup(dt){
  if(stopID<8)return;
  const active=lanes.filter(l=>l.hp>0).sort((a,b)=>a.u-b.u),groups=[];
- for(const l of active){
-  const last=groups[groups.length-1];
-  if(!last||l.u-last[last.length-1].u>1.43)groups.push([l]);else last.push(l)
+ const points=active.map(l=>[l,...targetsOf(l).filter(a=>!a.root).map(a=>a.site)]);
+ const near=(i,j)=>points[i].some(a=>points[j].some(b=>Math.abs(a.u-b.u)<=1.43));
+ const seen=new Set();
+ for(let i=0;i<active.length;i++){
+  if(seen.has(i))continue;
+  const group=[i];seen.add(i);
+  for(const j of group)for(let k=0;k<active.length;k++){
+   if(!seen.has(k)&&near(j,k)){group.push(k);seen.add(k)}
+  }
+  groups.push(group.map(j=>active[j]))
  }
  const age=a=>Math.max(...a.map(l=>l.age));
  groups.sort((a,b)=>b.length-a.length||age(b)-age(a));
@@ -2870,7 +2972,10 @@ function checkGroup(dt){
   if(groups[0].includes(l)){l.alone=0;continue}
   if(!l.alone){say('Too far! Move the red link closer',1.25);beep(290,.13,.75)}
   l.alone=(l.alone||0)+dt;
-  if(l.alone>=2.2){release(l,.38);pop(l.x,l.y,'Detached!',red);beep(230,.2,.5)}
+  if(l.alone>=2.2){
+   if(spareTop(l)&&losePrimary(l))continue;
+   release(l,.38);pop(l.x,l.y,'Detached!',red);beep(230,.2,.5)
+  }
  }
 }
 
@@ -2924,13 +3029,21 @@ function contactGeo99(m){
 function linkAction99(m,i,j=null){
  if(!['links','nk'].includes(m.mode)||m.sites[i]==null)return;
  const a=contactGeo99(m).nodes[i],f=m.fabs[i];m.held=null;m.toastTime=0;
- if(j==null)j=f.includes(0)?f.indexOf(0):-1;
+ if(j==null)j=m.nks&&m.sites[i]===1?-1:f.includes(0)?f.indexOf(0):-1;
  if(j>=0){
   if(f[j])return;
   const rebind=m.paired[i];
   // Shorter arcade clocks illustrate a faster off-rate. The second
   // countdown is staggered so there is a window to rescue a loose tip.
-  f[j]=m.slippery?(f[1-j]?7.5:4.5):(m.hard?8:11)+(f[1-j]?4:0);
+  if(m.nks){
+   if(!m.sites[i])m.nks.saved[i+4]=false;
+   if(f[1-j]){
+    // A double grip outlasts a single grip. One arm slips first.
+    const first=m.hard?7:9;
+    f[1-j]=m.lifetimes[i][1-j]=first;
+    f[j]=first+(m.hard?4:5)
+   }else f[j]=nkSingle(m)
+  }else f[j]=m.slippery?(f[1-j]?7.5:4.5):(m.hard?8:11)+(f[1-j]?4:0);
   if(m.lifetimes)m.lifetimes[i][j]=f[j];
   m.sites[i] ||= 1;
   const p=a.pads[j];puff(p.x,p.y,yellow,11);beep(518,.11,1.4);
@@ -2983,9 +3096,10 @@ function contest99(m,dt){
   for(let j=0;j<2;j++)if(f[j]>0&&(f[j]=Math.max(0,f[j]-dt))===0){
    if(f[1-j]){
     if(m.slippery){beep(350,.14,.62);puff(contactGeo99(m).nodes[i].pads[j].x,contactGeo99(m).nodes[i].y,'#ff9057',5)}
-    fcHint('One arm holds! Rebind the loose tip')
+    if(m.nks)m.lifetimes[i][1-j]=f[1-j];
+    fcHint(m.nks?'One arm left · rebind for longer':'One arm holds! Rebind the loose tip')
    }
-   else{if(m.held?.i===i&&m.held.action!=='rec')m.held=null;m.paired[i]=false;m.sites[i]=0;fcHint('Both tips slipped! Drag a new IgG')}
+   else{if(m.held?.i===i&&m.held.action!=='rec')m.held=null;m.paired[i]=false;m.sites[i]=0;fcHint(m.nks?'IgG released · drag a new one':'Both tips slipped! Drag a new IgG')}
   }
  }
  if(m.nks)return;
@@ -3023,8 +3137,11 @@ function drawIgContacts(c,m,g,rec){
  for(const a of nodes){
   const {x,y,i,pads,arms,hinge,tip,rx,ry,state,roof=g.roof,floor=g.floor}=a,f=m.fabs[i],held=h?.i===i;
   const pull=held&&h.action==='bridge',rev=held&&h.action==='reverse',end=state===2||rev?a.receptor:pull?h:tip;
-  stick102(c,rx,floor+7*z,rx,ry,'#6de9c3',10*z);
-  for(const d of [-1,1])stick102(c,rx,ry+5*z,rx+d*11*z,ry-6*z,'#6de9c3',8*z);
+  if(m.nks)nkProtein(c,'CD16',rx,ry,rx,floor+7*z,z,'#6de9c3');
+  else{
+   stick102(c,rx,floor+7*z,rx,ry,'#6de9c3',10*z);
+   for(const d of [-1,1])stick102(c,rx,ry+5*z,rx+d*11*z,ry-6*z,'#6de9c3',8*z)
+  }
   if(state===1)fcRing(c,a.receptor,17*z,!!hover&&hover.i===i&&hover.j===-1);
   if(state===2||rev||pull)coil(c,x,hinge,rev?h.x:end.x,rev?h.y:end.y,6,'#4bd7d8',z);
   else if(state)stick102(c,x,hinge,tip.x,tip.y,'#40d6d4',12*z);
@@ -3116,8 +3233,8 @@ function nkView(active){
  signals.forEach((el,i)=>el.firstChild.nodeValue=labels[i]);
  if(active){
   $('part').textContent='NK synapse';
-  $('fit').textContent='Mix green receptors and CD16. Pull red contacts down to release their brakes.';
-  $('tactic').innerHTML='<b>One synapse · two sparks</b><br>Pair NKG2D and 2B4 or add IgG to the gold sites. Pull the teal Fc to CD16. Each bridge adds a signal and a second arm strengthens its grip.<br><br>1–2 activate · 3–4 release brakes<br>5–6 bind IgG and CD16<br>Space moves CD45 · F catches<br>B fires calcium · P pauses';
+  $('fit').textContent='Mix NKp receptors and CD16. Tap SAVE before the last arm slips.';
+  $('tactic').innerHTML='<b>One synapse · two sparks</b><br>Pull green receptors up or bind IgG to gold and pull its Fc to CD16. One arm works. Two last longer. Tap SAVE to rescue a fading contact.<br><br>1–2 activate · 3–4 release brakes<br>5–6 bind IgG and CD16<br>Space moves CD45 · F catches<br>B fires calcium · P pauses';
   $('pathway').hidden=$('pulseDeck').hidden=false;
   $('powers').hidden=true
  }
@@ -3176,10 +3293,121 @@ function nkPressure(m,sources){
  }
  return Math.min(1.12,pressure*.94)
 }
+// Two green inputs per encounter. The stable slot IDs also drive the
+// keyboard controls, spark destinations and moving membrane contacts.
+const nkPairs={
+ NKG2D:'MICA','2B4':'CD48',NKp30:'B7-H6',NKp44:'NKp44L',NKp46:'ecto-CRT',KIR:'HLA-C',NKG2A:'HLA-E'
+};
+const nkEasy=[['NKp30','NKG2D'],['2B4','NKp46']];
+const nkHard=[['NKp44','2B4'],['NKG2D','NKp46'],['NKp30','NKp44']];
+function nkNames(m){
+ const sets=m.hard?nkHard:nkEasy;
+ return [...sets[Math.min(m.got-(m.burst?1:0),sets.length-1)]||sets[0],'KIR','NKG2A']
+}
+// Club-shaped Ig domains, paired lectin heads and bent tandem domains.
+// The stem stretches during a pull. The folded heads keep their shape.
+function nkProtein(c,name,x,y,bx,by,z,col){
+ const len=Math.hypot(bx-x,by-y);
+ at(c,x,y,Math.atan2(x-bx,by-y),z);
+ const h=len/z,shade=name==='NKG2A'||name==='KIR'?'#ed627b':name==='CD16'?'#1ebfae':'#31c482';
+ const rod=(u,v,a,b,w=6)=>stick102(c,u,v,a,b,col,w);
+ function domain(u,v,w,r,angle=0,fill=col){
+  at(c,u,v,angle);oval(c,0,0,w,r,fill,ink,2.15);
+  oval(c,-.29*w,-.27*r,w*.26,r*.38,'#ffffffaa',null,0,.28);
+  c.restore()
+ }
+ if(name==='NKG2D'||name==='NKG2A'){
+  // Two membrane-spanning chains. CD94 and NKG2A have dissimilar heads.
+  for(const d of [-1,1]){
+   rod(d*4,h,d*6,16,4.5);
+   domain(d*8,10,8.7,d>0&&name==='NKG2A'?12:9.6,-d*.36,d>0&&name==='NKG2A'?shade:col)
+  }
+  stick102(c,-4,21,4,21,cream,2)
+ }else if(name==='NKp30'){
+  rod(0,h,2,17);
+  domain(0,12,10,13,-.33);
+  oval(c,7,21,3,2.4,shade,ink,1.4)
+ }else if(name==='NKp44'){
+  rod(0,h,0,18,5);
+  path(c,'M-12 6 Q-10 -3 -5 2 Q0 9 6 1 Q14 -2 13 10 Q12 21 3 24 Q-10 25 -12 6Z',col,ink,2.3);
+  oval(c,-6,11,2.4,5,'#ffffffb0',null,0,-.28);
+  oval(c,5,18,3,2,shade,null)
+ }else{
+  const bend=name==='KIR'?7:name==='CD16'?-6:name==='NKp46'?5:1;
+  rod(0,h,-bend,25,5);
+  rod(-bend,25,bend,10,5);
+  domain(-bend,25,7.7,10.5,bend*.086,shade);
+  domain(bend,10,name==='CD16'?9:8,name==='2B4'?11:10.5,-bend*.10)
+ }
+ c.restore()
+}
+function nkLigand(c,name,x,y,roof,z,col){
+ stick102(c,x,roof,x,y,col,7*z);
+ at(c,x,y,0,z);
+ if(name==='HLA-C'||name==='HLA-E'||name==='MICA'){
+  oval(c,-4,-7,7,8,col,ink,1.8);
+  if(name!=='MICA')oval(c,6,-6,6,6,'#ffdab1',ink,1.8);
+  rect(c,-14,-3,28,13,6,col,ink,2);
+  if(name!=='MICA')rect(c,-9,6,18,4,2,'#ffea91',ink,1.4)
+ }else if(name==='ecto-CRT'){
+  path(c,'M-14 2 Q-12 -12 2 -7 Q16 -9 13 2 Q10 12 -4 10 Q-14 11 -14 2Z',col,ink,2);
+  path(c,'M-8 -2Q-19 -14 -10 -19',null,ink,3)
+ }else if(name==='NKp44L'){
+  path(c,'M-14 0Q-15 -10 -5 -9L8 -9Q18 -6 12 1L4 8Q0 14 -5 7Z',col,ink,2)
+ }else{
+  oval(c,-3,-11,7,8,col,ink,2,-.39);
+  oval(c,2,1,9,10,col,ink,2,-.4)
+ }
+ oval(c,-4,0,3.8,1.8,'#ffffffad',null);c.restore()
+}
+const nkSingle=m=>m.hard?5.5:7;
+const nkGreen=m=>m.hard?7:12;
+const nkWindow=1.6;
+function nkSlipping(m,id){
+ if(m.mode!=='nk'||m.nks.saved[id])return false;
+ const s=m.nks,i=id-4;
+ if(id<2)return s.bonds[id]&&s.off[id]>0&&s.off[id]<=nkWindow;
+ return !!m.sites[i]&&!avid102(m,i)&&Math.max(...m.fabs[i])>0&&Math.max(...m.fabs[i])<=nkWindow
+}
+function nkWarnings(m){
+ const warnings=[];
+ if(m.mode!=='nk')return warnings;
+ for(const id of [0,1,4,5]){
+  if(!nkSlipping(m,id))continue;
+  const x=nkX(id,true),roof=edge(x,true);
+  const z=id<2?S:Math.min(W/530,H/535,1.16);
+  const dx=id<2?0:(m.fabs[id-4][0]?-22:22)*z;
+  warnings.push({id,x:x+dx,y:roof+(id<2?26:23)*z,labelX:x,labelY:roof-20*Math.min(W/492,Math.max(S,.98),1.16)})
+ }
+ return warnings
+}
+function nkSave(m,id){
+ if(!nkSlipping(m,id))return false;
+ const s=m.nks,i=id-4,x=nkX(id,true),y=edge(x,true)+24*S;
+ if(id<2)s.off[id]=nkGreen(m)*.75;
+ else{
+  const j=m.fabs[i][0]?0:1;
+  m.fabs[i][j]=nkSingle(m)*.75;
+  m.lifetimes[i][j]=nkSingle(m)
+ }
+ s.saved[id]=true;saves++;earn(65);
+ puff(x,y,mint,10);pop(x,y+63*S,'Saved! +65','#096448');
+ beep(635);beep(975,.18,1.06,.07);return true
+}
+function drawNKSave(c,m){
+ for(const q of nkWarnings(m)){
+  const r=(21+(reduced.matches?0:1.8*Math.sin(anim*14)))*S;
+  oval(c,q.x,q.y,r,r,null,'white',7*S);
+  oval(c,q.x,q.y,r,r,null,'#e52349',4*S);
+  tag6(c,q.labelX,q.labelY,'SAVE','#bf1740','white',Math.min(.98,1.05*S))
+ }
+}
+
 function startNK(m){
  const first=!m.nks;
  Object.assign(m,{mode:'nk',clock:0,held:null,toastTime:0,strain:0,burst:false,dock:.5,sites:[0,0],fabs:[[0,0],[0,0]],paired:[false,false]});
- m.nks={...nkMotion(m),bonds:[false,false,!!m.hard||m.got%2===0,!!m.hard||m.got%2===1],off:[0,0,0,0],charge:0,pressure:0};
+ m.lifetimes=[[0,0],[0,0]];
+ m.nks={...nkMotion(m),saved:Array(6).fill(false),bonds:[false,false,!!m.hard||m.got%2===0,!!m.hard||m.got%2===1],off:[0,0,0,0],charge:0,pressure:0};
  charge=lat=subtime=0;sheet.fill(1);bits=[];words=[];
  foes=[];addCD(1.99);addCD(4.01);if(m.hard)addCD(.31);
  Object.assign(pulse,{spark:null,stored:0,star:-1,delay:.2,lastLane:-1,signals:[],waves:[],echo:0,burstAt:-10});
@@ -3190,7 +3418,7 @@ function startNK(m){
 function nkIgGeo(m){
  const s=m.nks,z=Math.min(W/530,H/535,1.16),nodes=m.sites.map((state,i)=>{
   const x=nkX(i+4,true),rx=nkX(i+4),roof=edge(x,true),floor=edge(rx,false);
-  const y=roof+23*z,hinge=y+35*z,ry=floor-34*z;
+  const y=roof+23*z,hinge=y+35*z,ry=floor-43*z;
   const pads=[-1,1].map(d=>({x:x+d*22*z,y})),arms=[-1,1].map(d=>({x:x+d*27*z,y:hinge+5*z}));
   return {i,state,x,y,roof,floor,pads,arms,hinge,rx,ry,receptor:{x:rx,y:ry},tip:{x,y:hinge+33*z}}
  });
@@ -3204,11 +3432,11 @@ function nkIgGeo(m){
  return {z,nodes,floats}
 }
 function nkGeo(m){
- const s=m.nks,z=S;
+ const s=m.nks,z=S,names=nkNames(m);
  const lanes=s.bonds.map((on,i)=>{
   const x=nkX(i,true),rx=nkX(i),roof=edge(x,true),floor=edge(rx,false);
-  return {i,x,rx,roof,floor,y:roof+26*z,base:floor-35*z,up:i<2,on,
-   ligand:['MICA','CD48','HLA-C','HLA-E'][i],rec:['NKG2D','2B4','KIR','NKG2A'][i]}
+  return {i,x,rx,roof,floor,y:roof+26*z,base:floor-44*z,up:i<2,on,
+   ligand:nkPairs[names[i]],rec:names[i]}
  });
  return {z,lanes,roof:topY,floor:botY}
 }
@@ -3227,14 +3455,17 @@ function nkAct(m,i){
  m.held=null;m.toastTime=0;
  if(i<4){
   const a=g.lanes[i];
+  if(a.up&&a.on){nkSave(m,i);return}
   if(a.on===a.up)return;
-  s.bonds[i]=a.up;s.off[i]=a.up?(m.hard?7:12):(m.hard?5.8:10);
+  s.saved[i]=false;
+  s.bonds[i]=a.up;s.off[i]=a.up?nkGreen(m):(m.hard?5.8:10);
   puff(a.x,a.y,a.up?mint:'#ff8579',12);beep(a.up?550:350,.16,1.4)
  }else if(i===4)bop(topThreat())
 }
 function nkCue(m){
  const s=m.nks,{pos,neg,go}=nkBalance(m);
  if(m.mode!=='nk')return m.burst?'Target cleared!':m.mode==='wave'?'Calcium wave!':'Granules away!';
+ if([0,1,4,5].some(id=>nkSlipping(m,id)))return 'Tap SAVE to rescue a bond!';
  if(pulse.stored===2)return 'Green = Good · Gold = Excellent';
  if(pulse.spark)return 'Tap the blue bolt!';
  if(m.held?.action==='rec')return m.held.i<2?'Release on the green ligand':'Pull down to release the brake';
@@ -3242,7 +3473,7 @@ function nkCue(m){
  if(m.held?.action==='arm')return 'Bind the other gold site';
  if(['bridge','reverse'].includes(m.held?.action))return 'Join Fc and CD16';
  if(m.toastTime>0)return m.toast;
- if(m.sites.includes(1))return 'Pull the teal Fc ↓ to CD16';
+ if(m.sites.includes(1))return 'One arm works · pull Fc ↓ to CD16';
  if(pos<2)return pos?'Add green ↑ or another IgG':'Green ↑ or bind IgG to gold';
  if(!go&&neg)return neg===2?'Pull both red contacts ↓':s.bonds[2]?'Pull KIR ↓ off HLA-C':'Pull NKG2A ↓ off HLA-E';
  if(!go)return 'Nudge CD45 away from active pairs';
@@ -3298,6 +3529,9 @@ function nkTick(m,dt){
 }
 function nkDown(e,p,h){
  const m=mini,s=m.nks,g=nkGeo(m),rad=Math.max(25*p.pixel,27*S);
+ const distSave=q=>Math.min(Math.hypot(p.x-q.x,p.y-q.y),Math.hypot(p.x-q.labelX,p.y-q.labelY));
+ const warning=nearest(nkWarnings(m),distSave);
+ if(warning&&distSave(warning)<Math.max(24*S,21*p.pixel))return nkSave(m,warning.id);
  if(pulse.spark&&fcDist(sparkPos(pulse.spark.i),p)<rad*1.25)return catchSpark();
  if(p.y<g.roof-42*S||p.y>g.floor+48*S)return;
  // Resolve overlapping touch areas by distance to the visible handles.
@@ -3337,13 +3571,16 @@ function dropNK(m,h,p){
 function nkKey(m,k){
  if(k==='f')return catchSpark();
  if(k==='b')return fire();
- if(k==='5'||k==='6')return linkAction99(m,+k-5);
+ if(k==='5'||k==='6'){
+  const i=+k-5;
+  if(!nkSave(m,i+4))linkAction99(m,i);
+  return
+ }
  const i=['1','2','3','4',' '].indexOf(k);if(i>=0)nkAct(m,i)
 }
 function nkPaint(c,m,dt){
  const s=m.nks,{z,lanes}=nkGeo(m),fire=m.mode==='fire',wave=m.mode==='wave',v=m.clock;
  const L=Math.min(W/492,Math.max(S,.98),1.16);
- const line=(x,y,X,Y,col,w)=>stick102(c,x,y,X,Y,col,w*z);
  synapseBG(c,false,dt);
  const cdOpacity=fire?0:wave?1-ramp(v,.18,.84):1;
  if(cdOpacity){c.save();c.globalAlpha=cdOpacity;for(const f of foes)drawCD(f);c.restore()}
@@ -3352,14 +3589,13 @@ function nkPaint(c,m,dt){
   const drag=h?.action==='rec'&&h.i===i,tip=drag?clamp(h.y,y+10*z,base):on?y+12*z:base;
   const tx=drag?clamp(h.x,Math.min(rx,x)-12*z,Math.max(rx,x)+12*z):on?x:rx;
   const centre=(x+rx)*.5;
-  line(x,roof,x,y,col,8);
-  if(up)oval(c,x,y,13*z,11*z,col,ink,2*z);else rect(c,x-14*z,y-9*z,28*z,18*z,4*z,col,ink,2*z);
-  line(rx,floor+9*z,tx,tip,col,11);
-  for(const d of [-1,1])line(tx,tip,tx+d*13*z,tip-9*z,col,8);
+  nkLigand(c,a.ligand,x,y,roof,z,col);
+  nkProtein(c,a.rec,tx,tip,rx,floor+7*z,z,col);
   if(on&&!drag){
-   oval(c,x,tip+14*z,10*z,10*z,col,ink,2*z);text(c,up?'+':'−',x,tip+14*z,18*z,ink);
+   const signalY=tip+Math.min(50*z,(floor-tip)*.55);
+   oval(c,x,signalY,10*z,10*z,col,ink,2*z);text(c,up?'+':'−',x,signalY,18*z,ink);
    if(s.off[i]>0){
-    c.beginPath();c.arc(x,tip+14*z,14*z,-tau/4,tau*(s.off[i]/(m.hard?7:12)-.25));paint(c,null,ink,2*z)
+    c.beginPath();c.arc(x,signalY,14*z,-tau/4,tau*(s.off[i]/nkGreen(m)-.25));paint(c,null,ink,2*z)
    }
    if(!reduced.matches&&!wave&&!fire){
     const u=(anim*1.18+i*.26)%1;
@@ -3375,17 +3611,18 @@ function nkPaint(c,m,dt){
    const sec=s.off[i];text(c,sec?Math.ceil(sec)+'s':'off',centre,yy,15*L,sec&&sec<2?'#cc1e47':ink)
   }
   if(!up&&on)tag6(c,rx,floor+46*z,'SHP-1','#ffbac4',ink,.78*L);
-  tag6(c,x,roof-21*L,a.ligand,cream,ink,L*.92);
+  if(!up||!nkSlipping(m,i))tag6(c,x,roof-21*L,a.ligand,cream,ink,L*.86);
   tag6(c,rx,floor+20*L,a.rec,on?col:cream,ink,L*.94)
  }
  const ig=nkIgGeo(m);
  drawIgContacts(c,m,ig,'CD16');
  for(const a of ig.nodes){
-  tag6(c,a.x,a.roof-21*L,'Ag ×2','#ffe484',ink,L*.94);
+  if(!nkSlipping(m,a.i+4))tag6(c,a.x,a.roof-21*L,'Ag ×2','#ffe484',ink,L*.94);
   tag6(c,a.rx,a.floor+20*L,'CD16',a.state===2?'#a5ffcd':cream,ink,L*.94);
   if(a.state===1&&!m.held)guideArrow(c,a.tip.x,a.tip.y+10*ig.z,a.rx,a.ry-9*ig.z,.54+.13*Math.cos(anim*3),'#098173')
  }
  if(cdOpacity){c.save();c.globalAlpha=cdOpacity;for(const f of foes)cdFace(f);c.restore()}
+ drawNKSave(c,m);
  if(fire||wave){
   for(let j=0;j<15;j++){
    const f=fire?1:out(ramp(v,.43+j*.018,1.36+j*.017)),u=fire?ramp(v,.011*j,.48+.011*j):0;
@@ -3779,7 +4016,7 @@ function specialUI(){
  $('specialTip').innerHTML='<strong>'+species[mini.kind][0]+'</strong> · '+mini.hint;
  $('board').setAttribute('aria-label',mini.hint+(mini.kind==='B'?' Use number keys to bind, Space to pull, then 1, 2 or 3 to tap the lit DNA.':'. Use the numbered keys 1 to 6 to choose an object.'));
  if(mini.dc)$('board').setAttribute('aria-label','Keys 1–3 or 1–4 select a numbered item. Space digests the microbe.');
- if(mini.nks)$('board').setAttribute('aria-label',mini.hint+' 1 and 2 activate, 3 and 4 release brakes, 5 and 6 build CD16 bridges, Space moves CD45, F catches sparks, B fires calcium.');
+ if(mini.nks)$('board').setAttribute('aria-label',mini.hint+' 1 and 2 activate, 3 and 4 release brakes, 5 and 6 attach IgG, CD16 and the optional second arm in sequence. Repeat the contact key at SAVE. Space moves CD45, F catches sparks, B fires calcium.');
  else if(mini.fc)$('board').setAttribute('aria-label',mini.hint+' Use 1 to 3 to tag, then Space twice to engage. At the synapse, repeat each site number to bind both tips and the Fc. Press A and D four times each to wrap.');
  if(bonus95&&!neutro())$('specialTip').innerHTML='<strong>Bonus · '+classic95[stopID]+'</strong> · '+mini.hint;
  $('actName').textContent=mini.action;
@@ -4509,7 +4746,7 @@ function finish(won){
   '<p>'+score+' points · '+Math.max(0,Math.ceil(left))+'s left<br>'+stats+'</p><p>'+prompt+'</p><p class="muted">One star for clearing the stage, one for 4s left and one for '+(mini?'a flawless round.':'two excellent bursts.')+'</p>',
   buttons,bonus95?'Bonus · '+bonusName():'Stage '+(id+1)+' / '+trip()[0]);
  if(!won){showResult();return}
- const k=synDC?9:mini?({MAC:6,NEU:6,NK:7,B:8})[mini.kind]:(save.nextFilm||0)%6;
+ const k=synDC?9:mini?({MAC:6,NEU:10,NK:7,B:8})[mini.kind]:(save.nextFilm||0)%6;
  if(!practice&&!mini&&!synDC){save.nextFilm=(k+1)%6;store()}
  buttons.push(['Watch '+films[k]+' again',()=>playFilm(k,stars,showResult)]);
  playFilm(k,stars,showResult)
@@ -4523,8 +4760,9 @@ function pop(x,y,str,color=ink){
  words.push({x:clamp(x,64,W-64),y,str,color,life:.8})
 }
 function earn(n){score+=n}
-function release(l,cd){
+function release(l,cd,whole=false){
  if(l.piece<0)return;
+ if(!whole&&spareTop(l)&&losePrimary(l))return;
  if(pulse.spark&&lanes[pulse.spark.i]===l){pulse.spark=null;pulse.delay=.16}
  if(uptake?.l===l){uptake=null;nextUptake=t+1.25}
  let a=cards[l.piece];clearArms(a);a.lane=-1;a.cd=fitted[1]===2?cd*.5:cd;
@@ -4545,6 +4783,7 @@ function bind(i,moved=false,chosen=null,card=null){
    l.saved=true;l.hp=Math.max(l.life*.75,2.4);saves++;earn(65);
    pop(l.x,l.y-22,'Saved!','#096448');puff(l.x,l.y,mint);beep(635);beep(975,.18,1.06,.07);hud();return
   }
+  if(spareTop(l)&&losePrimary(l))return;
   if(pulse.spark?.i===i){pulse.spark=null;pulse.delay=.15}
   release(l,.38);beep(275,.1,.75);hud();return
  }
@@ -4639,7 +4878,7 @@ function tick(dt){
  }
  for(const l of lanes)if(l.transfer){
   l.transfer=false;
-  if(!losePrimary(l))release(l,.45)
+  release(l,.45)
  }
  if(level>=7&&t>=lossAt){
   const busy=lanes.map((l,i)=>l.hp?i:-1).filter(i=>i>=0);
@@ -5561,9 +5800,9 @@ function drawPulse(c,demo){
 }
 
 // The gallery never advances the saved rotation or changes a run.
-const films=['Clonal expansion','Cell fates','Cytokine wave','Granule pop','Calcium comet','Llama cup','Phagocytosis','Granule volley','Antibody shower','T cell priming'];
+const films=['Clonal expansion','Cell fates','Cytokine wave','Granule release','Calcium signalling','Llama antibodies','Phagocytosis','Granule release','Antibody secretion','T cell priming','Granule fusion'];
 const stage=$('stage'),film=$('film'),art=film.getContext('2d');
-const times=[1.94,1.48,1.68,1.56,1.42,1.37,1.65,1.68,1.7,1.53],duration=4.25;
+const times=[1.94,1.48,1.68,1.56,1.42,1.37,1.65,1.68,1.7,1.53,1.65],duration=8.5;
 let reel=null,previewIndex=0;
 const ramp=(v,start,end)=>clamp((v-start)/(end-start),0,1);
 const out=v=>1-(1-v)**3;
@@ -5618,7 +5857,7 @@ function backdrop(c,k,v,impact){
 }
 // Granules gather, stream into the synapse and break the tumour into blebs.
 function granules(c,v){
- const hit=v-times[0],bounce=spring(ramp(hit,0,.77));
+ const hit=v-times[3],bounce=spring(ramp(hit,0,.77));
  const centre=360-173*bounce;
  if(hit<0){
   const kick=ramp(v,1.13,1.56);
@@ -5653,9 +5892,9 @@ function granules(c,v){
   oval(c,x,y,9,9+6*f,'#ffcd44',ink,2.4);spark(c,x-1,y-2,6,cream)
  }
  if(hit>0){
-  at(c,240,53,-.08,spring(ramp(hit,0,.5))*.96);
-  c.font='44px Round';c.textAlign='center';c.textBaseline='middle';c.lineWidth=9;c.strokeStyle=ink;
-  c.strokeText('POP!',0,0);text(c,'POP!',0,0,44,cream,'center',1);c.restore()
+  at(c,240,49,-.08,spring(ramp(hit,0,.5))*.96);
+  c.font='33px Round';c.textAlign='center';c.textBaseline='middle';c.lineWidth=9;c.strokeStyle=ink;
+  c.strokeText('Apoptosis',0,0);text(c,'Apoptosis',0,0,33,cream,'center',1);c.restore()
  }
 }
 // A winged nucleus launches, displacing CD45 in a spiral of calcium.
@@ -5683,6 +5922,11 @@ function comet(c,v){
   path(c,'M99 12L135 -3M83 28L108 28',null,'#bdbbe4',4);c.restore()
  }
  starHeart(c,240,y,1.34+.64*spring(f)+.08*Math.sin(v*11),.09*Math.sin(v*5),f>.8?1:0);
+ if(v>1.45){
+  tag6(c,240,46,'Nucleus',cream,ink,1.28);
+  const u=out(ramp(v,1.46,2.44));
+  tag6(c,418-u*178,y+38,'NFAT','#fff1a3',ink,1.19)
+ }
  if(hit>0)for(let side of [-1,1]){
   at(c,240+side*130,110+6*Math.sin(v*7),side*.28,spring(ramp(hit,0,.4)));
   path(c,'M2 -35L-25 6H-5L-14 33L23 -6H5L19 -35Z',yellow,ink,4);c.restore()
@@ -5696,6 +5940,7 @@ function cup(c,v){
   const jump=Math.abs(Math.sin(v*5+side));
   at(c,240+side*160,257-45*jump,side*(.27+.1*Math.sin(v*5)),1.25);
   binder(c,0,0,1,-1,side<0?blue:'#faa5a4',false,1);c.restore();
+  if(v>1.62)tag6(c,240+side*160,166-45*jump,'VHH',cream,ink,1.2);
   at(c,240+side*85,y-54,0);oval(c,0,0,36,38,'#ffc556',ink,4);oval(c,0,0,22,24,'#f8b673',ink,3);c.restore()
  }
  rect(c,220,y-39,40,70,7,yellow,ink,4);
@@ -5798,43 +6043,131 @@ function cytokineWave(c,v){
    const p=Math.max(0,f-l*.095),xx=240+(x-240)*p,yy=179+(y-179)*p-18*Math.sin(Math.PI*p);
    oval(c,xx,yy,7,7,l===1?'#ffb9ea':'#ffdc73',ink,2);spark(c,xx,yy,4,cream)
   }
-  heroCell(c,x,y,29+11*w,w>.2?1:0,w>.2?'T':'M',Math.sin(4*v+j)*.12);
+  heroCell(c,x,y,29+11*w,w>.2?1:0,'T',Math.sin(4*v+j)*.12);
   if(w>.1)spark(c,x+33,y-30,10+4*Math.sin(v*8),cream)
  }
  heroCell(c,240,179,58+4*Math.sin(v*10),1)
 }
+// The strip stays readable after the animation and can be paused mid-scene.
+const outcomes=[
+ ['T','Activated T cell','pair','Division','group','More clones','One activated T cell divides many times. Its descendants carry the same receptor, so more cells can recognize the same target.'],
+ ['pair','T cells','E','Effector','M','Memory','Some descendants become effector cells that fight now. Others can persist as memory cells and respond faster next time.'],
+ ['T','T cell','cytokine','Cytokines','group','Response','Cytokines are messages cells send to each other. One example, IL-2, helps T cells with the right receptor grow and divide.'],
+ ['E','Killer T cell','granule','Granules','fragments','Apoptosis','A killer T cell releases granules at the synapse. Perforin helps granzymes enter the target and trigger programmed cell death.'],
+ ['ions','Calcium','heart','NFAT enters','DNA','Genes turn on','A rise in calcium helps NFAT enter the nucleus. There, it works with other proteins to turn on genes such as the one for IL-2.'],
+ ['heavy','Antibody','VHH','VHH','antigen','Target','Llamas make special antibodies that have only heavy chains. A single binding domain called a VHH can recognize a target on its own.'],
+ ['MAC','Macrophage','vacuole','Phagosome','debris','Digestion','The cell seals a microbe inside a pocket called a phagosome. Lysosomes fuse with the pocket and deliver enzymes that break the microbe down.'],
+ ['NK','NK cell','granule','Granules','fragments','Apoptosis','When activating signals outweigh the brakes, the NK cell releases perforin and granzymes. These proteins can trigger programmed death in the target.'],
+ ['B','Selected B cell','plasma','Plasma cell','IgG','Antibodies','With help from T cells, a selected B cell can become a plasma cell. It secretes antibodies that recognize the same antigen.'],
+ ['MHC','Peptide–MHC','TCR','TCR binds','T','T cell primed','The T cell reads a peptide on the dendritic cell. A second signal from B7 binding CD28 helps the T cell activate and prepare to divide.'],
+ ['NEU','Neutrophil','vacuole','Phagosome','granule','Granules fuse','A neutrophil traps a microbe inside a phagosome. Granules fuse with that pocket and release proteins that help destroy the microbe.']
+];
+function describeFilm(k){
+ const line=outcomes[k],strip=$('winSteps');
+ strip.replaceChildren();
+ for(let j=0;j<3;j++){
+  const item=document.createElement('li'),icon=document.createElement('canvas');
+  icon.width=icon.height=128;icon.setAttribute('aria-hidden','true');
+  scienceIcon(icon,line[j*2]);item.append(icon,line[j*2+1]);strip.append(item)
+ }
+ $('winSteps').classList.toggle('fork',k===1);
+ $('winWhy').textContent=line[6];
+ film.setAttribute('aria-label',films[k]+'. '+line[6]);
+ $('holdFilm').hidden=reduced.matches;
+ $('holdFilm').textContent='Pause';
+ $('replayFilm').hidden=!!reel.after;
+ const category=['T cell','T cell','T cell','Killer T cell','T cell','Llama antibodies','Macrophage','NK cell','B cell','Dendritic cell','Neutrophil'][k];
+ $('filmName').textContent=reel.after?(bonus95?'Bonus':'Stage '+(stopID+1))+'  ·  '+species[neutro()?'NEU':trip()[1]][0]:'Win gallery  ·  '+(k+1)+' / '+films.length+'  ·  '+category
+}
+function lightSteps(k,v){
+ const step=v<.78?0:v<times[k]+.23?1:2;
+ if(step===reel.step)return;
+ reel.step=step;
+ Array.from($('winSteps').children).forEach((el,i)=>el.classList.toggle('lit',i<=step))
+}
+$('holdFilm').onclick=()=>{
+ const r=reel;if(!r||r.done)return;
+ const now=performance.now();
+ if(r.pauseAt!=null){r.start+=now-r.pauseAt;r.pauseAt=null}
+ else r.pauseAt=now;
+ $('holdFilm').textContent=r.pauseAt!=null?'Resume':'Pause'
+};
+function antibodySprite(c,x,y,scale,angle=0,heavy=false){
+ at(c,x,y,angle,scale);
+ for(const [w,col] of [[15,ink],[9,mint]])path(c,'M0 22V-2',null,col,w);
+ for(const d of [-1,1]){
+  at(c,0,0,d*.72);
+  for(const [w,col] of [[13,ink],[7,yellow]])path(c,'M0 0V-22',null,col,w);
+  if(heavy)binder(c,0,-24,.29,-1,blue);
+  c.restore()
+ }
+ c.restore()
+}
+function plasmaSprite(c,x,y,r,tilt=0){
+ at(c,x,y,tilt,r/60);
+ oval(c,0,0,63,54,'#ff90bb',ink,4);
+ oval(c,0,-1,56,47,'#ffcee2',null);
+ oval(c,-29,0,20,28,'#b28af4',ink,3);
+ for(let j=0;j<6;j++)oval(c,-29+13*Math.cos(j*tau/6),18*Math.sin(j*tau/6),4,5,'#8362cf',null);
+ for(const side of [-1,1])for(let i=0;i<3;i++){
+  const y=side*(16+i*9);
+  path(c,'M-1 '+y+'q12 5 22 0t17 1',null,'#c85393',4)
+ }
+ smile(c,18,0,1.36,1);c.restore()
+}
 function cellParty(c,v,k){
- const kind=k===6&&neutro()?'NEU':['MAC','NK','B'][k-6],f=out(ramp(v,.3,1.68)),jump=spring(ramp(v,1.64,2.28));
- winnerLabel(c,240,40,films[k],ramp(v,.08,.5));
- const y=181+6*Math.sin(v*5);
- for(let j=0;j<6;j++){
-  const a=j*tau/6+v*.59,dx=Math.cos(a),dy=Math.sin(a)*.68;
-  const d=k===6?177*(1-f):k===7?163:160-63*f;
-  const x=240+d*dx,h=y+d*dy;
-  if(k===6){
-   at(c,x,h,a);rect(c,-24,-13,48,26,13,'#87df72',ink,2);
-   smile(c,0,0,.79,2);c.restore()
-  }else if(k===7){
-   if(f<.99){
-    oval(c,x,h,22,22,'#ff9784');smile(c,x,h,1,2);
-    for(let i=0;i<3;i++)oval(c,240+dx*(f*164-i*10),y+dy*(f*164-i*10),5,5,'#ce73ff',ink,2)
-   }else spark(c,x,h,12+Math.sin(v*8)*6,yellow)
-  }else{
-   if(v<1.52)bAg(c,x,h,19,mini?.pattern||[1,2,0],"#ffb443");
-   else{
-    at(c,240+dx*(105+62*jump),y+dy*(105+62*jump),a+.8);
-    for(const [w,color] of [[12,ink],[7,yellow]])path(c,'M0 18V0L-14 -16M0 0L14 -16',null,color,w);
-    c.restore()
+ const y=178+4*Math.sin(v*4);
+ winnerLabel(c,240,39,films[k],ramp(v,.03,.47));
+ if(k===8){
+  const transition=ramp(v,.68,1.55);
+  for(let j=0;j<8;j++){
+   const a=tau*(j+.5)/8+.085*Math.sin(v*2),u=out(ramp(v,1.38+.072*j,2.58+.072*j));
+   if(u)antibodySprite(c,240+Math.cos(a)*(74+117*u),y+Math.sin(a)*(50+53*u),.8*u,a+1.57)
+  }
+  if(transition<.5)champ(c,240,y,70-30*transition,'B',1);
+  else plasmaSprite(c,240,y,55+23*spring(2*transition-1),.05*Math.sin(v*4));
+  tag6(c,240,274,transition<.5?'Selected B cell':'Plasma cell',cream,ink,1.26);
+ }else if(k===7){
+  // Show a single directed contact and a delayed target response.
+  const f=out(ramp(v,.02,.85)),death=out(ramp(v,1.76,2.77)),x=92+49*f-28*death,b=391-72*f;
+  champ(c,x,y,73,'NK',v>1.4?1:0,.04*Math.sin(v*5));
+  for(let j=0;j<8;j++){
+   const a=tau*j/8+.15,d=38+12*death;
+   if(death)oval(c,b+Math.cos(a)*d,y+Math.sin(a)*d,death*(12+j%3),death*14,'#ffaba7',ink,2)
+  }
+  const size=75-40*death;
+  oval(c,b,y,size,size,'#ff9999',ink,4);
+  smile(c,b,y,size/31,2);
+  for(let j=0;j<8;j++){
+   const p=ramp(v,.6+.085*j,1.19+.085*j);
+   if(p>0&&p<1)oval(c,x+46+p*(b-x-89),y+(j-3.5)*7+9*Math.sin(p*3.14),7,7,j%2?violet:yellow,ink,2)
+  }
+  tag6(c,x,276,'NK cell',cream,ink,1.27);tag6(c,b,276,death>.45?'Apoptosis':'Tumour',cream,ink,1.27)
+ }else{
+  const f=out(ramp(v,.13,1.43)),x=136+104*f,b=379-117*f,fade=ramp(v,1.94,2.96);
+  champ(c,x,y-10,81,k===10?'NEU':'MAC',f>.9?1:0,.06*Math.sin(v*4));
+  const by=y+31*f;
+  if(f>.77){
+   const r=24*spring(ramp(f,.77,1));
+   oval(c,b,by,r,r,'#cff9f4',ink,3);
+   for(let j=0;j<5;j++){
+    const a=j*1.257+v*.21,p=ramp(v,1.16+.088*j,2.08+.088*j),d=48-34*p;
+    if(p>0)oval(c,b+Math.cos(a)*d,by+Math.sin(a)*d,5,5,violet,ink,2)
    }
   }
+  if(fade<1){
+   at(c,b,by,-.36,(1-.4*f)*(1-fade));rect(c,-26,-14,52,28,14,'#84d96a',ink,3);smile(c,0,0,.86,2);c.restore()
+  }
+  if(fade)for(let j=0;j<6;j++)oval(c,b+12*Math.cos(j*2.4),by+12*Math.sin(j*2.4),4*fade,4*fade,'#84d96a',ink,1.5);
+  tag6(c,240,278,v<1.3?'Engulfment':v<2.2?'Phagosome':k===10?'Microbe trapped':'Digestion',cream,ink,1.2)
  }
- champ(c,240,y,62+21*jump,kind,v>1.36?1:0,.09*Math.sin(v*4))
 }
 
 function showFrame(k,v,stars){
  const c=art,impact=times[k];
  c.setTransform(film.width/480,0,0,film.height/440,0,0);pen(c);
- backdrop(c,[0,1,2,0,1,2,2,1,0,2][k],v,impact);
+ lightSteps(k,v);
+ backdrop(c,[0,1,2,0,1,2,2,1,0,2,1][k],v,impact);
  if(k===9)dcWin(c,v);else if(k>=6)cellParty(c,v,k);else [clones,cellFates,cytokineWave,granules,comet,cup][k](c,v);
  scatter(c,v-impact,150);
  if(v>impact+.23){
@@ -5842,7 +6175,7 @@ function showFrame(k,v,stars){
   at(c,240,337,-.044,Math.max(.01,f));
   rect(c,-188,-24,376,58,20,ink,ink,4);
   rect(c,-188,-29,376,58,20,cream,ink,4);
-  text(c,k<6?'T cell activated!':['Cleanup complete!','Threats cleared!','Perfect match!','T cell primed!'][k-6],0,2,34,ink,'center',1.2);c.restore()
+  text(c,k<6?'T cell activated!':['Cleanup complete!','Threats cleared!','Antibodies ready!','T cell primed!','Cleanup complete!'][k-6],0,2,34,ink,'center',1.2);c.restore()
  }
  for(let i=0;i<3;i++){
   const f=spring(ramp(v,2.42+.21*i,2.97+.21*i));
@@ -5853,10 +6186,11 @@ function playFilm(k,stars,after=null){
  if(!stage.open){stopMusic(.09);stage.showModal()}
  const sample=!after;
  reel={k,stars,after,start:performance.now(),cue:0};
- $('filmName').textContent=(k+1)+' / '+films.length+'  ·  '+films[k];
+ describeFilm(k);
  $('leaveFilm').textContent=sample?'Back to game':'View score';
- $('nextFilm').hidden=!sample;$('replayFilm').hidden=!sample;
- showFrame(k,reduced.matches?3.42:0,stars);
+ $('nextFilm').hidden=!sample;
+ if(reduced.matches)reel.done=true;
+ showFrame(k,reduced.matches?3.6:0,stars);
  if(!reduced.matches)beep(294,.38,1.95,0,'triangle')
 }
 function closeFilm(){
@@ -5866,10 +6200,10 @@ function closeFilm(){
 }
 function playHead(now){
  const r=reel,v=Math.max(0,(now-r.start)/1000);
- if(r.done)return;
+ if(r.done||r.pauseAt!=null)return;
  const k=r.k,hit=times[k];
  if(reduced.matches){
-  if(v>1.1){r.done=true;if(r.after)closeFilm()}
+  showFrame(k,3.6,r.stars);$('holdFilm').hidden=true;r.done=true;
   return
  }
  const beats=[.32,.63,.9,1.13,hit,hit+.18,hit+.35,2.42,2.63,2.84,3.12];
@@ -5883,11 +6217,11 @@ function playHead(now){
   if(i===4&&r.after&&navigator.vibrate)try{navigator.vibrate([24,45,42])}catch{}
  }
  showFrame(k,Math.min(v,duration),r.stars);
- if(v>=duration){r.done=true;if(r.after)closeFilm()}
+ if(v>=duration){r.done=true;if(r.after)closeFilm();else $('holdFilm').hidden=true}
 }
 $('showWins').onclick=()=>{unlock();playFilm(previewIndex,3)};
 $('nextFilm').onclick=()=>{previewIndex=(reel.k+1)%films.length;playFilm(previewIndex,3)};
-$('replayFilm').onclick=()=>playFilm(reel.k,reel.stars);
+$('replayFilm').onclick=()=>playFilm(reel.k,reel.stars,reel.after);
 $('leaveFilm').onclick=closeFilm;
 stage.oncancel=e=>{e.preventDefault();closeFilm()};
 let pauseAt96=0;
@@ -5908,10 +6242,10 @@ function pause(help=false){
  <p class="muted">Engager · press 1–8 to attach first<br>Hold 1–8 to pull, release on green<br>Tap a bound number to recall · F catch · B burst<br>R keep receptor · X sweep a blocker<br>G activate DNA · T translate<br>Space nudge · D brake · A adhesion · S boost · P pause</p>
  <div class="guide muted">${$('notes').innerHTML}</div>`:
  '<p>'+(bonus95?'Bonus · '+bonusName():'Stage '+(stopID+1)+' · '+trip()[0])+' · '+Math.ceil(left)+'s left<br>'+(bonus95?mini.hint:trip()[3])+'</p>';
- if(help)info='<div class="guide"><b>Immune Isles</b><br>Tap a character to read its mission. Clear one path at each fork to reach the next island. Free Play opens every stage for practice.</div><div class="guide"><b>Cell challenges</b><br>Drag a yellow IgG onto a striped microbe. Pull it toward the receptor until the Fc reaches the dashed ring. Release on green. Use both yellow tips on each IgG and pull its teal Fc to the receptor. If one arm slips, rebind it while the other holds. Stage 14 models lower affinity with faster release. Keep at least two double grips while you complete the four bridges. At the macrophage or neutrophil, drag both rims around your catch. Use 1–3 to tag, Space twice to bind, each site number repeatedly for extra contacts, and A and D to wrap.</div><div class="guide"><b>NK activation</b><br>The next target appears automatically. Make any two contacts from green receptors and IgG–CD16 bridges. Pull red contacts down. Tap CD45, catch two blue sparks, then press Fire Ca²⁺ burst on gold. Use 1 and 2 to activate, 3 and 4 to release brakes, 5 and 6 for IgG, Space for CD45, F for sparks and B for calcium.</div><div class="guide"><b>Other challenges</b><br>Try the original feeding and aiming games with the Bonus buttons. On B cell stages compare the three edges, drag the match to one arm, then pull it inside. Tap the lit DNA regions in order. Keys 1–9 bind, Space pulls and 1–3 tap the DNA. From stage 9, disconnected synapse links detach after 2.2 seconds. On Dendrite Delta digest a pathogen, display a peptide on MHC, then match and activate a T cell. The game compresses antigen processing and priming into a few gestures. These are simplified arcade rules.</div>'+info;
+ if(help)info='<div class="guide"><b>Immune Isles</b><br>Tap a character to read its mission. Clear one path at each fork to reach the next island. Free Play opens every stage for practice.</div><div class="guide"><b>Cell challenges</b><br>Drag a yellow IgG onto a striped microbe. Pull it toward the receptor until the Fc reaches the dashed ring. Release on green. Use both yellow tips on each IgG and pull its teal Fc to the receptor. If one arm slips, rebind it while the other holds. Stage 14 models lower affinity with faster release. Keep at least two double grips while you complete the four bridges. At the macrophage or neutrophil, drag both rims around your catch. Use 1–3 to tag, Space twice to bind, each site number repeatedly for extra contacts, and A and D to wrap.</div><div class="guide"><b>NK activation</b><br>The next target appears automatically. Make any two contacts from green receptors and IgG–CD16 bridges. A single bound arm works. Attach the second for longer binding. Tap a red SAVE ring once per contact. Pull red contacts down. Tap CD45, catch two blue sparks, then press Fire Ca²⁺ burst on gold. Use 1 and 2 to activate, 3 and 4 to release brakes, 5 and 6 for IgG, Space for CD45, F for sparks and B for calcium.</div><div class="guide"><b>Other challenges</b><br>Try the original feeding and aiming games with the Bonus buttons. On B cell stages compare the three edges, drag the match to one arm, then pull it inside. Tap the lit DNA regions in order. Keys 1–9 bind, Space pulls and 1–3 tap the DNA. From stage 9, disconnected synapse links detach after 2.2 seconds. On Dendrite Delta digest a pathogen, display a peptide on MHC, then match and activate a T cell. The game compresses antigen processing and priming into a few gestures. These are simplified arcade rules.</div>'+info;
  if(synDC&&!help)info+='<p>Pull blue TCRs to peptide–MHC, connect neighbouring sites, catch two sparks and time your burst. Tap B7 + CD28 to boost.</p>';
  if(mini?.dc&&!help)info+='<p>Use number keys to choose a microbe, peptide or T cell. Space digests.</p>';
- else if(mini?.nks&&!help)info+='<p>1 and 2 activate, 3 and 4 release brakes, 5 and 6 build CD16 bridges. Space moves CD45, F catches sparks and B fires calcium.</p>';
+ else if(mini?.nks&&!help)info+='<p>1 and 2 activate, 3 and 4 release brakes, 5 or 6 attaches IgG, then CD16, then the optional second arm. Repeat the matching key at SAVE to rescue the bond. Space moves CD45, F catches sparks and B fires calcium.</p>';
  else if(mini?.fc&&!help)info+='<p>Keys 1–3 tag a target. Press Space twice to engage. Repeat each site number to attach both tips and the Fc. Press A and D four times each to wrap.</p>';
  else if(mini?.kind==='B'&&!help)info+='<p>Use the antigen number to bind, then Space to pull down. On the DNA, press the highlighted CDR number (1–3). Each successful round removes a lookalike.</p>';
  else if(mini&&!help)info+='<p>Use keys 1–6 to pick a numbered object.' + ' Mistakes cost two seconds.</p>';
@@ -6502,6 +6836,7 @@ function cloud95(c,x,y,z){
  c.restore()
 }
 const introDuration=14,introCastStart=2,introNameHold=1.35,introTitleShift=5.35;
+const introJobs=['Recognizes a tumour antigen','Senses stressed cells','Binds a matching antigen','Engulfs microbes','Bridges two cells','Shows peptides to T cells'];
 const introNames=['CAR T cell','NK cell','B cell','Macrophage','T cell + engager','Dendritic cell'];
 function dendriticCameo(c,r){
  at(c,0,0,0,r/40);
@@ -6515,7 +6850,7 @@ function dendriticCameo(c,r){
 function introCaption(time){
  const elapsed=time-introCastStart,i=Math.floor(elapsed/introNameHold);
  if(elapsed<0||i>=introNames.length)return null;
- return {name:introNames[i],age:elapsed-i*introNameHold}
+ return {name:introNames[i],job:introJobs[i],age:elapsed-i*introNameHold}
 }
 function openingScene(c,time,idle=false){
  const v=idle?introDuration:time,still=reduced.matches;
@@ -6575,7 +6910,11 @@ function openingScene(c,time,idle=false){
  const caption=introCaption(v);
  if(caption){
   const u=still?1:out(ramp(caption.age,0,.13));
-  at(c,240,87,0,.88+.12*u);tag6(c,0,0,caption.name,'#fff8dd',ink,1.85);c.restore()
+  at(c,240,64,0,.92+.08*u);
+  rect(c,-181,-36,362,83,23,ink,ink,4);
+  rect(c,-181,-40,362,83,23,cream,ink,4);
+  text(c,caption.name,0,-14,26,ink,'center',.8);
+  text(c,caption.job,0,18,21,'#096457');c.restore()
  }
  const titleClock=v-introTitleShift;
  if(titleClock>4.95){
@@ -6648,6 +6987,116 @@ if(!training)document.addEventListener('visibilitychange',()=>{
 
 const coach=$('coach96'),example=$('example96').getContext('2d');
 let lesson=[],move=0,shown=-1,stamp=0,frozen=false,review=false,pausedAt=0;
+// Small illustrations use the same colours and sprites as the playable board.
+function scienceIcon(canvas,key){
+ const c=canvas.getContext('2d');
+ c.setTransform(2,0,0,2,64,64);c.clearRect(-32,-32,64,64);pen(c);
+ const dot=(x,y,r,col)=>oval(c,x,y,r,r,col,ink,2.5);
+ const ribbon=(d,col,w=6)=>{path(c,d,null,ink,w+4);path(c,d,null,col,w)};
+ const microbe=()=>{at(c,0,0,-.43);rect(c,-20,-10,40,20,10,'#83dc77',ink,2.6);smile(c,0,0,.74,2);c.restore()};
+ switch(key){
+ case 'plasma':plasmaSprite(c,0,0,25);break;
+ case 'heavy':antibodySprite(c,0,3,.92,0,true);break;
+ case 'CAR':cord(c,0,1,0,24,1,mint);binder(c,0,-2,.65,-1,blue,true,1);break;
+ case 'VHH':binder(c,0,6,.73,-1,blue,false,1);break;
+ case 'ENG':cord(c,-10,-5,10,5,5,mint);binder(c,-10,-6,.47,-1,blue);binder(c,10,6,.47,1,'#ffa698');break;
+ case 'TCR':tcr98(c,0,16,0,-25,.65,false,false);break;
+ case 'IgG':case 'Fab':case 'Fc':
+  ribbon('M0 22V0',key==='Fab'?'#eae4d4':mint,11);
+  ribbon('M-20 -20L0 0L20 -20',key==='Fc'?'#eae4d4':yellow,9);break;
+ case 'antigen':antigen(c,0,0,1.14);break;
+ case 'BCR':bAg(c,0,5,27,[0,1,2],yellow);break;
+ case 'CD45':enemy(c,0,0,.84);break;
+ case 'NKp30':case 'NKp44':case 'KIR':case 'CD16':
+  nkProtein(c,key,0,-24,0,24,1,key==='KIR'?'#ff909d':key==='CD16'?'#4be4cb':'#92ffc6');break;
+ case 'granule':
+  dot(0,0,24,'#e4cdff');for(let j=0;j<5;j++)dot(13*Math.cos(j*1.257),13*Math.sin(j*1.257),5,j%2?yellow:violet);break;
+ case 'ions':case 'cytokine':
+  for(const [x,y] of [[-11,-12],[13,-1],[-9,13]]){
+   dot(x,y,10,key==='ions'?blue:yellow);
+   if(key==='ions')path(c,'M'+(x-4)+' '+y+'h8m-4 -4v8',null,ink,2.2);else spark(c,x,y,6,cream)
+  }break;
+ case 'brake':dot(0,0,23,red);rect(c,-15,-4,30,8,3,cream,ink,1.5);break;
+ case 'bolt':path(c,'M3 -25L-19 4H-3L-9 25L20 -5H5L12 -25Z',blue,ink,3);break;
+ case 'DNA':at(c,0,0,-.76,1.12);helix(c,0,false);c.restore();break;
+ case 'RNA':mrna(c,-22,8,47,-.42);break;
+ case 'ribosome':oval(c,0,12,18,9,'#ffb482');mrna(c,-25,4,50);oval(c,0,-6,21,13,'#ff9a71');smile(c,0,-5,.77,1);break;
+ case 'heart':starHeart(c,0,1,.55,0,1);break;
+ case 'peptide':case 'MHC':
+  if(key==='MHC'){ribbon('M0 24V4',yellow);path(c,'M-23 -13Q-23 14 0 13Q22 14 23 -13L12 -7H-12Z',yellow)}
+  for(let j=-1;j<=1;j++)dot(13*j,key==='MHC'?-10:4*j,7,[red,mint,violet][j+1]);break;
+ case 'link':ribbon('M-12 -24V-5Q-12 6 0 6H12',mint,10);ribbon('M12 24V-5H-2',yellow,10);break;
+ case 'microbe':microbe();break;
+ case 'vacuole':dot(0,0,26,'#94ede4');microbe();break;
+ case 'target':dot(0,0,23,'#ffa4a4');smile(c,0,0,1.36,2);break;
+ case 'debris':for(let j=0;j<6;j++)dot(16*Math.cos(j*2.4),16*Math.sin(j*2.4),5,'#84d96a');break;
+ case 'fragments':for(const [x,y,r] of [[-12,-8,12],[11,-14,7],[10,11,11],[-13,15,6]])dot(x,y,r,'#ffa4a4');break;
+ case 'T':case 'E':case 'M':heroCell(c,0,1,23,1,key);break;
+ case 'pair':case 'group':
+  for(let i=0;i<(key==='group'?4:2);i++)heroCell(c,i%2?14:-14,key==='group'?(i<2?-14:14):0,13,1);break;
+ default:champ(c,0,1,22,key,1)
+ }
+}
+
+function scienceNote(art){
+ const [,kind,hard]=trip(),dc=kind==='DC',nk=kind==='NK';
+ const notes={
+  link:dc?['TCR','Immune synapse','The contact zone where a T cell reads peptide–MHC and receives other signals.']:['CAR','CAR','A chimeric antigen receptor is built to recognize a target on the tumour surface, called an antigen.'],
+  join:['ENG','T cell engager','This two-ended protein binds a tumour antigen with one end and CD3 with the other.'],
+  slide:['TCR','TCR and CD3','A T cell receptor normally reads a peptide held by MHC. Its CD3 partners send signals inside the cell.'],
+  eng:['TCR','CD3','An engager grips CD3 to trigger a T cell even when its own TCR does not recognize the tumour.'],
+  clear:['antigen','Access',dc?'Nearby proteins can get in the way of a TCR reaching peptide–MHC.':'An antigen is a target a receptor can recognize. Neighbouring proteins can hide its binding site.'],
+  avidity:['Fab','Avidity','Several contacts strengthen the overall grip. One arm can hold the other close enough to rebind.'],
+  effector:['ENG','Bispecific','This design has four binding arms but recognizes two targets, a tumour antigen and CD3.'],
+  cluster:['group','Receptor clusters','Small groups of engaged receptors bring signalling proteins together at the synapse.'],
+  save:[dc?'TCR':'CAR','Bond lifetime','A receptor can let go even when it fits. Longer contact gives the cell more time to signal.'],
+  return:[dc?'TCR':'CAR','Internalization','Cells can pull receptors inside. Some return to the surface and others are broken down.'],
+  switch:[dc?'MHC':'antigen',dc?'Antigen display':'Antigen loss',dc?'The peptides on a cell’s surface change as it replaces old peptide–MHC complexes.':'Tumour cells with fewer copies of a target can be harder for immune cells to detect.'],
+  brake:['brake','PD-1','This checkpoint receptor can dampen T cell signals when it binds a partner such as PD-L1.'],
+  nudge:['CD45','CD45','This enzyme removes phosphate tags. Keeping it out of a tight contact can help the signal last.'],
+  sparks:stopID===0?['bolt','CD3 zeta','Lck adds phosphate tags to this part of the CAR. The tags recruit a signalling enzyme called ZAP-70.']:
+    [1,4,16,17].includes(stopID)?['bolt','ZAP-70','This enzyme docks on tagged signalling sites and activates LAT, a platform for other proteins.']:
+    ['bolt','LAT','This protein gathers signalling partners, including PLCγ1, which helps start a calcium signal.'],
+  adh:['link','LFA-1 and ICAM-1','These adhesion proteins on opposite cells bind each other and help keep the synapse together.'],
+  boost:['link','CD28','This protein on a T cell binds B7 on a partner cell to provide a second activation signal.'],
+  burst:[0,1,16].includes(stopID)?['ions','Ca²⁺','Calcium ions carry signals inside the cell. The ER is a storage compartment that releases them.']:
+    ['heart','NFAT','Calcium activates an enzyme called calcineurin. It helps NFAT enter the nucleus and switch on genes.'],
+  dna:['RNA','Transcription','The cell copies instructions from a gene in DNA into a temporary message called messenger RNA.'],
+  translate:['ribosome','Translation','A ribosome reads the mRNA and joins amino acids into a protein, such as a receptor.'],
+  activate:hard?['NKp44','NKp44','One of the natural cytotoxicity receptors. Here it adds an activating signal when it binds NKp44L.']:
+    ['NKp30','NKp30','A natural cytotoxicity receptor that can detect B7-H6 on tumour cells. NKp46 recognizes other targets.'],
+  opsonise:['IgG','IgG','This Y-shaped antibody tags a target for immune cells. Coating it with antibodies is called opsonization.'],
+  connect:nk?['CD16','CD16','This receptor binds the Fc tail of IgG. Killing an antibody-coated cell this way is called ADCC.']:
+    ['Fc','FcγR','These receptors recognize the Fc tail of IgG. Clustering them tells the cell to start engulfing the microbe.'],
+  fab:['Fab','Fab','Each antibody tip binds an antigen. A second contact strengthens the overall grip, called avidity.'],
+  saveNK:['Fc','Rebinding','A receptor can bind again while its partner is nearby. SAVE lets you rescue that contact in the game.'],
+  inhibit:['KIR','KIR and NKG2A','These inhibitory receptors recognize particular HLA proteins and can protect healthy cells from attack.'],
+  nudgeNK:['CD45','CD45','This enzyme can remove phosphate tags from signalling proteins near an active receptor.'],
+  sparkNK:['bolt','PLCγ','This enzyme helps make a messenger called IP₃. It opens channels that release stored calcium.'],
+  caNK:['ions','Ca²⁺','Calcium ions help trigger the release of granules already stored inside the NK cell.'],
+  kill:['granule','Granules','These packets carry perforin and granzymes. The NK cell releases their contents towards its target.'],
+  coat:['IgG','IgG','Immunoglobulin G is an antibody. Its two Fab arms recognize targets and its Fc tail recruits immune cells.'],
+  pull:['Fc','Fc','The tail of a bound antibody acts as a handle for a cell with the right Fc receptor.'],
+  rescueFab:['Fab','Affinity','The strength of one binding site’s grip. Here, lower affinity means each tip lets go sooner.'],
+  cup:['vacuole','Phagocytosis','Actin fibres push the membrane around the microbe. The sealed pocket is called a phagosome.'],
+  bFind:['BCR','BCR','A B cell receptor includes a membrane-bound antibody. It recognizes a specific part of an antigen.'],
+  bPull:['Fab','VH and VL','The variable regions of the heavy and light chains fit together to form one binding site.'],
+  bRush:['DNA','CDR loops','These loops touch the antigen. Random changes in the DNA that encodes them can help or hurt binding.'],
+  bSelect:['B','Affinity maturation','B cells that capture more antigen can get more help from T cells and leave more descendants.'],
+  food:dc?['DC','Dendritic cell','It collects material from microbes and shows small pieces to T cells.']:['MAC','Macrophage','This immune cell surrounds and digests microbes in a process called phagocytosis.'],
+  aim:['NK','Missing self','Many healthy cells display HLA proteins that restrain NK cells. Losing these signals can tip the balance.'],
+  digest:['peptide','Peptides','Enzymes cut microbial proteins into short chains of amino acids called peptides.'],
+  load:['MHC','MHC','A major histocompatibility complex protein holds a peptide in a groove for a T cell to inspect.'],
+  match:['TCR','TCR','A T cell receptor recognizes the combination of a peptide and the MHC molecule holding it.']
+ };
+ return notes[art]
+}
+function explainMove([icon,name,description]){
+ scienceIcon($('moleculeIcon'),icon);
+ $('moleculeName').textContent=name;
+ $('moleculeText').textContent=description
+}
+
 function lessons96(){
  const [,k,hard]=trip(),mac=k==='MAC',nk=k==='NK',dc=k==='DC';
  let list=[];const add=(...a)=>list.push(a);
@@ -6655,10 +7104,11 @@ function lessons96(){
   add(mac?'food':'aim',mac?'Feed the macrophage':'Aim the volley',miniSpec().hint+'.'+(mac?' Leave red cells alone.':' Avoid the shields.'));
  }else if(mac||nk){
   if(nk){
-   add('activate','Connect two signals','Follow the moving green receptors. Pull NKG2D up to MICA and 2B4 to CD48. Bound pairs drift together. A CD16 bridge can replace either signal.');
-   add('opsonise','Add an antibody','Drag either floating yellow IgG to a gold antigen. Aim for one tip first. The sites slow down while you drag.');
-   add('fab','Double the grip','Drag the free yellow tip ↑ to the other gold site. If either tip slips, the other holds while you reconnect it.');
-   add('connect','Pair CD16 with green','Drag the teal Fc down to CD16. This bridge and one green receptor give you two activating contacts. Two CD16 bridges work too.');
+   add('activate','Connect two signals','Pull green receptors up to their partners. Each adds one signal. Watch for '+(hard?'NKp44, NKp46 and NKp30':'NKp30 and NKp46')+'.');
+   add('opsonise','Bind one arm','Drag a yellow IgG onto gold. One bound arm is enough to start a CD16 bridge.');
+   add('connect','Connect the Fc','Pull the teal Fc down to CD16. Combine this bridge with a green receptor or a second CD16 bridge.');
+   add('fab','Optional second arm','Want a longer hold? Drag the loose yellow tip ↑ onto its gold partner. A double grip still counts as one signal.');
+   add('saveNK','Rescue a contact','Tap the red SAVE ring before the last IgG arm slips. Green contacts can be saved too. One rescue per contact earns 65 points.');
    add('inhibit','Release the brakes','Pull red KIR down from HLA-C and NKG2A down from HLA-E. Watch their timers. They can reconnect.');
    add('nudgeNK','Clear CD45','Tap a purple face near an active pair to nudge CD45 away. It can drift back. Catch both sparks while your contacts are clear.');
    add('sparkNK','Catch two sparks','Tap the blue bolts below active receptors before their rings run out. Each catch lights one slot on the calcium button.');
@@ -6691,9 +7141,9 @@ function lessons96(){
    add('join','Attach the engager','Drag a floating blue and peach pair onto a gold target. Let go when the ring turns green.');
    add('slide','Line up the TCR','Slide the TCR along the lower membrane. Line up its peach CD3 with the attached pair.')
   }
-  add(k==='ENG'?'eng':'link',dc?'Form the synapse':k==='CAR'?'Stretch your CAR':'Close the gap',dc?'Drag the blue TCR to the peptide on gold MHC. Release on green. The TCR binds directly.':k==='CAR'?'Drag a blue CAR up to a gold target. Hold against the tension and release on green.':'Pull to the peach CD3 beside the blue TCR. Release on green. Slide the TCR closer if needed.');
+  add(k==='ENG'?'eng':'link',dc?'Form the synapse':k==='CAR'?'Stretch your CAR':'Close the gap',dc?'Drag the blue TCR to the peptide on gold MHC. Release on green. The TCR binds directly.':k==='CAR'?'Drag a blue CAR to gold. Release on green to form a synapse, the contact between two cells.':'Pull to the peach CD3 beside the blue TCR. Release on green. Slide the TCR closer if needed.');
   if(!dc&&fitted[0]){
-   add('avidity','Hold on and rebind','Drag ↑ to a second gold site. Each ring counts down separately. If one arm slips, reconnect it while the other holds.');
+   add('avidity','Hold on and rebind','Drag ↑ to a second gold site. When the first arm slips, the second stays bound. Drag the loose arm back to gold.');
    if(isFc())add('effector','Connect the other CD3','Drag the peach ↓ arm to a free CD3 on a second TCR complex. One Fc bispecific can hold two sites on each cell.')
   }
   if(stopID>=8)add('cluster','Stay together','Drag a lonely link to an open target beside another link before its red ring runs out.');
@@ -6723,7 +7173,12 @@ function openCoach(inGame){
  $('learn98').hidden=false;
  if(inGame){unwatchRound();checkpoint()}
  review=inGame;pausedAt=performance.now();press=null;if(mini)mini.held=null;
- paused=true;lesson=lessons96();move=0;shown=-1;stamp=pausedAt;frozen=reduced.matches;still97=frozen;
+ paused=true;lesson=lessons96();
+ for(const step of lesson){
+  const fact=scienceNote(step[0]);
+  step.push(clamp((step[2].length+fact[2].length)*48,7200,12200),fact)
+ }
+ move=0;shown=-1;stamp=pausedAt;frozen=reduced.matches;still97=frozen;
  $('name96').textContent=bonus95?bonusName():trip()[0];
  $('stage96').textContent=(bonus95?'Bonus':('Stage '+(stopID+1)))+'  ·  '+species[neutro()?'NEU':trip()[1]][0]+'  ·  ♫ '+tuneName();
  $('launch96').textContent=review?'Resume':bonus95?'Play bonus':'Play stage '+(stopID+1);
@@ -6762,16 +7217,16 @@ function inspect98(mode){
  const others={
   NEU:['Neutrophil','Bacterium','Neutrophils are granulocytes. Their Fcγ receptors can grab IgG on a microbe. Each yellow Fab tip can bind a separate antigen.','A fast engulfment','The membrane closes around the microbe to form a phagosome. Granules can deliver antimicrobial proteins into it.','10952784'],
   MAC:['Macrophage','Bacterium','Each Fab tip binds one site. One tip can hold while the other rebinds. That is avidity. Stage 14 illustrates lower affinity with faster release. Ring times are game settings. The exposed Fc tail binds an Fcγ receptor (FcγR) on the macrophage.','Zip up the cup','As more receptors engage, actin helps extend the membrane around the bacterium. Sealing the cup brings it inside a phagosome.','8175083'],
-  NK:['NK cell','Tumour','CD16 recognizes the Fc of target-bound IgG in antibody-dependent cellular cytotoxicity (ADCC). NK cells can also respond directly. Here NKG2D binds MICA and 2B4 binds CD48. LFA-1 helps hold the cells together.','Signals compete','An inhibitory KIR on HLA-C or CD94/NKG2A on HLA-E can recruit phosphatases such as SHP-1 that counter activation. The sparks represent signals converging on PLCγ and calcium release from the ER. The heart tracks a parallel nuclear response. Granule release can use proteins the NK cell already has. Granules release perforin and granzymes toward the target.','8619016'],
+  NK:['NK cell','Tumour','CD16 recognizes the Fc of target-bound IgG in antibody-dependent cellular cytotoxicity (ADCC). NK cells can also respond directly. NKG2D binds MICA and 2B4 binds CD48. The green receptors change with each target. One IgG arm is enough for a CD16 bridge. A second arm prolongs binding through avidity.','Signals compete','An inhibitory KIR on HLA-C or CD94/NKG2A on HLA-E can recruit phosphatases such as SHP-1 that counter activation. The sparks represent signals converging on PLCγ and calcium release from the ER. The heart tracks a parallel nuclear response. Granule release can use proteins the NK cell already has. Granules release perforin and granzymes toward the target.','8619016'],
   B:['B cell','Soluble antigen','One arm of a B cell receptor (BCR) can grab a soluble antigen. The red, green and blue loops represent CDR1, CDR2 and CDR3 on both heavy (VH) and light (VL) variable domains.','From capture to selection','The B cell takes up bound antigen and can present pieces to helper T cells. In germinal centres, somatic hypermutation introduces random changes in antibody variable genes. Some variants bind worse. Selection with T cell help favours cells with improved binding.','5123673']
  };
  const alt=others[mode];$('tc99').hidden=!!alt;$('extra99').hidden=!alt;
  if(alt){
   const [cell,source,blurb,title,body,pmc]=alt,isB=mode==='B',mac=mode==='MAC'||mode==='NEU';
-  const note=mode==='NK'?'For this puzzle, mix two green contacts, two CD16 bridges, or one of each. The two-input rule is for play. CD16 can activate on its own. This NK cell models a co-activating 2B4 and an inhibitory KIR. CD45 can also support signaling. Pulling receptors apart represents loss of contact.':isB?'The tap sequence compresses many cells and generations into one turn. A tap represents a mutation attempt. The reward represents selection. One grip alone does not guarantee activation.':'Contact counts, spring limits and the escape timer are game rules. Real synapses integrate many signals.';
+  const note=mode==='NK'?'Choose two green contacts, two CD16 bridges, or one of each. Tap SAVE as a contact fades to rescue it once. The two-input rule is for play. CD16 can activate on its own. This NK cell models a co-activating 2B4 and an inhibitory KIR. CD45 can also support signaling. Pulling receptors apart represents loss of contact.':isB?'The tap sequence compresses many cells and generations into one turn. A tap represents a mutation attempt. The reward represents selection. One grip alone does not guarantee activation.':'Contact counts, spring limits and the escape timer are game rules. Real synapses integrate many signals.';
   $('contact98').textContent=blurb;$('key98').setAttribute('aria-label',blurb);
   $('extra99').innerHTML='<h3>'+title+'</h3><p>'+body+'</p><div class="hint98"><p>'+note+'</p></div><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC'+pmc+'/" target="_blank" rel="noopener">'+(isB?'Read about affinity maturation':'Read about this synapse')+' ↗</a></p>';
-  if(mode==='NK')$('extra99').innerHTML+='<p><a href="https://pubmed.ncbi.nlm.nih.gov/16150947/" target="_blank" rel="noopener">NK co-activation ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/12626536/" target="_blank" rel="noopener">CD45 at the synapse ↗</a></p>';
+  if(mode==='NK')$('extra99').innerHTML='<h3>Natural cytotoxicity receptors</h3><p><b>NKp30</b> binds B7-H6. <b>NKp44</b> is shown in an activating context with the reported tumour ligand NKp44L. <b>NKp46</b> can recognize surface calreticulin (ecto-CRT) on stressed cells.</p><p>NKp30 and NKp44 each have one extracellular Ig-like domain. NKp46 has two. The paired heads represent NKG2D or CD94–NKG2A. Stems stretch for play and are not to scale.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5371597/" target="_blank" rel="noopener">NKp receptors ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37020026/" target="_blank" rel="noopener">NKp46 and ecto-CRT ↗</a></p>'+$('extra99').innerHTML+'<p><a href="https://pubmed.ncbi.nlm.nih.gov/16150947/" target="_blank" rel="noopener">NK co-activation ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/12626536/" target="_blank" rel="noopener">CD45 at the synapse ↗</a></p>';
   c.setTransform(2,0,0,2,0,0);pen(c);
   rect(c,0,0,360,202,0,'#fff1d1',null);
   rect(c,0,0,360,32,0,isB?'#85dace':mac?'#a0e885':'#ffa79b',null);
@@ -6785,20 +7240,19 @@ function inspect98(mode){
    tag6(c,237,178,'BCR','#ddc6ff',ink,1);return
   }
   if(mode==='NK'){
-   for(const [i,rec] of ['NKG2D','2B4','CD16','CD16','KIR','NKG2A'].entries()){
-    const x=30+i*60,col=i<2?'#80f6ae':i>3?'#ff9098':'#6de9c3';
-    const ig=i===2||i===3,tip=ig?107:76;
-    if(ig){
-     for(const d of [-14,14]){cord(c,x+d,30,x+d,69,6,yellow);oval(c,x+d,68,8,8,yellow,ink,2)}
-     fcIg(c,x,85,28)
+   for(const [i,rec] of ['NKp30','NKp44','NKp46','CD16','KIR','NKG2A'].entries()){
+    const x=30+i*60,col=i<3?'#80f6ae':i>3?'#ff9098':'#6de9c3';
+    if(i===3){
+     stick102(c,x-14,33,x-14,70,'#f9af39',6);
+     oval(c,x-14,70,8,8,yellow,ink,2);
+     fcIg(c,x,87,28);
+     nkProtein(c,rec,x,107,x,156,1,col)
     }else{
-     cord(c,x,30,x,66,8,col);oval(c,x,66,12,10,col,ink,2)
+     nkLigand(c,nkPairs[rec],x,69,31,1,col);
+     nkProtein(c,rec,x,80,x,156,1.12,col)
     }
-    cord(c,x,tip,x,153,10,col);
-    for(const d of [-11,11])cord(c,x,tip+4,x+d,tip-5,7,col);
-    tag6(c,x,45,['MICA','CD48','Ag ×2','Ag ×2','HLA-C','HLA-E'][i],cream,ink,.83);
-    tag6(c,x,151,rec,col,ink,.85);
-    oval(c,x,130,10,10,col,ink,1.6);text(c,i<4?'+':'−',x,130,17,ink)
+    tag6(c,x,45,i===3?'Ag':nkPairs[rec],cream,ink,.78);
+    tag6(c,x,155,rec,col,ink,.88)
    }
    text(c,'Activation',120,184,13,ink);text(c,'Inhibition',300,184,13,ink);return
   }
@@ -6887,6 +7341,15 @@ function newPreview97(){
  #bar97 .battery i{width:22px;height:22px;font-size:17px}
  #bar97 #powers{margin:0;display:flex}
  #bar97 #powers button{flex:1;padding:5px;min-height:45px}
+ @media(max-width:365px),(max-height:620px){
+  #bar97{padding:3px 5px 5px}
+  #bar97 #burst{min-height:39px;font-size:13px;gap:3px 6px;padding:3px 9px}
+  #bar97 #powers button{min-height:34px;font-size:12px;padding:3px}
+  #bar97 .battery i{width:16px;height:16px;font-size:13px}
+  #bar97 #track{height:6px}
+  #bar97 #track b{height:12px}
+  #bar97 #hand97{scale:.72}
+ }
  #bar97 #hand97{position:absolute;display:block;width:24px;height:24px;background:#ffffffa6;border:3px solid #202743;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 7px #ffac23;top:38%;transform:translate(-50%,-50%)}
  `;
  const panel=document.createElement('div');panel.id='bar97';panel.className='live';panel.hidden=true;
@@ -6900,16 +7363,17 @@ function coachFrame(now){
  lastSample97=now;
  if(!projector97)projector97=newPreview97();
  const length=()=>({avidity:6100,effector:4700,cup:4900,kill:3150,dna:4100,translate:4600,bFind:4500,bPull:3900,bRush:4800,bSelect:3950,burst:5450,eng:4400,sparks:4300,match:4150,sparkNK:4300,caNK:5450}[lesson[move][0]]||3800);
- if(!frozen&&now-stamp>=length()){move=(move+1)%lesson.length;stamp=now;shown=-1}
+ // Allow time to read without changing the simulated bond lifetimes.
+ if(!frozen&&now-stamp>=lesson[move][3]){move=(move+1)%lesson.length;stamp=now;shown=-1}
  const [art,name,words]=lesson[move];
  if(shown!==move){
-  shown=move;$('move96').textContent=(move+1)+' · '+name;$('words96').textContent=words;
+  explainMove(lesson[move][4]);shown=move;$('move96').textContent=(move+1)+' · '+name;$('words96').textContent=words;
   $('dots96').innerHTML=lesson.map((a,i)=>'<i class="'+(i===move?'on':'')+'"></i>').join('');
   $('freeze96').textContent=frozen?'Play':'Pause';
   $('example96').setAttribute('aria-label',name+'. '+words);
   projector97.prepare(stopID,bonus95,art,synDC?.code??2,fitted)
  }
- const v=still97?({burst:.59,caNK:.59,sparkNK:.32,dna:.46,translate:.42,bFind:.265,bPull:.48,bRush:.42,bSelect:.2,kill:.59,eng:.69,link:.69,cup:.6}[art]??.55):clamp((now-stamp)/length(),0,1);
+ const v=still97?({burst:.59,caNK:.59,sparkNK:.32,dna:.46,translate:.42,saveNK:.425,bFind:.265,bPull:.48,bRush:.42,bSelect:.2,kill:.59,eng:.69,link:.69,cup:.6}[art]??.55) :clamp((now-stamp)/lesson[move][3],0,1);
  projector97.render(example,v,length())
 }
 
@@ -6948,8 +7412,9 @@ function stage97(id,bonus,art,code,kit=[0,0,0]){
     if(!['activate','opsonise'].includes(art)){
      const idx=art==='fab'?1:0;
      linkAction99(m,idx,0);
-     if(art!=='fab')linkAction99(m,idx,1);
-     if(!['fab','connect'].includes(art))linkAction99(m,idx,-1)
+     if(!['fab','connect','saveNK'].includes(art))linkAction99(m,idx,1);
+     if(art!=='connect')linkAction99(m,idx,-1);
+     if(art==='saveNK')m.fabs[0][0]=1.45
     }
     if(['nudgeNK','sparkNK','caNK','kill'].includes(art)){
      s.bonds[2]=s.bonds[3]=false;s.off[2]=s.off[3]=6;
@@ -7102,6 +7567,10 @@ function mini97(d,v,dt){
     if(u>=.43)once97(i,()=>nkAct(m,i))
    }
    nkTick(m,dt)
+  }else if(art==='saveNK'){
+   if(!m.nks.saved[4])m.fabs[0][0]=Math.max(.12,1.45-v*2.5);
+   const q=nkWarnings(m)[0];
+   if(q)tap97(q,v,.46,()=>nkSave(m,4))
   }else if(art==='nudgeNK'){
    const f=foes[0];tap97({x:f.x,y:foeY(f)},v,.37,()=>bop(f));nkTick(m,dt)
   }else if(art==='sparkNK'){
@@ -7185,23 +7654,29 @@ function contact97(d,v,dt){
  const {art,l,i,a}=d;
  const destination={x:l.x,y:l.y};
  if(art==='avidity'||art==='effector'){
-  const cd=art==='effector',q=cards[l.piece],arm=q.arms.find(h=>!h.root&&h.cd===cd);
+  const cd=art==='effector',q=d.boundCard??=cards[l.piece];
+  const arm=cd?q.arms.find(h=>!h.root&&h.cd):q.arms[1];
   const target=cd?receptors[2]:lanes[i-1];
   if(cd){receptors[2].u=l.u+1.55;once97('gold',()=>fasten(q.arms[1],lanes[i-1]))}
-  layout();l.age=2;l.snap=.12;
-  const walk=(a,b,key)=>{
-   if(v>=b){once97(key,()=>{press=null;fasten(arm,target)})}
+  layout();
+  const walk=(head,node,a,b,key)=>{
+   if(v>=b){once97(key,()=>{press=null;fasten(head,node)})}
    else if(v>a-.05){
-    const p=drag97(armPoint(arm),destination101(arm,target),v,a,b);
-    press={arm,...p}
+    const p=drag97(armPoint(head),destination101(head,node),v,a,b);
+    press={arm:head,...p}
    }
   };
-  walk(.08,cd?.49:.32,'first');
+  walk(arm,target,.08,cd?.49:.32,'first');
   if(!cd){
-   if(v>.32&&v<.54)arm.hp=arm.life*(1-ramp(v,.32,.54));
-   if(v>=.54){once97('slip',()=>dropArm(arm));walk(.69,.91,'again')}
+   if(v<.54)l.hp=l.life*(1-ramp(v,.32,.54));
+   else{
+    once97('slip',()=>{losePrimary(l);a.u=target.u;layout()});
+    walk(q.arms[0],l,.69,.91,'again')
+   }
   }
-  l.hp=l.life*(1-.56*v);
+  const owner=lanes[q.lane];
+  owner.age=2;owner.snap=.12;
+  if(cd||v>=.54)owner.hp=owner.life*(1-.36*v);
  }else if(art==='join'){
   const card=cards[1];
   if(v<.69){
@@ -7278,8 +7753,8 @@ function contact97(d,v,dt){
  if(art==='burst'&&v>.62)put($('call'),'Excellent!');
  scene(dt);
  if(art==='avidity'||art==='effector'){
-  const cd=art==='effector',bound=(cd?socketsOf(l):targetsOf(l)).length>1;
-  const msg=cd?(bound?'2 gold + 2 CD3':'Drag peach to CD3'):v<.32?'Drag ↑ to gold':v<.54?'Two contacts':v<.91?'One still holds!':'Rebound!';
+  const cd=art==='effector',bound=(cd?socketsOf(l):targetsOf(lanes[d.boundCard.lane])).length>1;
+  const msg=cd?(bound?'2 gold + 2 CD3':'Drag peach to CD3'):v<.32?'Drag ↑ to gold':v<.54?'Two contacts':v<.91?'Arm 2 holds!':'Rebound!';
   tag6(ctx,W/2,42,msg,bound?'#85ffd4':'#fff7d2',ink,1.36)
  }
 }
@@ -7304,7 +7779,7 @@ function render97(c,v,length){
  if(mini)mini97(d,v,dt);else contact97(d,v,dt);
  const bottom=d.art==='dna'||d.art==='translate';
  const ratio=c.canvas.clientHeight/(c.canvas.clientWidth||1)||.9;
- const height=mini?H:Math.min(H,W*ratio);
+ const height=Math.min(H,W*ratio);
  const top=bottom||d.deck?H-height:d.power?Math.max(0,H*.56-height):0;
  const desired=Math.round(940*height/W);
  if(c.canvas.height!==desired)c.canvas.height=desired;
@@ -7424,6 +7899,10 @@ function restoreRound(){
    recalls,lost,uptake,nextUptake,erk,ap1,transcription,pol,gene,cards,started,calcium,lat,primed,subtime
   }=s);
   Object.assign(pulse,s.pulse);sheet.set(s.sheet);rates.set(s.rates);
+  if(mini?.nks){
+   mini.nks.saved??=Array(6).fill(false);
+   mini.lifetimes??=mini.fabs.map(pair=>pair.map(v=>Math.max(v,nkSingle(mini))))
+  }
   // Older checkpoints reserved channel 6 for a stationary CD45.
   if(mini?.nks?.lower.length===7){
    const nk=mini.nks;
