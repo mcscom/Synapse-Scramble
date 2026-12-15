@@ -830,6 +830,32 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 .live.nk103 #kit span.save{background:#ff9b99}
 .live.nk103 #kit span:not(.save):not(.bound){background:#f2effc}
 .live.nk103 #cue{overflow-wrap:anywhere}
+/* Keep touch targets out of the system Back gesture area. */
+html:has(body.live),body.live{overscroll-behavior:none}
+@media(any-pointer:coarse){
+ body.live main{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+ body.live #board{-webkit-touch-callout:none}
+}
+.live .meter,.live .read{min-width:0}
+.live #actName{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live #charge,.live .score{flex:none;white-space:nowrap}
+@media(max-width:490px),(orientation:landscape) and (max-width:720px){
+ .live #playing #mix{display:none}
+ .live .hud,.live #playing .actions{gap:4px}
+ .live .score svg{display:block;width:14px}
+ .live .score{gap:2px}
+}
+@media(max-width:360px){
+ .live .score:first-child svg{display:none}
+ .live #pathway{gap:6px;padding-inline:3px}
+ .live #pathway div{font-size:9px;white-space:nowrap}
+}
+@media(max-width:388px){
+ .live #actName{display:none}
+ .live .read{justify-content:center}
+ .live #playing button{width:32px}
+ .live .score{font-size:13px}
+}
 </style></head><body>
 <dialog id="coach96" aria-labelledby="name96">
 <div><div class="top96" id="stage96"></div><h2 id="name96"></h2>
@@ -878,7 +904,7 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 <button id="jump" hidden>Skip intro ›</button></dialog>
 <main>
 <header>
-<div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Immune Isles &nbsp; / &nbsp; v0.99.6</div><h1>Synapse <em>Scramble</em></h1></div></div>
+<div class="brand"><canvas id="llama" width="170" height="180" aria-hidden="true"></canvas><div><div class="eyebrow">Immune Isles &nbsp; / &nbsp; v0.99.8</div><h1>Synapse <em>Scramble</em></h1></div></div>
 <div class="tools"><button id="music" class="icon" aria-label="Music volume and test" title="Music volume and test">♫</button><button id="sound" title="Sound effects" aria-label="Toggle sound effects" class="icon"></button><button id="help" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3"/></svg><span>How to play</span></button></div>
 </header>
 <section id="atlas" aria-label="Immune Isles world map">
@@ -896,7 +922,7 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 <section class="box" id="arcade" aria-label="Synapse arena">
 <div class="hud"><div class="score" aria-label="Time left"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9" fill="#fff9e8"/><path d="M12 7v6l4 2M9 2h6M18 7l3-3" fill="none" stroke="#f7856d" stroke-width="2.7" stroke-linecap="round"/></svg><span id="timer">0:30</span></div>
 <div class="meter"><div class="read"><span id="actName">T cell activation</span><span id="charge">0%</span></div><div class="bar"><div id="fill"></div></div></div>
-<div class="score" aria-label="Points"><svg viewBox="0 0 26 26"><path d="M13 1l4 8 8 1-6 6 2 9-8-4-8 4 2-9-6-6 8-1z" fill="#ffce49"/></svg><span id="points">0</span></div><div id="playing" hidden><div class="actions"><button id="demo96" title="How to play (H)">How to</button><button id="mix" title="Music and volume" aria-label="Music and volume">♫</button><button class="small" id="pause" aria-label="Pause" title="Pause"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="1" rx="1" width="4" height="14"/><rect x="10" y="1" rx="1" width="4" height="14"/></svg></button><button class="small" id="redo">↻　Restart</button></div></div>
+<div class="score" aria-label="Points"><svg viewBox="0 0 26 26"><path d="M13 1l4 8 8 1-6 6 2 9-8-4-8 4 2-9-6-6 8-1z" fill="#ffce49"/></svg><span id="points">0</span></div><div id="playing" hidden><div class="actions"><button id="demo96" title="How to play (H)">How to</button><button id="mix" title="Music and volume" aria-label="Music and volume">♫</button><button id="fullScreen" hidden aria-label="Enter fullscreen"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg></button><button class="small" id="pause" aria-label="Pause" title="Pause"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="1" rx="1" width="4" height="14"/><rect x="10" y="1" rx="1" width="4" height="14"/></svg></button><button class="small" id="redo">↻　Restart</button></div></div>
 </div>
 <div class="arena"><canvas id="board" tabindex="0" aria-label="Drag a floating pair to gold or CD3, then pull it across. Drag CARs directly to gold. For an engager, press a number first to attach. Hold that number, then release on green. Tap a blue spark or press F. Fire calcium with B. Tap CD45 or press Space to nudge CD45. Swipe grey blockers or press X. Tap pink return arrows or press R."></canvas><div id="message" role="status" hidden></div></div>
 <div id="pathway" hidden aria-label="Intracellular signalling">
@@ -926,7 +952,7 @@ body:not(.live) h1{font-size:clamp(28px,3.6vw,43px)}
 <div id="tactic" hidden></div>
 <details id="science"><summary>Inside the synapse</summary><div id="notes"></div></details>
 </aside></div>
-<div class="under"><span id="best"></span><span>v0.99.6 · Playtest</span></div>
+<div class="under"><span id="best"></span><span>v0.99.8 · Playtest</span></div>
 </main>
 <dialog id="stage" aria-labelledby="filmName"><div id="filmName"></div>
 <canvas id="film" width="960" height="880" aria-label="Immune cell celebration"></canvas>
@@ -1196,7 +1222,7 @@ function refreshBench(focus){
  drawRig(performance.now())
 }
 function openBench(){
- if(!hasBench()||rack.open||!access(stopID))return;
+ if(!useBench()||rack.open||!access(stopID))return;
  socket=0;press=null;paused=true;
  const k=trip()[1];
  draft=[...(practice&&practiceKit[k]||wallet[k])];
@@ -1215,7 +1241,7 @@ rack.oncancel=e=>{e.preventDefault();leaveBench()};
 $('undoBuild').onclick=()=>{draft=[0,0,0];refreshBench()};
 $('launchRig').onclick=()=>{
  const k=trip()[1],cost=needs(draft,1);
- if(!hasBench()||!rack.open||car&&draft[0]===3||needs(draft,2)>4||cost>wallet.credit||sideTrip())return;
+ if(!useBench()||!rack.open||car&&draft[0]===3||needs(draft,2)>4||cost>wallet.credit||sideTrip())return;
  if(practice)practiceKit[k]=[...draft];
  else{
   wallet.credit-=cost;
@@ -2064,7 +2090,8 @@ function resize(){
  board.width=Math.round(width*dpr);board.height=Math.round(height*dpr);
  ctx.setTransform(board.width/W,0,0,board.height/H,0,0);pen(ctx);
  for(let f of foes)f.x*=W/old;
- layout()
+ layout();
+ if(live()&&paused)paintPaused()
 }
 // Dimensionless sheet distance, sampled along a continuous six-unit membrane.
 // Equal displacement of each membrane keeps the local midplane fixed.
@@ -2097,7 +2124,7 @@ function position(f){return f.x*6/W}
 function addCD(u){
  foes.push({x:(W||1)*u/6,v:random(-.22,.22),cool:0,hit:0,age:0,contact:0,dir:u>3?-1:1})
 }
-function mechanics(dt,demo){
+function mechanics(dt,demo,nkContacts){
  // CD45 diffuses laterally. Entry costs more as the available space narrows.
  const crowd=1.105;
  for(const f of foes){
@@ -2122,7 +2149,9 @@ function mechanics(dt,demo){
   const motion=level&&!demo&&!shield?.083*Math.sin(u*1.7+t*1.5):0;
   let rate=1.7*(1+motion-g)+12*tension-1.5*bending;
   for(const f of foes)rate+=14*Math.max(0,crowd-g)*gauss(position(f)-u,.235);
-  for(let i=0;i<lanes.length;i++){
+  if(nkContacts){
+   for(const x of nkContacts)rate+=12*(.78-g)*gauss(u-x,.36)
+  }else for(let i=0;i<lanes.length;i++){
    const l=lanes[i],d=u-(l.u+receptors[l.rec].u)*.5;
    if(demo&&phase==='lobby'?i!==1&&i!==4:!l.hp)continue;
    const preferred=demo?.766:ideal(l);
@@ -2138,6 +2167,7 @@ function mechanics(dt,demo){
   rates[j]=rate
  }
  for(let j=0;j<=N;j++)sheet[j]=clamp(sheet[j]+rates[j]*dt,.675,1.165);
+ if(nkContacts)return;
  if(stopID>=8&&!demo)checkContact(dt);
  keepWithinSpan()
 }
@@ -2185,10 +2215,10 @@ function relay(dt){
  const co=boost?1.66:1;
  charge=clamp(charge+dt*(gain*calcium*co-.18*(1-calcium)),0,100)
 }
-function advanceSynapse(dt,demo=false){
+function advanceSynapse(dt,demo=false,nkContacts=null){
  subtime+=dt;
  while(subtime>=1/120){
-  mechanics(1/120,demo);if(!demo)relay(1/120);
+  mechanics(1/120,demo,nkContacts);if(!demo&&!nkContacts)relay(1/120);
   subtime-=1/120
  }
 }
@@ -2204,7 +2234,7 @@ function clearPulse(){
 }
 // Extra time on crowded boards to account for the additional attachment gesture.
 function roundTime(){
- const grace=directBinding()?[0,0,0,0,0,0,2,2,4,4]:[0,0,0,0,4,4,7,7,11,11];
+ const grace=directBinding()?[0,0,0,0,0,0,2,2,4,4]:[0,4,0,3,4,6,7,8,11,12];
  return levels[level][2]+grace[level]
 }
 function reset(){
@@ -2299,6 +2329,7 @@ const countWins=()=>save.stars.filter(Boolean).length;
 const routes=i=>i%4===0?[i+1,i+2]:i%4===1?[i+2]:i===19?[]:[i+1];
 const parents=i=>trips.map((_,j)=>j).filter(j=>routes(j).includes(i));
 const hasBench=()=>!!save.stars[3];
+const useBench=()=>stopID>=4&&hasBench()&&!sideTrip()&&!bonus95;
 const unlocked=i=>i===0||parents(i).some(j=>save.stars[j]);
 const access=i=>practice||unlocked(i);
 // The cap is the distance between the two illustrated binding heads.
@@ -2308,8 +2339,13 @@ function springSpec(){
  const n=Math.max(0,j);
  return {name:['Long','Flex','Medium','Short','Mini'][n],turns:8-n,slack:[70,52,37,25,14][n],color:['#29dac5','#59c6ff','#ffd34f','#ff935d','#ff737c'][n]}
 }
+// Extra tolerance tapers off as the springs get shorter.
+function engagerAssist(){
+ if(directBinding()||trip()[1]!=='ENG')return 0;
+ return level===1?1:level===3?.65:level===5?.4:.2
+}
 function maxSpan(){
- return Math.max(36*S,H*.374*.675-100*S+springSpec().slack*S)*(fitted[1]===1?1.2:1)
+ return Math.max(36*S,H*.374*.675-100*S+springSpec().slack*S)*(1+.10*engagerAssist())*(fitted[1]===1?1.2:1)
 }
 function geometry(l,a){
  const x=l.u*W/6,b=baseX(a),y=edge(x,true)+(61+(2-l.visual)*17)*S,end=edge(b,false)-39*S;
@@ -2438,14 +2474,14 @@ function mapCard(){
  const btn=$('depart');
  btn.disabled=!access(stopID);
  btn.textContent=btn.disabled?'Clear '+parents(stopID).map(j=>j+1).join(' or ')+' to open':(practice?'Practice':done?'Replay':'Play')+' stage '+(stopID+1)+'  ▶';
- if(hasBench()&&!btn.disabled&&!sideTrip())btn.textContent='Build '+(kind==='CAR'?'CAR':'engager')+'  ·  '+(practice?'Free Play':wallet.credit+' cr')+'  ▶';
+ if(useBench()&&!btn.disabled)btn.textContent='Build '+(kind==='CAR'?'CAR':'engager')+'  ·  '+(practice?'Free Play':wallet.credit+' cr')+'  ▶';
  $('neutro102').hidden=stopID!==2||!access(stopID);
  $('neutro102').textContent='✦ Neutrophil patrol'+(save.bonusBest.neutro?' · Best '+save.bonusBest.neutro:'');
  const extra=$('bonus95');
  extra.hidden=!classic95[stopID]||!access(stopID);
  if(!extra.hidden)extra.textContent='✦ Bonus · '+classic95[stopID]+(save.bonusBest[stopID]?' · Best '+save.bonusBest[stopID]:'');
  $('record').textContent=practice?'Free Play · Stars and scores stay unchanged.':done?'★'.repeat(done)+'☆'.repeat(3-done)+'   ·   Best score '+save.scores[stopID]:!unlocked(stopID)?'Try any stage in Free Play.':'Choose either path at a fork.';
- if(!hasBench()&&access(stopID)&&!save.stars[stopID])$('record').textContent='Clear Stage 4 in Campaign to unlock loadouts.';
+ if(!hasBench()&&access(stopID)&&!save.stars[stopID])$('record').textContent='Clear Stage 4 in Campaign to unlock loadouts from Island 2 onward.';
  if(hasBench()&&!practice&&sideTrip())$('record').textContent+=' · '+wallet.credit+' cr';
  $('mode').setAttribute('aria-pressed',practice);
  $('mode').textContent=practice?'Back to campaign':'Free Play';
@@ -2708,16 +2744,19 @@ function dcKey(k){
  if(m.mode==='digest'){if(k===' ')dcAct(m,0);return}
  if(/^[1-4]$/.test(k)&&Number(k)<=(m.mode==='catch'?3:m.n))dcAct(m,Number(k)-1)
 }
+function dcLabels(){
+ $('actName').textContent='T cell';$('part').textContent='TCRs';
+ $('boost').firstChild.nodeValue='B7 + CD28 ';
+ $('tactic').innerHTML='<b>Prime your T cell</b><br>Pull blue TCRs onto the displayed peptides. Connect neighbours, catch two bolts and fire on gold. Use B7 + CD28 to boost the burst.';
+ board.setAttribute('aria-label','Pull TCRs to the matching peptide on MHC. Catch two sparks and trigger a calcium burst.');
+}
 function dcPhase(m){
  const points=score,miss=m.miss;
  synDC={code:m.code,miss};
  mini=null;car=false;level=[2,3,5,7][stopID-16];
  document.body.classList.remove('special');$('specialTip').hidden=true;
  reset();score=points;left=dcTime();updateUI();resize();
- $('actName').textContent='T cell';$('part').textContent='TCRs';
- $('boost').firstChild.nodeValue='B7 + CD28 ';
- $('tactic').innerHTML='<b>Prime your T cell</b><br>Pull blue TCRs onto the displayed peptides. Connect neighbours, catch two bolts and fire on gold. Use B7 + CD28 to boost the burst.';
- board.setAttribute('aria-label','Pull TCRs to the matching peptide on MHC. Catch two sparks and trigger a calcium burst.');
+ dcLabels();
  board.focus({preventScroll:true});last=performance.now();startMusic();
  say('Pull blue TCRs to peptide–MHC!',2.2);
  [392,523,659,784].forEach((f,i)=>beep(f,.23,1.11,i*.084))
@@ -3084,65 +3123,65 @@ function nkView(active){
  }
  resize()
 }
-// Reuse the T-cell glide in six membrane units. IDs stay stable for timers,
-// keys and sparks, while the encounter order changes with each new target.
+// Stable IDs keep each ligand paired with the right NK receptor. CD45
+// moves independently, using the same sheet and particle solver as T cells.
 function nkMotion(m){
- const orders=m.hard?[[0,1,4,6,5,2,3],[2,1,4,6,5,0,3],[1,3,4,6,5,2,0]]:[[0,1,4,6,5,2,3],[1,0,4,6,5,3,2]];
- const order=orders[m.got%orders.length],home=[];
- order.forEach((i,j)=>home[i]=[.48,1.35,2.2,3,3.8,4.65,5.52][j]);
- const row=()=>home.map((u,i)=>({u,v:random(-.43,.43),phase:random(0,tau)}));
- return {order,home,upper:row(),lower:row(),swim:0}
+ const orders=m.hard?[[0,1,4,5,2,3],[2,1,4,5,0,3],[1,3,4,5,2,0]]:[[0,1,4,5,2,3],[1,0,4,5,3,2]];
+ const order=orders[m.got%orders.length];
+ const row=()=>Array.from({length:6},(_,i)=>({u:.5+order.indexOf(i),v:random(-.43,.43)}));
+ return {order,upper:row(),lower:row(),swim:0}
 }
 function nkX(i,upper=false){
  const s=mini.nks;
  return (upper?s.upper:s.lower)[i].u*W/6
 }
 function nkGlide(m,dt){
- const s=m.nks;
  if(reduced.matches||dt<=0)return;
- const {upper,lower,home,order}=s;
+ const s=m.nks,{upper,lower,order}=s;
  s.swim+=dt*(m.hard?1.36:1);
  const held=m.held,focus=held?(held.action==='rec'?held.i:held.i+4):-1;
- const engaged=i=>i<4?s.bonds[i]:i===6?!!s.away:m.sites[i-4]===2;
- // Coupled partners track each other. A held handle slows both sides so
- // a touch target cannot dart away during a short drag.
- for(const row of [upper,lower]){
-  const top=row===upper;
-  for(const i of order){
-   const p=row[i],paired=engaged(i),other=top?lower[i]:upper[i];
-   const slow=focus===i||(!top&&pulse.spark?.i===i);
-   const speed=(m.hard?.98:.74)*(paired?.46:1);
-   const flow=.19*Math.sin(s.swim*1.86+(top?0:1.65))+.19*Math.sin(p.phase+s.swim*2.24);
-   const pull=(home[i]+flow-p.u)*6+(paired?(other.u-p.u)*12:0);
-   if(slow){p.v*=.67;continue}
-   glide(p,dt,speed,pull);
-   const limit=i===6?.34:.56;
-   p.u=clamp(p.u,home[i]-limit,home[i]+limit)
+ for(const i of order){
+  const a=upper[i],b=lower[i],on=i<4?s.bonds[i]:m.sites[i-4]===2;
+  if(focus===i||pulse.spark?.i===i){a.v*=.7;b.v*=.7;continue}
+  const d=b.u-a.u;
+  glide(a,dt,on?.33:m.hard?.8:.56,on?0:2*d);
+  if(on){b.u+=(a.u-b.u)*Math.min(1,dt*9);b.v=a.v}
+  else{
+   let repel=0;
+   for(const f of foes){const dx=b.u-position(f);repel+=Math.sign(dx)*gauss(dx,.34)*2.45}
+   glide(b,dt,.79,repel-4*d)
   }
  }
- // CD45 (or the temporary adhesion contact) spans the gap. Reserve a
- // single moving corridor on both membranes and keep controls in bounds.
- const scale=Math.min(1,500*S/W),span=[0,.72*scale,.77*scale,.71*scale];
- const centre=(lower[6].u+upper[6].u)*.5;
+ // Collide neighbours without returning them to fixed slots.
  for(const row of [upper,lower]){
-  row[6].u=centre;
-  for(const sign of [-1,1]){
-   let prev=centre;
-   for(let j=1;j<=3;j++){
-    const p=row[order[3+sign*j]];
-    const margin=.408+span.slice(j+1).reduce((a,b)=>a+b,0);
-    const next=sign<0?clamp(p.u,margin,prev-span[j]):clamp(p.u,prev+span[j],6-margin);
-    if(Math.abs(next-p.u)>.0001)p.v*=-.46;
-    prev=p.u=next
-   }
+  for(let k=0;k<5;k++)for(let j=1;j<6;j++){
+   const a=row[order[j-1]],b=row[order[j]];
+   const spacing=[0,.75,.89,1.06,.89,.75][j]*Math.min(1,500*S/W);
+   if(b.u-a.u>=spacing)continue;
+   const push=(spacing-b.u+a.u)*.5;
+   a.u=Math.max(.41,a.u-push);b.u=Math.min(5.59,b.u+push);
+   if(a.v>b.v)[a.v,b.v]=[b.v*.8,a.v*.8]
   }
+  for(const i of order)row[i].u=clamp(row[i].u,.41,5.59)
  }
+}
+function nkPressure(m,sources){
+ // As for the T cell, CD45 only interferes near a signalling receptor.
+ let pressure=0;
+ for(const f of foes){
+  f.contact=0;
+  for(const i of sources)f.contact+=gauss(m.nks.lower[i].u-position(f),.39);
+  if(f.contact>.55&&!f.cool)f.hit=.16;
+  pressure+=f.contact
+ }
+ return Math.min(1.12,pressure*.94)
 }
 function startNK(m){
  const first=!m.nks;
  Object.assign(m,{mode:'nk',clock:0,held:null,toastTime:0,strain:0,burst:false,dock:.5,sites:[0,0],fabs:[[0,0],[0,0]],paired:[false,false]});
- m.nks={...nkMotion(m),bonds:[false,false,!!m.hard||m.got%2===0,!!m.hard||m.got%2===1],off:[0,0,0,0],away:0,charge:0,shift:0};
- charge=lat=0;sheet.fill(1);bits=[];words=[];
+ m.nks={...nkMotion(m),bonds:[false,false,!!m.hard||m.got%2===0,!!m.hard||m.got%2===1],off:[0,0,0,0],charge:0,pressure:0};
+ charge=lat=subtime=0;sheet.fill(1);bits=[];words=[];
+ foes=[];addCD(1.99);addCD(4.01);if(m.hard)addCD(.31);
  Object.assign(pulse,{spark:null,stored:0,star:-1,delay:.2,lastLane:-1,signals:[],waves:[],echo:0,burstAt:-10});
  if(first)nkView(true);
  layout();nkHUD(m);
@@ -3158,8 +3197,8 @@ function nkIgGeo(m){
  const floats=nodes.filter(a=>!a.state).map(a=>{
   const u=s.swim*2.36+a.i*3.5,mid=(a.floor+a.roof)*.5;
   const dx=reduced.matches?0:Math.sin(u)*Math.min(18*z,.032*W);
-  const side=a.i?1:-1,adj=s.order[a.i?5:1],limit=(nkX(adj)+nkX(adj,true))*.5;
-  const x=side*clamp(side*((a.x+a.rx)*.5+dx),side*nkX(6)+47*z,side*limit-37*z);
+  const side=a.i?1:-1,adj=s.order[a.i?4:1],limit=(nkX(adj)+nkX(adj,true))*.5;
+  const x=side*clamp(side*((a.x+a.rx)*.5+dx),side*(nkX(4)+nkX(5)+nkX(4,true)+nkX(5,true))*.25+29*z,side*limit-37*z);
   return {i:a.i,x,y:mid+(reduced.matches?0:Math.sin(u*1.24)*(a.floor-a.roof)*.123)}
  });
  return {z,nodes,floats}
@@ -3171,9 +3210,7 @@ function nkGeo(m){
   return {i,x,rx,roof,floor,y:roof+26*z,base:floor-35*z,up:i<2,on,
    ligand:['MICA','CD48','HLA-C','HLA-E'][i],rec:['NKG2D','2B4','KIR','NKG2A'][i]}
  });
- const x=nkX(6);
- const phosph={x,y:edge(x,false)-49*z,v:s.away?-1:1,cool:0,hit:0};
- return {z,lanes,phosph,roof:topY,floor:botY}
+ return {z,lanes,roof:topY,floor:botY}
 }
 function nkSources(m){
  return [...m.nks.bonds.slice(0,2),...m.sites.map(v=>v===2)].flatMap((a,i)=>a?[i<2?i:i+2]:[])
@@ -3181,7 +3218,7 @@ function nkSources(m){
 function nkBalance(m){
  const s=m.nks,fc=count99(m),co=+s.bonds[0]+s.bonds[1],pos=fc+co,neg=+s.bonds[2]+s.bonds[3];
  const paired=m.sites.filter((v,i)=>v===2&&avid102(m,i)).length;
- const net=pos+.20*paired-1.6*neg-(s.away>0?0:1.12);
+ const net=pos+.20*paired-1.6*neg-s.pressure;
  return {pos,co,fc,neg,net,go:pos>=2&&net>=1.35}
 }
 function nkAct(m,i){
@@ -3193,9 +3230,7 @@ function nkAct(m,i){
   if(a.on===a.up)return;
   s.bonds[i]=a.up;s.off[i]=a.up?(m.hard?7:12):(m.hard?5.8:10);
   puff(a.x,a.y,a.up?mint:'#ff8579',12);beep(a.up?550:350,.16,1.4)
- }else if(i===4&&!s.away){
-  s.away=m.hard?4.6:7;beep(208,.18,1.9);puff(g.phosph.x,g.phosph.y,'#eddaff',10)
- }
+ }else if(i===4)bop(topThreat())
 }
 function nkCue(m){
  const s=m.nks,{pos,neg,go}=nkBalance(m);
@@ -3210,7 +3245,7 @@ function nkCue(m){
  if(m.sites.includes(1))return 'Pull the teal Fc ↓ to CD16';
  if(pos<2)return pos?'Add green ↑ or another IgG':'Green ↑ or bind IgG to gold';
  if(!go&&neg)return neg===2?'Pull both red contacts ↓':s.bonds[2]?'Pull KIR ↓ off HLA-C':'Pull NKG2A ↓ off HLA-E';
- if(!go)return 'Tap purple CD45';
+ if(!go)return 'Nudge CD45 away from active pairs';
  if(m.sites.some((v,i)=>v===2&&!avid102(m,i)))return 'Free tip ↑ for a stronger grip';
  return 'Signal building…'
 }
@@ -3235,31 +3270,29 @@ function nkTick(m,dt){
  if(m.mode==='nk'){
   contest99(m,dt);
   nkGlide(m,dt);
-  s.away=Math.max(0,s.away-dt);
-  s.shift=reduced.matches?Number(s.away>0):clamp(s.shift+dt*(s.away?4:-4),0,1);
+  chainTime-=dt;
   s.off.forEach((v,i)=>{
    if(v>0&&(s.off[i]=Math.max(0,v-dt))===0){
     s.bonds[i]=i>=2;
     if(i>=2){beep(230,.14,.75);fcHint((i===2?'KIR':'NKG2A')+' reconnected!')}
    }
   });
-  const {go,net}=nkBalance(m),sources=nkSources(m);
+  const sources=nkSources(m);
+  const contacts=[...sources,...[2,3].filter(i=>s.bonds[i])].map(i=>(s.lower[i].u+s.upper[i].u)*.5);
+  advanceSynapse(dt,false,contacts);
+  s.pressure=nkPressure(m,sources);
+  const {go,net}=nkBalance(m);
   s.charge=clamp(s.charge+dt*(go?(.31+.13*(net-1.35))*(frenzy?1.35:1):-.26),0,1);
   charge=s.charge*100;
   if(pulse.spark&&(!sources.includes(pulse.spark.i)||(!go&&s.charge<.21))){pulse.spark=null;pulse.delay=.22}
   pulseTick(dt,go&&s.charge>=(pulse.stored?.90:.38)?sources:[]);
   lat+=dt*2*((go?s.charge:.06)-lat);
-  // Draw the sheets together locally at each bound pair.
-  const contacts=[...sources,...[2,3].filter(i=>s.bonds[i])].map(i=>(nkX(i)+nkX(i,true))/(2*W));
-  for(let j=0;j<=N;j++){
-   const u=j/N,depth=contacts.reduce((d,x)=>Math.max(d,gauss(x-u,.078)),0);
-   const push=s.away?0:gauss(nkX(6)/W-u,.064);
-   const ripple=reduced.matches?0:.024*Math.sin(s.swim*2+u*14)+.018*Math.sin(u*23-s.swim*2.7);
-   sheet[j]+=Math.min(1,dt*5.4)*(1-.16*depth+.076*push+ripple-sheet[j])
-  }
  }else{
   pulse.echo=Math.max(0,pulse.echo-.85*dt);
-  if(m.mode==='wave'&&m.clock>1.72)close99(m)
+  if(m.mode==='wave'){
+   advanceSynapse(dt,false,nkSources(m).map(i=>s.lower[i].u));
+   if(m.clock>1.72)close99(m)
+  }
  }
  downstream(dt)
 }
@@ -3274,26 +3307,31 @@ function nkDown(e,p,h){
   if(a.state)a.arms.forEach((pt,j)=>{if(!m.fabs[a.i][j])handles.push(pt)})
  }
  const igDist=Math.min(...handles.map(q=>fcDist(q,p)));
- const cdDist=s.away||s.shift>.05?Infinity:Math.abs(p.x-g.phosph.x);
+ const distance=f=>Math.hypot(p.x-f.x,p.y-foeY(f));
+ const cd=nearest(foes.filter(f=>!f.cool),distance);
+ if(cd&&distance(cd)<Math.max(23*S,17*p.pixel))h.tapFoe=cd;
+ const cdDist=cd?distance(cd):Infinity;
  let best=null,dist=Infinity;
  for(const a of g.lanes){
   const f=clamp((p.y-a.y)/(a.base-a.y),0,1);
   const d=Math.abs(p.x-(a.x+(a.rx-a.x)*f));
   if(d<dist){best=a;dist=d}
  }
- if(igDist<Math.min(dist,cdDist,Math.max(31*ig.z,23*p.pixel)))return hold99(e,p,h);
- if(cdDist<Math.min(dist,rad)&&p.y>=g.roof-6*S&&p.y<=g.floor+29*S)return nkAct(m,4);
+ if(igDist<Math.min(dist,Math.max(31*ig.z,23*p.pixel)))return hold99(e,p,h);
+ if(cdDist<Math.min(dist,rad)&&(!best||best.on===best.up||dist>=rad))return bop(cd);
  if(best&&dist<rad&&p.y>best.roof-25*S&&p.y<best.floor+34*S){
+  if(best.on===best.up&&h.tapFoe)return bop(h.tapFoe);
   if(best.on!==best.up){
    h.action='rec';h.i=best.i;m.held=h;board.setPointerCapture(e.pointerId)
   }
   return
  }
+ if(h.tapFoe)return bop(h.tapFoe);
  if(igDist<rad*1.6)return hold99(e,p,h)
 }
 function dropNK(m,h,p){
  const a=nkGeo(m).lanes[h.i],dy=(p.y-h.oy)*(a.up?-1:1);
- if(dy>H*.064||fcDist(h,p)<11)nkAct(m,a.i);
+ if(dy>H*.064||Math.hypot(p.x-h.ox,p.y-h.oy)<11*p.pixel)nkAct(m,a.i);
  else fcHint(a.up?'Pull green up ↑':'Pull red down ↓')
 }
 function nkKey(m,k){
@@ -3303,25 +3341,12 @@ function nkKey(m,k){
  const i=['1','2','3','4',' '].indexOf(k);if(i>=0)nkAct(m,i)
 }
 function nkPaint(c,m,dt){
- const s=m.nks,{z,lanes,phosph}=nkGeo(m),fire=m.mode==='fire',wave=m.mode==='wave',v=m.clock;
+ const s=m.nks,{z,lanes}=nkGeo(m),fire=m.mode==='fire',wave=m.mode==='wave',v=m.clock;
  const L=Math.min(W/492,Math.max(S,.98),1.16);
  const line=(x,y,X,Y,col,w)=>stick102(c,x,y,X,Y,col,w*z);
  synapseBG(c,false,dt);
- if(!wave&&!fire){
-  c.save();c.globalAlpha=1-s.shift;
-  if(s.shift>0&&!reduced.matches)c.translate(-W*.5*s.shift,0);
-  drawCD(phosph);cdFace(phosph);c.restore();
-  
- }
- if(s.shift>.4&&!fire&&!wave){
-  const x=nkX(6),y=edge(x,true),b=edge(x,false),mid=(y+b)*.5;
-  c.save();c.globalAlpha=(s.shift-.4)/.6;
-  line(x,y,x,mid,'#65bffb',7);line(x,mid,x,b,'#64daae',7);
-  oval(c,x,mid,9*z,11*z,'#a4fff0',ink,2*z);
-  if(s.away)tag6(c,x,mid-29*z,'CD45 '+Math.ceil(s.away)+'s','#ebddff',ink,L*.82);
-  tag6(c,x,y-21*L,'ICAM-1','#dcf1ff',ink,.86*L);
-  tag6(c,x,b+20*L,'LFA-1','#bcffdc',ink,.91*L);c.restore()
- }
+ const cdOpacity=fire?0:wave?1-ramp(v,.18,.84):1;
+ if(cdOpacity){c.save();c.globalAlpha=cdOpacity;for(const f of foes)drawCD(f);c.restore()}
  for(const a of lanes){
   const {i,x,rx,y,base,on,up,roof,floor}=a,col=up?'#80f6ae':'#ff9098',h=m.held;
   const drag=h?.action==='rec'&&h.i===i,tip=drag?clamp(h.y,y+10*z,base):on?y+12*z:base;
@@ -3360,6 +3385,7 @@ function nkPaint(c,m,dt){
   tag6(c,a.rx,a.floor+20*L,'CD16',a.state===2?'#a5ffcd':cream,ink,L*.94);
   if(a.state===1&&!m.held)guideArrow(c,a.tip.x,a.tip.y+10*ig.z,a.rx,a.ry-9*ig.z,.54+.13*Math.cos(anim*3),'#098173')
  }
+ if(cdOpacity){c.save();c.globalAlpha=cdOpacity;for(const f of foes)cdFace(f);c.restore()}
  if(fire||wave){
   for(let j=0;j<15;j++){
    const f=fire?1:out(ramp(v,.43+j*.018,1.36+j*.017)),u=fire?ramp(v,.011*j,.48+.011*j):0;
@@ -3488,7 +3514,10 @@ function fcEnd(e){
  if(e.type!=='pointerup'||paused||!live()||m.won)return;
  const p=point(e),g=fcGeo();
  if(m.mode==='links')return drop99(h,p);
- if(m.mode==='nk')return h.action==='rec'?dropNK(m,h,p):drop99(h,p);
+ if(m.mode==='nk'){
+  if(h.tapFoe&&Math.hypot(p.x-h.ox,p.y-h.oy)<10*p.pixel)return bop(h.tapFoe);
+  return h.action==='rec'?dropNK(m,h,p):drop99(h,p)
+ }
  if(m.mode==='tag'){
   const a=fcFind(p,g);
   fcCoat(a);
@@ -4330,6 +4359,12 @@ function miniKey(k){
  const a=m.items[Number(k)-1];if(!a||a.wait>0)return;
  if(m.nk)shoot(a);else collect(a)
 }
+function paintPaused(){
+ if(!mini)scene(0);
+ else if(mini.dc)dcDraw(0);
+ else if(mini.fc)fcPaint(ctx,0);
+ else drawMini(0)
+}
 function playMini(dt){
  const m=mini;t+=dt;anim+=reduced.matches?0:dt;
  if(m.dc)return dcDraw(dt);
@@ -4415,6 +4450,7 @@ function drawMini(dt){
 }
 const tLabel=board.getAttribute('aria-label')+' Slide a TCR–CD3 complex sideways to bring it inside the spring limit.';
 function lobby(i=stopID){
+ endRound();
  if(mini?.nks)nkView(false);
  synDC=null;
  bonus95=false;
@@ -4423,7 +4459,8 @@ function lobby(i=stopID){
  configure(i);mapCard();resizeMap();window.scrollTo(0,0);mapTheme()
 }
 function begin(){
- if(hasBench()&&!sideTrip()&&!bonus95){openBench();return}
+ if(live())endRound();
+ if(useBench()){openBench();return}
  fitted=[0,0,0];openCoach(false)
 }
 function launchGame(){
@@ -4438,10 +4475,12 @@ function launchGame(){
  board.setAttribute('aria-label',tLabel);
  if(sideTrip())resetMini();
  resize();last=performance.now();startMusic();window.scrollTo(0,0);
+ roundID=Date.now()+'-'+Math.random();checkpoint();watchRound();
  beep(360);beep(600,.15,1.3,.09);$('message').hidden=true;
  board.focus({preventScroll:true})
 }
 function finish(won){
+ endRound();
  phase='result';press=null;hover=-1;stopMusic();$('message').hidden=true;
  const stars=won?1+Number(left>=4)+Number(mini?mini.miss===0:pulse.perfects>=2):0;
  const id=stopID,next=routes(id),unlocks=won&&!practice&&!bonus95&&id===3&&!hasBench(),bestKey=neutro()?'neutro':id;
@@ -4462,11 +4501,11 @@ function finish(won){
  const prompt=bonus95?(practice?'Free Play · Scores stay unchanged.':'Bonus · Best '+(save.bonusBest[bestKey]||0)+' points. Campaign stars stay unchanged.'):practice?'Free Play · Campaign progress stays unchanged.':
   !won?trip()[3]:end?(countWins()===20?'All 20 stages cleared!':'You reached the summit! Explore the other paths for more stars.'):
   next.length===2?'Choose your next path on the map.':'Next stop · '+trips[suggestion][0];
- const buttons=bonus95?[[won?'Play bonus again':'Try bonus again',begin],['World map',()=>lobby()]]:won?[[next.length===2?'Choose a path':'World map',()=>lobby(suggestion)],[sideTrip()||!hasBench()?'Play again':'Change build & replay',begin]]:[[sideTrip()||!hasBench()?'Try again':'Refit & retry',begin],['World map',()=>lobby()]];
+ const buttons=bonus95?[[won?'Play bonus again':'Try bonus again',begin],['World map',()=>lobby()]]:won?[[next.length===2?'Choose a path':'World map',()=>lobby(suggestion)],[!useBench()?'Play again':'Change build & replay',begin]]:[[!useBench()?'Try again':'Refit & retry',begin],['World map',()=>lobby()]];
  const stats=mini?mini.action+' · '+mini.got+' / '+mini.goal+'<br>'+mini.miss+' mistakes':Math.floor(charge)+'% activation · '+pulse.bursts+' bursts<br>'+pulse.perfects+' excellent · '+pulse.goods+' good · '+pulse.peak+' best streak<br>'+(fitted[0]?locks101+' extra contacts · '+rebounds+' rebinds<br>':'')+saves+' rescues · '+recalls+' receptors kept'+(gene.limit?'<br>'+gene.made+' new '+recName():'');
  const showResult=()=>dialog(won?(end?'Summit reached!':mini?mini.win:'T cell activated!'):'Time’s up!',
   (won?'<div id="prize">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>':'')+
-  (unlocks?'<div class="payline">✦ Island 1 clear! CAR and engager loadouts unlocked.</div>':'')+(payout?'<div class="payline">✦ +'+payout+' credits  ·  '+wallet.credit+' cr banked</div>':'')+
+  (unlocks?'<div class="payline">✦ Island 1 clear! Loadouts start on Island 2.</div>':'')+(payout?'<div class="payline">✦ +'+payout+' credits  ·  '+wallet.credit+' cr banked</div>':'')+
   '<p>'+score+' points · '+Math.max(0,Math.ceil(left))+'s left<br>'+stats+'</p><p>'+prompt+'</p><p class="muted">One star for clearing the stage, one for 4s left and one for '+(mini?'a flawless round.':'two excellent bursts.')+'</p>',
   buttons,bonus95?'Bonus · '+bonusName():'Stage '+(id+1)+' / '+trip()[0]);
  if(!won){showResult();return}
@@ -4530,6 +4569,7 @@ function bind(i,moved=false,chosen=null,card=null){
 function spawn(){
  if(foes.length<levels[level][6])addCD((lastSide=1-lastSide)?.18:5.82)
 }
+function topThreat(){return foes.filter(f=>!f.cool).sort((a,b)=>b.contact-a.contact)[0]}
 function bop(f){
  if(!live()||!f||f.cool)return;
  let u=position(f),dir=gapAt(u+.48)-gapAt(u-.48);
@@ -4850,7 +4890,7 @@ function drawCD(f){
  const w=(13+squash*6)*s;
  rect(c,x-7*s,m-33*s,14*s,55*s,5,'#9465d9',ink,2);
  for(let j=0;j<2;j++)oval(c,x+lean*.2,m+(21+19*j)*s,11*s,12*s,f.hit?'#ff7292':'#bb9af7',ink,2);
- if(f.hit){
+ if(f.hit&&!mini?.nks){
   const l=lanes.filter(l=>l.p>.03).sort((a,b)=>Math.abs(a.bx-x)-Math.abs(b.bx-x))[0];
   if(l){c.beginPath();c.moveTo(x,m+32*s);c.lineTo(l.bx,edge(l.bx,false)+35*s);paint(c,null,'#c23471',3)}
  }
@@ -5464,6 +5504,9 @@ function fire(){
  const nk=mini?.nks;
  const star=starLit();
  const strength=(boost?1.32:level>=5?.86:1)*(1+Math.min(pulse.streak,3)*.035);
+ for(const f of foes){
+  f.v=(f.x<origin.x?-1:1)*(sweet?7:good?4.6:3.2);f.hit=0
+ }
  if(nk){
   mini.held=null;mini.mode='wave';mini.clock=0;mini.toastTime=0;
   const points=sweet?360:good?225:140;
@@ -5476,11 +5519,6 @@ function fire(){
 
  if(level>0)moveStar();
  
- // A successful burst gives the player breathing room and protects their cluster.
- for(const f of foes){
-  const k=position(f);
-  f.v=(f.x<origin.x?-1:1)*(sweet?7:good?4.6:3.2);f.hit=0
- }
  for(const l of lanes)if(l.hp){
    l.hp=Math.min(l.life,l.hp+(sweet?.92:good?.48:.16));
    puff(l.bx,edge(l.bx,false)+25*S,sweet?yellow:blue,10)
@@ -5856,8 +5894,9 @@ let pauseAt96=0;
 function pause(help=false){
  press=null;hover=-1;if(mini)mini.held=null;
  if(rack.open||coach.open||stage.open||modal.open||phase==='result')return;
+ if(live()){unwatchRound();checkpoint()}
  paused=live();pauseAt96=performance.now();stopMusic();
- let info=help?`<div class="guide"><b>Build your strand.</b> Clear Stage 4 in Campaign to unlock loadouts. Win any campaign stage to bank one credit per ten points. Tandem and Trio work for CARs and engagers. The Fc 2+2 upgrade is exclusive to engagers. Its last CD3 contact acts as an anchor while you have a gold target. Free Play lends you every part. Make your first bridge, then drag an ↑ arm to a second gold target. Drag the peach ↓ arm to CD3 on another TCR complex. Each contact has its own ring. The last CD3 timer pauses until its partner returns. When a head pops off, reconnect it for 50 points before the other one slips. You can also tap a loose arm, then tap a highlighted site. Press J for a target arm or K for a CD3 arm, then choose a numbered site.</div>
+ let info=help?`<div class="guide"><b>Build your strand.</b> Clear Stage 4 in Campaign to unlock loadouts from Island 2 onward. Win any campaign stage to bank one credit per ten points. Tandem and Trio work for CARs and engagers. The Fc 2+2 upgrade is exclusive to engagers. Its last CD3 contact acts as an anchor while you have a gold target. Free Play lends you every part. Make your first bridge, then drag an ↑ arm to a second gold target. Drag the peach ↓ arm to CD3 on another TCR complex. Each contact has its own ring. The last CD3 timer pauses until its partner returns. When a head pops off, reconnect it for 50 points before the other one slips. You can also tap a loose arm, then tap a highlighted site. Press J for a target arm or K for a CD3 arm, then choose a numbered site.</div>
  <div class="guide"><b>1 · Build a cluster.</b> Drag a blue CAR up to a gold target. For an engager, drag a floating blue and peach pair to gold or the peach CD3 on a TCR. Lift to attach. Slide the TCR along the membrane to align it with gold. Drag the attached pair across. The dashed arc shows the spring limit. If the ring stays red, move the receptor closer. A TCR-bound pair can slide sideways as you pull. Tap it to return it to the pool. Both builds feel spring tension. Nearby CD45 increases resistance. Pull farther, hold a little longer, or nudge CD45 first. Release when the ring turns green. A short pull costs nothing. You start with three slots. Neighbours speed up signalling. Tap a bound target to recall it or drag it onto a free one. A red SAVE ring means the bond is slipping. Tap the target once to rescue it. Expired pieces return after a short rest.</div>
  <div class="guide"><b>2 · Catch two sparks.</b> A blue lightning bolt appears below a signalling bridge. Tap it before the ring runs out. If you miss, you keep your first spark. Nudge purple CD45 away to get the signal flowing again.</div>
  <div class="guide"><b>3 · Fire!</b> Tap Calcium burst when the moving marker reaches gold. Any burst adds activation. Green scores Good. Gold scores Excellent and moves with each charge. A red pulse after 3 seconds means the burst is ready. Excellent timing gives a bigger wave, refreshes active bonds and shoves CD45 aside. Two excellent bursts in a row trigger five seconds of Synapse Frenzy. Keep at least two nearby sites signalling for free activation pulses.</div>
@@ -5876,13 +5915,13 @@ function pause(help=false){
  else if(mini?.fc&&!help)info+='<p>Keys 1–3 tag a target. Press Space twice to engage. Repeat each site number to attach both tips and the Fc. Press A and D four times each to wrap.</p>';
  else if(mini?.kind==='B'&&!help)info+='<p>Use the antigen number to bind, then Space to pull down. On the DNA, press the highlighted CDR number (1–3). Each successful round removes a lookalike.</p>';
  else if(mini&&!help)info+='<p>Use keys 1–6 to pick a numbered object.' + ' Mistakes cost two seconds.</p>';
- if(hasBench()&&!sideTrip()&&live())info='<div class="payline">'+rigName(fitted)+(fitted[2]===2?' · '+lifelines+' saves left':'')+'</div>'+info;
+ if(useBench()&&live())info='<div class="payline">'+rigName(fitted)+(fitted[2]===2?' · '+lifelines+' saves left':'')+'</div>'+info;
  if(paused)info+=mixerMarkup();
- dialog(help?'How to play':'Time out',info,paused?[['Resume',resume],[sideTrip()||!hasBench()?'Restart level':'Refit & restart',()=>{paused=false;begin()}],['World map',()=>{paused=false;lobby()}]]:[['Got it',resume]]);
+ dialog(help?'How to play':'Time out',info,paused?[['Resume',resume],[!useBench()?'Restart level':'Refit & restart',()=>{paused=false;begin()}],['World map',()=>{paused=false;lobby()}]]:[['Got it',resume]]);
  if(paused)setupMixer()
 }
 function resume(){
- pauseAt96=0;stopMusic();unlock();paused=false;if(live())startMusic();else if(phase==='lobby'){mapCard();mapTheme()}last=performance.now();if(live()){if(!mini)updatePulseUI();board.focus({preventScroll:true})}}
+ pauseAt96=0;stopMusic();unlock();paused=false;if(live()){watchRound();startMusic()}else if(phase==='lobby'){mapCard();mapTheme()}last=performance.now();if(live()){if(!mini)updatePulseUI();board.focus({preventScroll:true})}}
 modal.oncancel=e=>{e.preventDefault();modal.close();if(phase==='result')lobby();resume()};
 $('help').onclick=()=>pause(true);$('pause').onclick=()=>pause();$('redo').onclick=begin;
 for(let id of ['adh','boost'])$(id).onclick=()=>ability(id);
@@ -5925,7 +5964,7 @@ function dropSite(p){
  for(const a of receptors)if(vacantA(a))sites.push({a,x:baseX(a),y:headY(a)});
  const dist=z=>Math.hypot(z.x-p.x,z.y-p.y);
  const z=nearest(sites,dist);
- return z&&dist(z)<Math.max(33*S,23*p.pixel)?z:null
+ return z&&dist(z)<Math.max(33*S,23*p.pixel)*(1+.15*engagerAssist())?z:null
 }
 function placePair(q,z){
  if(!z||!loose(q)||(z.l?!vacantL(z.l):!vacantA(z.a)))return false;
@@ -5946,7 +5985,7 @@ function movePair(g,p){
 }
 function takePair(e,p){
  const dist=z=>Math.hypot(z.x-p.x,z.y-p.y);
- const limit=Math.max(26*S,18*p.pixel);
+ const limit=Math.max(26*S,18*p.pixel)*(1+.15*engagerAssist());
  const pinned=cards.filter(q=>q.pin);
  const q=nearest(pinned,q=>dist(pinPos(q)));
  const f=nearest(floating(),q=>dist(floatPos(q)));
@@ -6075,11 +6114,11 @@ function updatePull(g,p,dt=0){
  g.reach=clamp(reach/.76,0,1);
  g.tension=clamp(strain-reach+.14*strain+.36*g.crowd*strain,0,1);
  if(!directBinding())springPull(g,dt,travel);
- const aligned=Math.abs(p.x-tx)<=Math.max(33*S,24*g.pixel)*(g.locked?1.15:1);
+ const aligned=Math.abs(p.x-tx)<=Math.max(33*S,24*g.pixel)*(1+.14*engagerAssist())*(g.locked?1.15:1);
  const valid=directBinding()?available():(g.card?.pin&&(down?g.card.pin.l===l:g.card.pin.a===a));
  const ready=(directBinding()||!g.far)&&valid&&openTarget(l)&&freeBase(a)&&aligned&&
    (down?vacantA(a):vacantL(l))&&travel>Math.max(10*g.pixel,.48*span)&&
-   reach>=(g.locked?.59:.705);
+   reach>=(g.locked?.59:.705)-.045*engagerAssist();
  if(ready&&!g.locked){beep(directBinding()?740:620,.095,1.28);beep(930,.085,1,.05)}
  g.locked=!!ready;g.aligned=aligned
 }
@@ -6404,12 +6443,12 @@ if(!training)document.addEventListener('keydown',e=>{
  if(rack.open||coach.open||openingMode||stage.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
  const k=e.key.toLowerCase();
  if(modal.open){if(paused&&k==='p'){modal.close();resume()}return}
- if(k==='p'||k==='escape'){if(live())pause();return}
+ if(k==='p'||k==='escape'){if(live()){e.preventDefault();if(k==='escape')interruptRound();else pause()}return}
  if(phase==='lobby'||pulse.winAt)return;
  if(k==='h'){openCoach(true);return}
  if(mini){if(live()&&!paused){if(k===' '||mini.fc&&k.startsWith('arrow'))e.preventDefault();miniKey(k)}return}
  if(k===' '&&live()){
-   e.preventDefault();let threat=foes.filter(f=>!f.cool).sort((a,b)=>b.contact-a.contact)[0];bop(threat);return
+   e.preventDefault();bop(topThreat());return
  }
  if(live()&&armKey(k))return;
  if(k==='g')geneAction('DNA');
@@ -6422,7 +6461,6 @@ if(!training)document.addEventListener('keydown',e=>{
  if(live()&&k==='b')fire();
  if(live()&&['a','s'].includes(k))ability(k==='a'?'adh':'boost')
 });
-if(!training)document.addEventListener('visibilitychange',()=>{if(document.hidden&&live())pause()});
 if(!training)window.addEventListener('resize',resize);
 if(!training&&window.ResizeObserver)new ResizeObserver(()=>{if(live())resize()}).observe(board.parentElement);
 let last=performance.now();
@@ -6438,6 +6476,7 @@ function frame(now){
  }else if(!paused&&live()){
   if(mini)playMini(dt);
   else{pullFrame(dt);tick(dt);scene(dt)}
+  if(now-lastCheckpoint>=1500)checkpoint()
  }
  requestAnimationFrame(frame)
 }
@@ -6621,7 +6660,7 @@ function lessons96(){
    add('fab','Double the grip','Drag the free yellow tip ↑ to the other gold site. If either tip slips, the other holds while you reconnect it.');
    add('connect','Pair CD16 with green','Drag the teal Fc down to CD16. This bridge and one green receptor give you two activating contacts. Two CD16 bridges work too.');
    add('inhibit','Release the brakes','Pull red KIR down from HLA-C and NKG2A down from HLA-E. Watch their timers. They can reconnect.');
-   add('nudgeNK','Clear CD45','Tap purple CD45 to move it away. Keep two contacts active as you catch the sparks.');
+   add('nudgeNK','Clear CD45','Tap a purple face near an active pair to nudge CD45 away. It can drift back. Catch both sparks while your contacts are clear.');
    add('sparkNK','Catch two sparks','Tap the blue bolts below active receptors before their rings run out. Each catch lights one slot on the calcium button.');
    add('caNK','Fire on gold','Press Fire Ca²⁺ burst as the marker crosses gold. Green is Good. Gold is Excellent. A red pulse reminds you to fire.');
    add('kill','Watch the volley','Watch calcium spread from the ER and granules gather at the synapse. The next target arrives automatically. Watch for the new receptor positions.')
@@ -6682,6 +6721,7 @@ function lessons96(){
 function openCoach(inGame){
  if(coach.open||modal.open||stage.open||inGame&&(!live()||paused)||!inGame&&!access(stopID))return;
  $('learn98').hidden=false;
+ if(inGame){unwatchRound();checkpoint()}
  review=inGame;pausedAt=performance.now();press=null;if(mini)mini.held=null;
  paused=true;lesson=lessons96();move=0;shown=-1;stamp=pausedAt;frozen=reduced.matches;still97=frozen;
  $('name96').textContent=bonus95?bonusName():trip()[0];
@@ -6694,7 +6734,7 @@ function exitCoach(play){
  coach.close();paused=false;last=performance.now();
  if(!play){lobby();return}
  if(review){
-  board.focus({preventScroll:true});unlock();if(!beatTimer)startMusic()
+  board.focus({preventScroll:true});watchRound();unlock();if(!beatTimer)startMusic()
  }else launchGame()
 }
 function moveStep(n){
@@ -6913,7 +6953,8 @@ function stage97(id,bonus,art,code,kit=[0,0,0]){
     }
     if(['nudgeNK','sparkNK','caNK','kill'].includes(art)){
      s.bonds[2]=s.bonds[3]=false;s.off[2]=s.off[3]=6;
-     if(art!=='nudgeNK'){s.shift=1;s.away=6;s.charge=1;lat=.93;plc=.86;charge=100}
+     if(art==='nudgeNK'){foes[0].x=nkX(0);foes[0].v=0}
+     else{foes.forEach((f,i)=>f.x=W*[.05,.95,.82][i]);s.charge=1;lat=.93;plc=.86;charge=100}
     }
     if(art==='caNK'||art==='kill'){pulse.stored=2;pulse.from=4}
     if(art==='kill'){pulse.zone=.5;pulse.readyAt=-.55;fire()}
@@ -7032,7 +7073,7 @@ function mini97(d,v,dt){
  }
  if(m.fc){
   const g=m.nks?null:fcGeo(),a=m.items[0],loc=m.nks?null:fcLoc(a,g);
-  if(m.nks&&!['activate','inhibit'].includes(art))nkGlide(m,dt);
+  if(m.nks&&!['activate','inhibit','nudgeNK'].includes(art)){nkGlide(m,dt);advanceSynapse(dt,false,nkSources(m).map(i=>m.nks.lower[i].u))}
   if(art==='coat'){
 
    if(v<.70){
@@ -7062,7 +7103,7 @@ function mini97(d,v,dt){
    }
    nkTick(m,dt)
   }else if(art==='nudgeNK'){
-   tap97(nkGeo(m).phosph,v,.37,()=>nkAct(m,4));nkTick(m,dt)
+   const f=foes[0];tap97({x:f.x,y:foeY(f)},v,.37,()=>bop(f));nkTick(m,dt)
   }else if(art==='sparkNK'){
    for(const [i,time] of [[0,.315],[4,.759]]){
     if(v<time-.25||d.actions.has(time))continue;
@@ -7275,7 +7316,173 @@ if(training){
  save.sound=save.music=false;
  return {prepare:stage97,render:render97}
 }
-soundIcon();preview();setupWorld();openTitle();requestAnimationFrame(frame);
+// One close request pauses the board. Leave the browser history alone.
+let roundWatcher=null;
+function unwatchRound(){
+ roundWatcher?.destroy();roundWatcher=null
+}
+function watchRound(){
+ if(training||roundWatcher||!live()||paused||document.hidden||!window.CloseWatcher)return;
+ try{
+  const watcher=new CloseWatcher();
+  roundWatcher=watcher;
+  watcher.onclose=()=>{
+   roundWatcher=null;
+   if(live()&&!paused)interruptRound()
+  }
+ }catch{} // The page may no longer be active.
+}
+function interruptRound(restored=false){
+ if(!live()||paused||modal.open||coach.open||stage.open||rack.open)return;
+ unwatchRound();paused=true;press=null;hover=-1;if(mini)mini.held=null;
+ stopMusic();checkpoint();
+ const stageName=bonus95?bonusName():trip()[0];
+ dialog(restored?'Welcome back':'Game paused',
+  '<p><b>'+stageName+'</b><br>'+Math.ceil(left)+'s left · '+score+' points</p>',
+  [['Resume',resume],['World map',()=>lobby()]],
+  (practice?'Free Play':'Campaign')+' · Stage '+(stopID+1));
+}
+function leavePage(){
+ if(!live())return;
+ if(!paused)interruptRound();
+ else checkpoint()
+}
+
+// Store shared references (a card's arms point back to that same card).
+// The root is record zero. Only objects in this table may be referenced.
+const roundKey='synapse-scramble:round:0997';
+let lastCheckpoint=0,roundID='';
+function packRound(state){
+ const ids=new Map(),records=[];
+ function link(value){
+  if(!value||typeof value!=='object')return value;
+  if(!ids.has(value)){
+   ids.set(value,records.length);
+   const record=Array.isArray(value)?[]:{};
+   records.push(record);
+   for(const [k,v] of Object.entries(value))record[k]=link(v)
+  }
+  return {$:ids.get(value)}
+ }
+ link(state);
+ return JSON.stringify({id:roundID,records})
+}
+function unpackRound(text){
+ const {id,records}=JSON.parse(text);
+ if(typeof id!=='string'||!Array.isArray(records)||records.length>10000)throw Error('Invalid checkpoint');
+ for(const record of records){
+  for(const [k,v] of Object.entries(record)){
+   if(k==='__proto__'||k==='constructor'||k==='prototype')throw Error('Invalid key');
+   if(v&&typeof v==='object'){
+    if(!Number.isInteger(v.$)||!records[v.$])throw Error('Invalid reference');
+    record[k]=records[v.$]
+   }
+  }
+ }
+ const s=records[0];
+ if(!Number.isInteger(s.stopID)||!trips[s.stopID]||!Number.isFinite(s.left)||
+    !Number.isFinite(s.score)||!Array.isArray(s.lanes)||!Array.isArray(s.cards)||
+    !Array.isArray(s.fitted)||!s.pulse||!(s.W>0)||s.sheet.length!==N+1||
+    s.rates.length!==N+1||(!s.practice&&!unlocked(s.stopID)))throw Error('Invalid stage');
+ return {id,s}
+}
+function checkpoint(){
+ if(training||!live()||!roundID)return;
+ lastCheckpoint=performance.now();
+ try{
+  const state={
+   W,stopID,practice,bonus95,level,car,synDC,mini,fitted,lifelines,selectedArm,rebounds,locks101,
+   t,anim,left,charge,score,gap,nextEnemy,lossAt,combo,bops,bonds,drains,chainTime,shield,boost,
+   adhCD,boostCD,pingTime,freeze,hitFlash,lossIndex,lastSide,foes,lanes,receptors,clasps,brakes,
+   saves,frenzy,surgeIn,frenzies,plc,ip3,calcineurin,nfat,heartTime,heartKick,clutter,sweeps,
+   recalls,lost,uptake,nextUptake,erk,ap1,transcription,pol,gene,cards,started,calcium,lat,primed,subtime,
+   pulse,sheet:Array.from(sheet),rates:Array.from(rates)
+  };
+  localStorage.setItem(roundKey,packRound(state))
+ }catch{} // Private browsing and restricted embeds may block storage.
+}
+function endRound(){
+ unwatchRound();
+ if(!roundID)return;
+ try{
+  if(JSON.parse(localStorage.getItem(roundKey))?.id===roundID)localStorage.removeItem(roundKey)
+ }catch{}
+ roundID=''
+}
+function restoreRound(){
+ let raw;
+ try{
+  raw=localStorage.getItem(roundKey);
+  if(!raw)return false;
+  const {id,s}=unpackRound(raw);
+  roundID=id;
+  ({
+   W,stopID,practice,bonus95,level,car,synDC,mini,fitted,lifelines,selectedArm,rebounds,locks101,
+   t,anim,left,charge,score,gap,nextEnemy,lossAt,combo,bops,bonds,drains,chainTime,shield,boost,
+   adhCD,boostCD,pingTime,freeze,hitFlash,lossIndex,lastSide,foes,lanes,receptors,clasps,brakes,
+   saves,frenzy,surgeIn,frenzies,plc,ip3,calcineurin,nfat,heartTime,heartKick,clutter,sweeps,
+   recalls,lost,uptake,nextUptake,erk,ap1,transcription,pol,gene,cards,started,calcium,lat,primed,subtime
+  }=s);
+  Object.assign(pulse,s.pulse);sheet.set(s.sheet);rates.set(s.rates);
+  // Older checkpoints reserved channel 6 for a stationary CD45.
+  if(mini?.nks?.lower.length===7){
+   const nk=mini.nks;
+   nk.order=nk.order.filter(i=>i!==6);nk.lower.length=nk.upper.length=6;
+   nk.pressure=0;delete nk.home;delete nk.shift;delete nk.away
+  }
+  if(mini){
+   // Pull labels from the stage definition, never saved markup.
+   const spec=miniSpec();mini.hint=spec.hint;mini.action=spec.action;mini.win=spec.win;mini.held=null
+  }
+  if(practice&&useBench())practiceKit[trip()[1]]=[...fitted];
+  press=null;hover=-1;bits=[];words=[];phase='play';paused=false;openingMode='';
+  document.body.classList.toggle('special',!!mini&&!mini.nks);
+  $('specialTip').hidden=!mini||!!mini.nks;
+  $('actName').textContent=car?'CAR T cell':'T cell · engager';
+  updateUI();
+  if(mini){if(mini.nks)nkView(true);specialUI()}
+  else if(synDC)dcLabels();
+  else board.setAttribute('aria-label',tLabel);
+  resize();paintPaused();interruptRound(true);return true
+ }catch{
+  if(raw){
+   try{localStorage.removeItem(roundKey)}catch{}
+   roundID='';practice=false;mini=null;openingMode='title';
+   document.body.classList.remove('nk103');lobby(save.last||0)
+  }
+  return false
+ }
+}
+const screenButton=$('fullScreen');
+function screenLabel(){
+ const full=!!document.fullscreenElement;
+ screenButton.hidden=!document.fullscreenEnabled;
+ screenButton.title=full?'Exit fullscreen':'Enter fullscreen';
+ screenButton.setAttribute('aria-label',screenButton.title);
+ screenButton.querySelector('path').setAttribute('d',full?
+  'M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3':
+  'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')
+}
+let manualExit=false,wasFull=false;
+screenButton.onclick=async()=>{
+ try{
+  if(document.fullscreenElement){manualExit=true;await document.exitFullscreen()}
+  else await document.documentElement.requestFullscreen({navigationUI:'hide'})
+ }catch{manualExit=false;say('Fullscreen unavailable',2)}
+};
+document.addEventListener('fullscreenchange',()=>{
+ const full=!!document.fullscreenElement;
+ if(wasFull&&!full&&!manualExit)interruptRound();
+ wasFull=full;manualExit=false;screenLabel();resize()
+});
+screenLabel();
+document.addEventListener('visibilitychange',()=>document.hidden?leavePage():watchRound());
+window.addEventListener('pagehide',leavePage);
+window.addEventListener('pageshow',watchRound);
+
+soundIcon();preview();setupWorld();
+if(!restoreRound())openTitle();
+requestAnimationFrame(frame);
 }
 makeScramble(document);
 </script></body><!-- Nunito font license
